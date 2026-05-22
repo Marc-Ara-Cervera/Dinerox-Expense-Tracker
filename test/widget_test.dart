@@ -1,30 +1,58 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:dinerox/app/providers.dart';
+import 'package:dinerox/data/database/database.dart';
+import 'package:dinerox/main.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dinerox/main.dart';
+Future<AppDatabase> _createTestDb() async {
+  final db = AppDatabase.forTesting(NativeDatabase.memory());
+  await db.ensureSettings();
+  return db;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Shows onboarding when not completed', (tester) async {
+    final db = await _createTestDb();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          backgroundServicesEnabledProvider.overrideWithValue(false),
+        ],
+        child: const DineroxApp(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Dinerox'), findsOneWidget);
+    expect(find.text('Empezar'), findsOneWidget);
+    expect(
+      find.text('Toma el control de tu dinero.\n'
+          'Sin conectar bancos. Sin complicaciones.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Shows dashboard when onboarding completed', (tester) async {
+    final db = await _createTestDb();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          onboardingCompletedProvider.overrideWith((ref) => true),
+          backgroundServicesEnabledProvider.overrideWithValue(false),
+        ],
+        child: const DineroxApp(),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Inicio'), findsNWidgets(2));
   });
 }
