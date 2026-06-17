@@ -6,11 +6,16 @@ import 'package:go_router/go_router.dart';
 import '../../core/notifications_service.dart';
 import '../../app/providers.dart';
 import '../../data/database/database.dart';
-import 'o1_welcome_screen.dart';
-import 'o2_create_account_screen.dart';
-import 'o3_ready_screen.dart';
-import 'o_pro_screen.dart';
 import 'o_restore_screen.dart';
+import 'o_pro_screen.dart';
+import 'o2_create_account_screen.dart';
+import 't1_hook_screen.dart';
+import 't2_philosophy_screen.dart';
+import 't3_mental_model_screen.dart';
+import 't4_demo_screen.dart';
+import 't6_night_review_preview_screen.dart';
+import 't7_features_tour_screen.dart';
+import 't9_ready_screen.dart';
 import 'widgets/fade_slide_transition.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
@@ -23,6 +28,7 @@ class OnboardingPage extends ConsumerStatefulWidget {
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _pageController = PageController();
   int _currentPage = 0;
+  bool _isAnimating = false;
 
   @override
   void dispose() {
@@ -31,15 +37,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   void _goToPage(int page) {
+    if (!_pageController.hasClients || _isAnimating) return;
+    _isAnimating = true;
     _pageController.animateToPage(
       page,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
-    );
-    setState(() => _currentPage = page);
+    ).then((_) {
+      _isAnimating = false;
+    });
   }
 
   Future<void> _createAccount(String name, String icon, int balanceCents) async {
+    if (name.trim().isEmpty) {
+      debugPrint('Error: Intento de guardar cuenta con nombre vacío.');
+      return;
+    }
     final db = ref.read(databaseProvider);
     final accs = await db.allAccounts();
     if (accs.isNotEmpty) {
@@ -61,7 +74,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         ),
       );
     }
-    _goToPage(3);
+    _goToPage(6); // Va a la T6 (Index 6)
   }
 
   Future<void> _showBackgroundPermissionsDialog(BuildContext context, NotificationsService service) async {
@@ -150,6 +163,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   Future<void> _completeOnboarding() async {
+    // 1. Guardar de inmediato en base de datos para asegurar persistencia ante cierres inesperados
+    await ref.read(settingsStateProvider.notifier).updateSettingsCompanion(
+          const SettingsCompanion(
+            onboardingCompleted: Value(true),
+            tutorialCompleted: Value(false), // Permitimos el tutorial guiado de spotlight al entrar a la app principal
+          ),
+        );
+
     try {
       final service = NotificationsService();
       final granted = await service.requestPermission();
@@ -163,11 +184,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       debugPrint('Error al configurar notificaciones en onboarding: $e\n$stack');
     }
 
-    await ref.read(settingsStateProvider.notifier).updateSettingsCompanion(
-          const SettingsCompanion(
-            onboardingCompleted: Value(true),
-          ),
-        );
     if (mounted) context.go('/main');
   }
 
@@ -195,7 +211,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    const totalPages = 5;
+    const totalPages = 10;
     final theme = Theme.of(context);
 
     ref.watch(proLicenseServiceProvider);
@@ -214,50 +230,100 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         child: SafeArea(
           child: Column(
             children: [
-              if (_currentPage > 0)
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: IconButton(
-                    onPressed: () => _goToPage(_currentPage - 1),
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                ),
               Expanded(
                 child: PageView(
                   controller: _pageController,
                   physics: const NeverScrollableScrollPhysics(),
                   onPageChanged: (page) => setState(() => _currentPage = page),
                   children: [
-                    FadeSlideTransition(
-                      key: const ValueKey('o1'),
-                      child: O1WelcomeScreen(onNext: () => _goToPage(1)),
-                    ),
+                    // Index 0: Restauración de copia de seguridad (pantalla inicial)
                     FadeSlideTransition(
                       key: const ValueKey('o_restore'),
                       child: ORestoreScreen(
                         onRestored: _completeOnboardingAfterRestore,
-                        onSkip: () => _goToPage(2),
+                        onSkip: () => _goToPage(1),
                       ),
                     ),
+                    // Index 1: T1 Hook emocional
+                    FadeSlideTransition(
+                      key: const ValueKey('t1'),
+                      child: T1HookScreen(
+                        onNext: () => _goToPage(2),
+                      ),
+                    ),
+                    // Index 2: T2 Filosofía de entrada manual
+                    FadeSlideTransition(
+                      key: const ValueKey('t2'),
+                      child: T2PhilosophyScreen(
+                        onNext: () => _goToPage(3),
+                        onBack: () => _goToPage(1),
+                        onSkip: () => _goToPage(5),
+                      ),
+                    ),
+                    // Index 3: T3 Modelo mental (Cuentas vs Huchas)
+                    FadeSlideTransition(
+                      key: const ValueKey('t3'),
+                      child: T3MentalModelScreen(
+                        onNext: () => _goToPage(4),
+                        onBack: () => _goToPage(2),
+                        onSkip: () => _goToPage(5),
+                      ),
+                    ),
+                    // Index 4: T4 Demo interactiva de café
+                    FadeSlideTransition(
+                      key: const ValueKey('t4'),
+                      child: T4DemoScreen(
+                        onNext: () => _goToPage(5),
+                        onBack: () => _goToPage(3),
+                        onSkip: () => _goToPage(5),
+                      ),
+                    ),
+                    // Index 5: T5 Crear tu primera cuenta real
                     FadeSlideTransition(
                       key: const ValueKey('o2'),
-                      child: O2CreateAccountScreen(onAccountCreated: _createAccount),
+                      child: O2CreateAccountScreen(
+                        onAccountCreated: _createAccount,
+                        onBack: () => _goToPage(4),
+                      ),
                     ),
+                    // Index 6: T6 Ritual nocturno
+                    FadeSlideTransition(
+                      key: const ValueKey('t6'),
+                      child: T6NightReviewPreviewScreen(
+                        onNext: () => _goToPage(7),
+                        onBack: () => _goToPage(5),
+                        onSkip: () => _goToPage(9),
+                      ),
+                    ),
+                    // Index 7: T7 Tour de features
+                    FadeSlideTransition(
+                      key: const ValueKey('t7'),
+                      child: T7FeaturesTourScreen(
+                        onNext: () => _goToPage(8),
+                        onBack: () => _goToPage(6),
+                        onSkip: () => _goToPage(9),
+                      ),
+                    ),
+                    // Index 8: T8 Compra Pro
                     FadeSlideTransition(
                       key: const ValueKey('o_pro'),
                       child: OProScreen(
-                        onSkip: () => _goToPage(4),
+                        onSkip: () => _goToPage(9),
+                        onBack: () => _goToPage(7),
                       ),
                     ),
+                    // Index 9: T9 Listo (Plan de acción)
                     FadeSlideTransition(
-                      key: const ValueKey('o3'),
-                      child: O3ReadyScreen(
+                      key: const ValueKey('t9'),
+                      child: T9ReadyScreen(
                         onFinish: () => _completeOnboarding(),
+                        onBack: () => _goToPage(8),
                       ),
                     ),
                   ],
                 ),
               ),
+              // Dots indicadores de progreso
               Padding(
                 padding: const EdgeInsets.only(bottom: 24),
                 child: Row(
@@ -267,13 +333,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     return AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: isActive ? 24 : 8,
-                      height: 8,
+                      width: isActive ? 20 : 6,
+                      height: 6,
                       decoration: BoxDecoration(
                         color: isActive
                             ? theme.colorScheme.primary
                             : theme.colorScheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(3),
                       ),
                     );
                   }),

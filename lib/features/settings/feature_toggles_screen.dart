@@ -60,6 +60,15 @@ class FeatureTogglesScreen extends ConsumerWidget {
               value: flags.showDashboardFinny,
               onChanged: (v) => _updateFlag(ref, showDashboardFinny: v),
             ),
+            _toggle(
+              theme,
+              ref,
+              icon: Icons.lightbulb_outline,
+              title: l10n.featureToggles_tips,
+              subtitle: l10n.featureToggles_tipsDesc,
+              value: flags.showDashboardTip,
+              onChanged: (v) => _updateFlag(ref, showDashboardTip: v),
+            ),
 
             const SizedBox(height: 8),
             _sectionHeader(theme, l10n.featureToggles_plans),
@@ -98,6 +107,15 @@ class FeatureTogglesScreen extends ConsumerWidget {
               subtitle: l10n.featureToggles_recurringDesc,
               value: flags.enableRecurring,
               onChanged: (v) => _updateFlag(ref, enableRecurring: v),
+            ),
+            _toggle(
+              theme,
+              ref,
+              icon: Icons.calculate_outlined,
+              title: l10n.featureToggles_tools,
+              subtitle: l10n.featureToggles_toolsDesc,
+              value: flags.enableTools,
+              onChanged: (v) => _updateFlag(ref, enableTools: v),
             ),
 
             const SizedBox(height: 32),
@@ -180,10 +198,12 @@ class FeatureTogglesScreen extends ConsumerWidget {
     bool? showDashboardCashFlow,
     bool? showDashboardBudget,
     bool? showDashboardFinny,
+    bool? showDashboardTip,
     bool? enableJars,
     bool? enableDebts,
     bool? enableBudgets,
     bool? enableRecurring,
+    bool? enableTools,
   }) async {
     await ref.read(settingsStateProvider.notifier).updateSettingsCompanion(
           SettingsCompanion(
@@ -199,6 +219,9 @@ class FeatureTogglesScreen extends ConsumerWidget {
             showDashboardFinny: showDashboardFinny != null
                 ? Value(showDashboardFinny)
                 : const Value.absent(),
+            showDashboardTip: showDashboardTip != null
+                ? Value(showDashboardTip)
+                : const Value.absent(),
             enableJars:
                 enableJars != null ? Value(enableJars) : const Value.absent(),
             enableDebts:
@@ -209,6 +232,8 @@ class FeatureTogglesScreen extends ConsumerWidget {
             enableRecurring: enableRecurring != null
                 ? Value(enableRecurring)
                 : const Value.absent(),
+            enableTools:
+                enableTools != null ? Value(enableTools) : const Value.absent(),
           ),
         );
   }

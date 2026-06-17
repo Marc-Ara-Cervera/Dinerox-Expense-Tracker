@@ -6,7 +6,6 @@ import '../../core/formatters/currency_formatter.dart';
 import '../../core/icon_resolver.dart';
 import '../../data/database/database.dart';
 import '../../l10n/app_localizations.dart';
-import '../upgrade/upgrade_screen.dart';
 
 class JarFormScreen extends ConsumerStatefulWidget {
   final JarData? existing;
@@ -24,6 +23,7 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
   String _selectedIcon = 'savings';
   bool _excludeFromAvailable = false;
   DateTime? _goalDate;
+  bool _isSaving = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -50,37 +50,38 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
     if (!_formKey.currentState!.validate()) return;
 
-    final service = ref.read(jarServiceProvider);
-    final goalCents = parseToCents(_goalController.text);
+    setState(() => _isSaving = true);
+    try {
+      final service = ref.read(jarServiceProvider);
+      final goalCents = parseToCents(_goalController.text);
 
-    final result = await service.saveJar(
-      name: _nameController.text.trim(),
-      icon: _selectedIcon,
-      goalAmount: goalCents,
-      goalDate: _goalDate,
-      excludeFromAvailable: _excludeFromAvailable,
-      existingId: widget.existing?.id,
-    );
-
-    if (!mounted) return;
-
-    if (!result.success && result.message.startsWith('PRO_LIMIT:')) {
-      final featureName = result.message.split(':')[1];
-      await showProRequiredDialog(context, featureName: featureName, ref: ref);
-      return;
-    }
-
-    if (!result.success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+      final result = await service.saveJar(
+        name: _nameController.text.trim(),
+        icon: _selectedIcon,
+        goalAmount: goalCents,
+        goalDate: _goalDate,
+        excludeFromAvailable: _excludeFromAvailable,
+        existingId: widget.existing?.id,
       );
-      return;
-    }
 
-    ref.read(movementsVersionProvider.notifier).state++;
-    if (mounted) Navigator.of(context).pop(true);
+      if (!mounted) return;
+
+
+      if (!result.success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+        );
+        return;
+      }
+
+      ref.read(movementsVersionProvider.notifier).state++;
+      if (mounted) Navigator.of(context).pop(true);
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
   Future<void> _delete() async {
@@ -170,11 +171,13 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
             TextFormField(
               controller: _nameController,
               textInputAction: TextInputAction.next,
+              maxLength: 30,
               decoration: InputDecoration(
                 labelText: l10n.jar_name_label,
                 hintText: l10n.jar_name_hint,
                 border: const OutlineInputBorder(),
                 prefixIcon: const Icon(Icons.edit),
+                counterText: '',
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -216,7 +219,7 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
             const SizedBox(height: 24),
             TextFormField(
               controller: _goalController,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               textInputAction: TextInputAction.done,
               decoration: InputDecoration(
                 labelText: l10n.jar_goal_label,
@@ -226,6 +229,14 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
                 suffixText: '€',
                 suffixStyle: theme.textTheme.bodyMedium,
               ),
+              validator: (value) {
+                if (value != null && value.trim().isNotEmpty) {
+                  if (parseToCents(value) == null) {
+                    return l10n.budget_invalid_amount;
+                  }
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 24),
             InkWell(
@@ -267,7 +278,7 @@ class _JarFormScreenState extends ConsumerState<JarFormScreen> {
               width: double.infinity,
               height: 48,
               child: FilledButton.icon(
-                onPressed: _save,
+                onPressed: _isSaving ? null : _save,
                 icon: const Icon(Icons.check),
                 label: Text(l10n.common_save, style: const TextStyle(fontSize: 16)),
               ),

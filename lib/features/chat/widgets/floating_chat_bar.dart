@@ -125,6 +125,7 @@ class _FloatingChatBarState extends ConsumerState<FloatingChatBar>
                             textInputAction: TextInputAction.send,
                             textCapitalization: TextCapitalization.sentences,
                             onSubmitted: (_) => _send(),
+                            onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
                               hintText: _isStreaming
                                   ? l10n.chat_input_thinking

@@ -7,7 +7,7 @@ import 'package:uuid/uuid.dart';
 
 enum CategoryType { expense, income, both }
 
-enum MovementType { expense, income, transfer }
+enum MovementType { expense, income, transfer, adjustment }
 
 enum AssistantRole { user, assistant }
 
@@ -55,12 +55,20 @@ class Categories extends Table {
   TextColumn get color => text()();
   IntColumn get type => integer().map(const CategoryTypeConverter())();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  TextColumn get budgetGroup => text().withDefault(const Constant('deseos'))();
 
   @override
   Set<Column> get primaryKey => {id};
 }
 
 @DataClassName('MovementData')
+@TableIndex(name: 'movements_account_id', columns: {#accountId})
+@TableIndex(name: 'movements_to_account_id', columns: {#toAccountId})
+@TableIndex(name: 'movements_category_id', columns: {#categoryId})
+@TableIndex(name: 'movements_jar_id', columns: {#jarId})
+@TableIndex(name: 'movements_to_jar_id', columns: {#toJarId})
+@TableIndex(name: 'movements_debt_id', columns: {#debtId})
+@TableIndex(name: 'movements_date', columns: {#date})
 class Movements extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
   IntColumn get amount => integer()();
@@ -80,6 +88,7 @@ class Movements extends Table {
 }
 
 @DataClassName('AssistantMessageData')
+@TableIndex(name: 'assistant_messages_session_id', columns: {#sessionId})
 class AssistantMessages extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
   IntColumn get role => integer().map(const AssistantRoleConverter())();
@@ -92,6 +101,7 @@ class AssistantMessages extends Table {
 }
 
 @DataClassName('DayReviewData')
+@TableIndex(name: 'day_reviews_date', columns: {#date})
 class DayReviews extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
   DateTimeColumn get date => dateTime()();
@@ -102,6 +112,7 @@ class DayReviews extends Table {
 }
 
 @DataClassName('BudgetData')
+@TableIndex(name: 'budgets_category_id', columns: {#categoryId})
 class Budgets extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
   TextColumn get categoryId => text()();
@@ -147,6 +158,18 @@ class RecurringMovements extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('FinancialCycleData')
+class FinancialCycles extends Table {
+  TextColumn get id => text().clientDefault(() => const Uuid().v4())();
+  DateTimeColumn get startDate => dateTime()();
+  DateTimeColumn get endDate => dateTime().nullable()();
+  TextColumn get triggerMovementId => text().nullable()();
+  IntColumn get triggerAmount => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DataClassName('SettingsData')
 class Settings extends Table {
   TextColumn get currency => text().withDefault(const Constant('EUR'))();
@@ -169,6 +192,14 @@ class Settings extends Table {
   BoolColumn get enableBudgets => boolean().withDefault(const Constant(true))();
   BoolColumn get enableRecurring => boolean().withDefault(const Constant(true))();
   BoolColumn get isPro => boolean().withDefault(const Constant(false))();
+  TextColumn get seenCoachMarks => text().withDefault(const Constant('{}'))();
+  BoolColumn get showDashboardTip => boolean().withDefault(const Constant(true))();
+  BoolColumn get enableTools => boolean().withDefault(const Constant(true))();
+
+  // Cycle Configuration
+  BoolColumn get cycleEnabled => boolean().withDefault(const Constant(false))();
+  IntColumn get cycleCooldownDays => integer().withDefault(const Constant(22))();
+  TextColumn get salaryCategoryId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {currency};

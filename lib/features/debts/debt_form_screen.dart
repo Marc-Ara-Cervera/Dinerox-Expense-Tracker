@@ -24,6 +24,7 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
   final _formKey = GlobalKey<FormState>();
   String _selectedIcon = 'credit_card';
   int _paymentDay = 1;
+  bool _isSaving = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -49,48 +50,46 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
     if (!_formKey.currentState!.validate()) return;
 
-    final db = ref.read(databaseProvider);
-    final totalCents = parseToCents(_totalController.text);
-    final monthlyCents = parseToCents(_monthlyController.text);
-    final l10n = AppLocalizations.of(context)!;
+    setState(() => _isSaving = true);
+    try {
+      final totalCents = parseToCents(_totalController.text);
+      final monthlyCents = parseToCents(_monthlyController.text);
+      final l10n = AppLocalizations.of(context)!;
 
-    if (totalCents == null || totalCents <= 0) {
+      if (totalCents == null || totalCents <= 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.debt_total_invalid)),
+        );
+        return;
+      }
+
+      final effectiveMonthly = monthlyCents ?? 0;
+      final service = ref.read(debtServiceProvider);
+
+      final result = await service.saveDebt(
+        name: _nameController.text.trim(),
+        icon: _selectedIcon,
+        totalAmount: totalCents,
+        monthlyPayment: effectiveMonthly,
+        paymentDay: _paymentDay,
+        existingId: widget.existing?.id,
+      );
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.debt_total_invalid)),
+        SnackBar(content: Text(result.message)),
       );
-      return;
-    }
 
-    final effectiveMonthly = monthlyCents ?? 0;
-
-    if (_isEditing) {
-      await db.updateDebt(
-        widget.existing!.toCompanion(true).copyWith(
-              name: Value(_nameController.text.trim()),
-              icon: Value(_selectedIcon),
-              totalAmount: Value(totalCents),
-              monthlyPayment: Value(effectiveMonthly),
-              paymentDay: Value(_paymentDay),
-            ),
-      );
-    } else {
-      await db.insertDebt(
-        DebtsCompanion.insert(
-          name: _nameController.text.trim(),
-          icon: _selectedIcon,
-          totalAmount: totalCents,
-          monthlyPayment: effectiveMonthly,
-          paymentDay: Value(_paymentDay),
-        ),
-      );
-    }
-
-    ref.read(movementsVersionProvider.notifier).state++;
-
-    if (mounted) {
-      Navigator.of(context).pop(true);
+      if (result.success) {
+        ref.read(movementsVersionProvider.notifier).state++;
+        Navigator.of(context).pop(true);
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
@@ -120,8 +119,8 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
     );
 
     if (confirmed == true) {
-      final db = ref.read(databaseProvider);
-      await db.deleteDebt(widget.existing!.id);
+      final service = ref.read(debtServiceProvider);
+      await service.deleteDebt(widget.existing!.id);
       ref.read(movementsVersionProvider.notifier).state++;
 
       if (mounted) {
@@ -169,11 +168,13 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
                 TextFormField(
                   controller: _nameController,
                   textInputAction: TextInputAction.next,
+                  maxLength: 30,
                   decoration: InputDecoration(
                     labelText: l10n.debt_name_label,
                     hintText: l10n.debt_name_hint,
                     border: const OutlineInputBorder(),
                     prefixIcon: const Icon(Icons.edit),
+                    counterText: '',
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -214,7 +215,7 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
                 const SizedBox(height: 24),
                 TextFormField(
                   controller: _totalController,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: l10n.debt_total_label,
@@ -238,7 +239,7 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
                 const SizedBox(height: 24),
                 TextFormField(
                   controller: _monthlyController,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: l10n.debt_monthly_label,
@@ -248,6 +249,15 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
                     suffixText: l10n.debt_monthly_suffix,
                     suffixStyle: theme.textTheme.bodyMedium,
                   ),
+                  validator: (value) {
+                    if (value != null && value.trim().isNotEmpty) {
+                      final cents = parseToCents(value.trim());
+                      if (cents == null || cents < 0) {
+                        return l10n.budget_invalid_amount;
+                      }
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 24),
                 InputDecorator(
@@ -278,7 +288,7 @@ class _DebtFormScreenState extends ConsumerState<DebtFormScreen> {
                   width: double.infinity,
                   height: 48,
                   child: FilledButton.icon(
-                    onPressed: _save,
+                    onPressed: _isSaving ? null : _save,
                     icon: const Icon(Icons.check),
                     label: Text(l10n.debt_save, style: const TextStyle(fontSize: 16)),
                   ),

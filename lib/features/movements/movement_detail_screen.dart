@@ -42,7 +42,8 @@ class _MovementDetailScreenState extends ConsumerState<MovementDetailScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final m = widget.movement;
-    final isIncome = m.type == MovementType.income;
+    final isAdjustment = m.type == MovementType.adjustment;
+    final isIncome = m.type == MovementType.income || (isAdjustment && m.amount >= 0);
     final isTransfer = m.type == MovementType.transfer;
     final amountColor = isTransfer
         ? Colors.blue.shade400
@@ -51,16 +52,19 @@ class _MovementDetailScreenState extends ConsumerState<MovementDetailScreen> {
       MovementType.income => l10n.movement_type_income,
       MovementType.expense => l10n.movement_type_expense,
       MovementType.transfer => l10n.movement_type_transfer,
+      MovementType.adjustment => l10n.movement_type_adjustment,
     };
     final typeIcon = switch (m.type) {
       MovementType.income => Icons.arrow_upward,
       MovementType.expense => Icons.arrow_downward,
       MovementType.transfer => Icons.swap_horiz,
+      MovementType.adjustment => Icons.tune,
     };
     final typeColor = switch (m.type) {
       MovementType.income => theme.colorScheme.onSurfaceVariant,
       MovementType.expense => theme.colorScheme.error,
       MovementType.transfer => Colors.blue.shade400,
+      MovementType.adjustment => theme.colorScheme.primary,
     };
     final amountPrefix =
         isTransfer ? '' : (isIncome ? '+' : '−');
@@ -69,17 +73,18 @@ class _MovementDetailScreenState extends ConsumerState<MovementDetailScreen> {
       appBar: AppBar(
         title: Text(l10n.movement_detail_title),
         actions: [
-          TextButton(
-            onPressed: _edit,
-            child: Text(l10n.common_edit),
-          ),
+          if (!isAdjustment)
+            TextButton(
+              onPressed: _edit,
+              child: Text(l10n.common_edit),
+            ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            '$amountPrefix${formatCents(m.amount)}',
+            '$amountPrefix${formatCents(m.amount.abs())}',
             textAlign: TextAlign.center,
             style: theme.textTheme.displaySmall?.copyWith(
               fontWeight: FontWeight.bold,
@@ -102,6 +107,37 @@ class _MovementDetailScreenState extends ConsumerState<MovementDetailScreen> {
               ),
             ),
           ),
+          () {
+            final profile = ref.watch(userProfileProvider);
+            if (profile != null &&
+                profile.monthlySalaryNetCents != null &&
+                profile.workingHoursPerMonth != null &&
+                profile.monthlySalaryNetCents! > 0 &&
+                profile.workingHoursPerMonth! > 0 &&
+                m.type == MovementType.expense) {
+              final ratePerHour = profile.monthlySalaryNetCents! / profile.workingHoursPerMonth!;
+              if (ratePerHour > 0) {
+                final equivHours = m.amount / ratePerHour;
+                final hoursInt = equivHours.floor();
+                final minutesInt = ((equivHours - hoursInt) * 60).round();
+                final equivString = hoursInt > 0 ? '${hoursInt}h ${minutesInt}min' : '${minutesInt}min';
+                return Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(
+                    child: Text(
+                      'Equivale a $equivString de tu tiempo de trabajo',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                );
+              }
+            }
+            return const SizedBox.shrink();
+          }(),
           const SizedBox(height: 24),
           _infoCard(theme, l10n, [
             if (widget.categoryName != null && !isTransfer)
@@ -149,21 +185,52 @@ class _MovementDetailScreenState extends ConsumerState<MovementDetailScreen> {
               ),
           ]),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton.icon(
-              onPressed: _edit,
-              icon: const Icon(Icons.edit),
-              label: Text(l10n.common_edit, style: const TextStyle(fontSize: 15)),
-              style: FilledButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+          if (!isAdjustment) ...[
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: FilledButton.icon(
+                onPressed: _edit,
+                icon: const Icon(Icons.edit),
+                label: Text(l10n.common_edit, style: const TextStyle(fontSize: 15)),
+                style: FilledButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 10),
+            const SizedBox(height: 10),
+          ] else ...[
+            Card(
+              color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(
+                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline, color: theme.colorScheme.primary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        l10n.movement_adjustment_edit_disabled,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           SizedBox(
             width: double.infinity,
             height: 48,

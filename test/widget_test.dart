@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:dinerox/app/providers.dart';
 import 'package:dinerox/data/database/database.dart';
 import 'package:dinerox/main.dart';
@@ -27,14 +28,21 @@ void main() {
 
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
+    await tester.pump(); // Clear the splash screen after animate exit completes
 
-    expect(find.text('Dinerox'), findsOneWidget);
-    expect(find.text('Empezar'), findsOneWidget);
-    expect(
-      find.text('Toma el control de tu dinero.\n'
-          'Sin conectar bancos. Sin complicaciones.'),
-      findsOneWidget,
-    );
+    // Verify we start at ORestoreScreen
+    expect(find.text('¿Tienes una copia de seguridad?'), findsOneWidget);
+    expect(find.text('Empezar de cero'), findsOneWidget);
+
+    // Force transition to T1HookScreen by jumping page directly on PageView controller
+    final PageView pageView = tester.widget(find.byType(PageView));
+    pageView.controller!.jumpToPage(1);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+
+    // Verify we are at T1HookScreen
+    expect(find.text('¿Sabes exactamente en qué gastas tu dinero cada mes?'), findsOneWidget);
+    expect(find.text('Descubre cómo →'), findsOneWidget);
   });
 
   testWidgets('Shows dashboard when onboarding completed', (tester) async {
@@ -51,7 +59,8 @@ void main() {
       ),
     );
 
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     expect(find.text('Inicio'), findsNWidgets(2));
   });

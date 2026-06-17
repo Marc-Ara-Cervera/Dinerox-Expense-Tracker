@@ -7,6 +7,7 @@ import '../../app/providers.dart';
 import '../../core/formatters/currency_formatter.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/helpers/category_translator.dart';
+import '../../shared/widgets/coach_mark_tooltip.dart';
 import 'widgets/movement_explorer_section.dart';
 
 class StatsScreen extends ConsumerStatefulWidget {
@@ -35,25 +36,18 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            l10n.stats_title,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.stats_subtitle,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 8),
 
           _buildPeriodSelector(theme, period, l10n),
           const SizedBox(height: 20),
 
-          _buildNetWorthCard(theme, netWorthAsync, period, l10n),
+          CoachMarkTooltip(
+            id: 'coach_mark_stats',
+            title: l10n.coach_mark_stats_title,
+            description: l10n.coach_mark_stats_desc,
+            direction: AxisDirection.down,
+            child: _buildNetWorthCard(theme, netWorthAsync, period, l10n),
+          ),
           const SizedBox(height: 14),
 
           _buildCategorySpendingCard(theme, spendingAsync, l10n),
@@ -92,9 +86,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   Widget _periodChip(
       ThemeData theme, String label, StatsPeriod value, StatsPeriod current) {
     final isSelected = value == current;
+
     return Expanded(
       child: GestureDetector(
-        onTap: () => ref.read(statsPeriodProvider.notifier).state = value,
+        onTap: () {
+          ref.read(statsPeriodProvider.notifier).state = value;
+        },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 10),
@@ -111,17 +108,20 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                   ]
                 : null,
           ),
-          child: Center(
-            child: Text(
-              label,
-              style: theme.textTheme.labelMedium?.copyWith(
-                fontWeight:
-                    isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected
-                    ? theme.colorScheme.onSurface
-                    : theme.colorScheme.onSurfaceVariant,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight:
+                      isSelected ? FontWeight.w600 : FontWeight.normal,
+                  color: isSelected
+                      ? theme.colorScheme.onSurface
+                      : theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -149,17 +149,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       ),
       child: async.when(
         data: (data) {
-          if (data.isEmpty || data.every((d) => d.balance == 0)) {
+          if (data.length < 2 || data.every((d) => d.balance == 0)) {
             return _emptyChart(theme, l10n.stats_no_balance);
           }
 
-          final latestEuro = data.last.balance / 100;
-          final firstEuro = data.first.balance / 100;
-          final diff = latestEuro - firstEuro;
-          final pct = firstEuro != 0
-              ? ((latestEuro - firstEuro) / firstEuro.abs() * 100).toStringAsFixed(1)
+          final latestCents = data.last.balance;
+          final firstCents = data.first.balance;
+          final diffCents = latestCents - firstCents;
+          final pct = firstCents != 0
+              ? (diffCents / firstCents.abs() * 100).toStringAsFixed(1)
               : '0.0';
-          final isUp = diff >= 0;
+          final isUp = diffCents >= 0;
 
           double minY = data.map((d) => d.balance / 100).reduce((a, b) => a < b ? a : b);
           double maxY = data.map((d) => d.balance / 100).reduce((a, b) => a > b ? a : b);
@@ -175,6 +175,114 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           final spots = data.asMap().entries.map((e) {
             return FlSpot(e.key.toDouble(), e.value.balance / 100);
           }).toList();
+
+          final chartWidget = LineChart(
+            LineChartData(
+              lineTouchData: LineTouchData(
+                handleBuiltInTouches: true,
+                touchCallback: (FlTouchEvent event, LineTouchResponse? response) {
+                  if (response == null || response.lineBarSpots == null || response.lineBarSpots!.isEmpty) {
+                    _lastTouchedIndex = null;
+                    return;
+                  }
+                  final index = response.lineBarSpots!.first.spotIndex;
+                  if (event is FlPanUpdateEvent || event is FlTapUpEvent || event is FlPanStartEvent) {
+                    if (index != _lastTouchedIndex) {
+                      HapticFeedback.selectionClick();
+                      _lastTouchedIndex = index;
+                    }
+                  } else if (event is FlPanEndEvent || event is FlPointerExitEvent) {
+                    _lastTouchedIndex = null;
+                  }
+                },
+                touchTooltipData: LineTouchTooltipData(
+                  getTooltipColor: (spot) => theme.colorScheme.surfaceContainerHighest,
+                  tooltipRoundedRadius: 8,
+                  getTooltipItems: (List<LineBarSpot> touchedSpots) {
+                    return touchedSpots.map((barSpot) {
+                      final index = barSpot.x.toInt();
+                      if (index >= 0 && index < data.length) {
+                        final cents = data[index].balance;
+                        return LineTooltipItem(
+                          formatCents(cents),
+                          theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                            fontWeight: FontWeight.bold,
+                          ) ?? const TextStyle(),
+                        );
+                      }
+                      return null;
+                    }).whereType<LineTooltipItem>().toList();
+                  },
+                ),
+              ),
+              gridData: FlGridData(
+                show: true,
+                drawVerticalLine: false,
+                horizontalInterval: maxY > minY
+                    ? ((maxY - minY) / 4).toDouble()
+                    : 1,
+                getDrawingHorizontalLine: (value) => FlLine(
+                  color: theme.colorScheme.outlineVariant
+                      .withValues(alpha: 0.15),
+                  strokeWidth: 1,
+                ),
+              ),
+              titlesData: FlTitlesData(
+                topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false)),
+                rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false)),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: 24,
+                    interval: _xInterval(data.length, period),
+                    getTitlesWidget: (value, meta) {
+                      final idx = value.toInt();
+                      if (idx < 0 || idx >= data.length) {
+                        return const SizedBox.shrink();
+                      }
+                      return _xLabel(theme, data[idx].date, period, l10n);
+                    },
+                  ),
+                ),
+                leftTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+              ),
+              borderData: FlBorderData(show: false),
+              lineBarsData: [
+                LineChartBarData(
+                  spots: spots,
+                  isCurved: true,
+                  curveSmoothness: 0.3,
+                  color: theme.colorScheme.primary,
+                  barWidth: 2.5,
+                  isStrokeCapRound: true,
+                  dotData: FlDotData(
+                    show: data.length <= 14,
+                    getDotPainter: (spot, percent, bar, index) =>
+                        FlDotCirclePainter(
+                      radius: 3,
+                      color: theme.colorScheme.surfaceContainerLowest,
+                      strokeWidth: 2,
+                      strokeColor: theme.colorScheme.primary,
+                    ),
+                  ),
+                  belowBarData: BarAreaData(
+                    show: true,
+                    color: theme.colorScheme.primary
+                        .withValues(alpha: 0.06),
+                  ),
+                ),
+              ],
+              minY: minY,
+              maxY: maxY,
+            ),
+            duration: const Duration(milliseconds: 350),
+            curve: Curves.easeOutCubic,
+          );
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,107 +349,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               const SizedBox(height: 20),
               SizedBox(
                 height: 180,
-                child: LineChart(
-                  LineChartData(
-                    lineTouchData: LineTouchData(
-                      handleBuiltInTouches: true,
-                      touchCallback: (FlTouchEvent event, LineTouchResponse? response) {
-                        if (response == null || response.lineBarSpots == null || response.lineBarSpots!.isEmpty) {
-                          _lastTouchedIndex = null;
-                          return;
-                        }
-                        final index = response.lineBarSpots!.first.spotIndex;
-                        if (event is FlPanUpdateEvent || event is FlTapUpEvent || event is FlPanStartEvent) {
-                          if (index != _lastTouchedIndex) {
-                            HapticFeedback.selectionClick();
-                            _lastTouchedIndex = index;
-                          }
-                        } else if (event is FlPanEndEvent || event is FlPointerExitEvent) {
-                          _lastTouchedIndex = null;
-                        }
-                      },
-                      touchTooltipData: LineTouchTooltipData(
-                        getTooltipColor: (spot) => theme.colorScheme.surfaceContainerHighest,
-                        tooltipRoundedRadius: 8,
-                        getTooltipItems: (List<LineBarSpot> touchedSpots) {
-                          return touchedSpots.map((barSpot) {
-                            final price = barSpot.y;
-                            return LineTooltipItem(
-                              formatCents((price * 100).toInt()),
-                              theme.textTheme.labelMedium?.copyWith(
-                                color: theme.colorScheme.onSurface,
-                                fontWeight: FontWeight.bold,
-                              ) ?? const TextStyle(),
-                            );
-                          }).toList();
-                        },
-                      ),
-                    ),
-                    gridData: FlGridData(
-                      show: true,
-                      drawVerticalLine: false,
-                      horizontalInterval: maxY > minY
-                          ? ((maxY - minY) / 4).toDouble()
-                          : 1,
-                      getDrawingHorizontalLine: (value) => FlLine(
-                        color: theme.colorScheme.outlineVariant
-                            .withValues(alpha: 0.15),
-                        strokeWidth: 1,
-                      ),
-                    ),
-                    titlesData: FlTitlesData(
-                      topTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false)),
-                      rightTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false)),
-                      bottomTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 24,
-                          interval: _xInterval(data.length, period),
-                          getTitlesWidget: (value, meta) {
-                            final idx = value.toInt();
-                            if (idx < 0 || idx >= data.length) {
-                              return const SizedBox.shrink();
-                            }
-                            return _xLabel(theme, data[idx].date, period, l10n);
-                          },
-                        ),
-                      ),
-                      leftTitles: const AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                    ),
-                    borderData: FlBorderData(show: false),
-                    lineBarsData: [
-                      LineChartBarData(
-                        spots: spots,
-                        isCurved: true,
-                        curveSmoothness: 0.3,
-                        color: theme.colorScheme.primary,
-                        barWidth: 2.5,
-                        isStrokeCapRound: true,
-                        dotData: FlDotData(
-                          show: data.length <= 14,
-                          getDotPainter: (spot, percent, bar, index) =>
-                              FlDotCirclePainter(
-                            radius: 3,
-                            color: theme.colorScheme.surfaceContainerLowest,
-                            strokeWidth: 2,
-                            strokeColor: theme.colorScheme.primary,
-                          ),
-                        ),
-                        belowBarData: BarAreaData(
-                          show: true,
-                          color: theme.colorScheme.primary
-                              .withValues(alpha: 0.06),
-                        ),
-                      ),
-                    ],
-                    minY: minY,
-                    maxY: maxY,
-                  ),
-                ),
+                child: chartWidget,
               ),
             ],
           );
@@ -429,19 +437,18 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       ),
       child: async.when(
         data: (data) {
-          if (data.isEmpty) {
+          final total = data.fold<int>(0, (s, d) => s + d.amount);
+          if (data.isEmpty || total == 0) {
             return _emptyChart(theme, l10n.stats_no_spending);
           }
-
-          final total = data.fold<int>(0, (s, d) => s + d.amount);
-          const categoryColors = [
-            Color(0xFF0B1C30),
-            Color(0xFF006C49),
-            Color(0xFFD3E4FE),
-            Color(0xFFBA1A1A),
-            Color(0xFF2A1700),
-            Color(0xFF565E74),
-            Color(0xFF7C839B),
+          final categoryColors = [
+            theme.colorScheme.primary,
+            theme.colorScheme.tertiary,
+            theme.colorScheme.secondary,
+            theme.colorScheme.error,
+            theme.colorScheme.primaryContainer,
+            theme.colorScheme.secondaryContainer,
+            theme.colorScheme.tertiaryContainer,
           ];
 
           return Column(
@@ -482,6 +489,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                             sectionsSpace: 0,
                             centerSpaceRadius: 45,
                           ),
+                          duration: const Duration(milliseconds: 350),
+                          curve: Curves.easeOutCubic,
                         ),
                         Column(
                           mainAxisSize: MainAxisSize.min,

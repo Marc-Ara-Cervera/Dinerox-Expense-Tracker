@@ -107,8 +107,25 @@ class FinnyToolExecutor {
 
   FinnyToolExecutor(this._db);
 
+  int? _safeInt(dynamic val) {
+    if (val == null) return null;
+    if (val is num) return val.toInt();
+    if (val is String) return int.tryParse(val);
+    return null;
+  }
+
+  String? _safeString(dynamic val) {
+    if (val == null) return null;
+    return val.toString();
+  }
+
   Future<String> execute(String functionName, String argumentsJson) async {
-    final args = jsonDecode(argumentsJson) as Map<String, dynamic>;
+    Map<String, dynamic> args;
+    try {
+      args = jsonDecode(argumentsJson) as Map<String, dynamic>;
+    } catch (e) {
+      return 'Error al decodificar argumentos de la función: $e';
+    }
 
     switch (functionName) {
       case 'getMovimientos':
@@ -133,12 +150,12 @@ class FinnyToolExecutor {
   }
 
   Future<String> _getMovimientos(Map<String, dynamic> args) async {
-    final fromStr = args['from'] as String?;
-    final toStr = args['to'] as String?;
-    final category = args['category'] as String?;
-    final query = (args['query'] as String?)?.toLowerCase();
-    final type = args['type'] as String?;
-    final limit = (args['limit'] as num?)?.toInt() ?? 20;
+    final fromStr = _safeString(args['from']);
+    final toStr = _safeString(args['to']);
+    final category = _safeString(args['category']);
+    final query = _safeString(args['query'])?.toLowerCase();
+    final type = _safeString(args['type']);
+    final limit = _safeInt(args['limit']) ?? 20;
 
     DateTime from = DateTime(2000);
     DateTime to = DateTime(2100);
@@ -189,12 +206,19 @@ class FinnyToolExecutor {
     int totalExp = 0, totalInc = 0;
     for (final m in results) {
       final catName = m.categoryId != null ? (catMap[m.categoryId]?.name ?? '?') : '';
-      final sign = m.type == MovementType.income ? '+' : '-';
-      final typeChar = m.type == MovementType.transfer ? '↔' : sign;
+      final sign = (m.type == MovementType.income || (m.type == MovementType.adjustment && m.amount >= 0)) ? '+' : '-';
+      final typeChar = m.type == MovementType.transfer ? '↔' : (m.type == MovementType.adjustment ? '🔧' : sign);
       final note = m.note != null && m.note!.isNotEmpty ? ' (${m.note})' : '';
-      buf.writeln('  ${_fmt(m.date)} $typeChar${formatCents(m.amount)} $catName$note');
+      buf.writeln('  ${_fmt(m.date)} $typeChar${formatCents(m.amount.abs())} $catName$note');
       if (m.type == MovementType.expense) totalExp += m.amount;
       if (m.type == MovementType.income) totalInc += m.amount;
+      if (m.type == MovementType.adjustment) {
+        if (m.amount >= 0) {
+          totalInc += m.amount;
+        } else {
+          totalExp += m.amount.abs();
+        }
+      }
     }
     if (totalExp > 0) buf.writeln('Total gastos: ${formatCents(totalExp)}');
     if (totalInc > 0) buf.writeln('Total ingresos: ${formatCents(totalInc)}');
@@ -203,11 +227,33 @@ class FinnyToolExecutor {
 
   Future<String> _getGastoPorCategoria(Map<String, dynamic> args) async {
     final now = DateTime.now();
-    final year = (args['year'] as num?)?.toInt() ?? now.year;
-    final month = (args['month'] as num?)?.toInt() ?? now.month;
-    final lastDay = DateTime(year, month + 1, 0).day;
-    final from = DateTime(year, month, 1);
-    final to = DateTime(year, month, lastDay + 1);
+    final explicitYear = _safeInt(args['year']);
+    final explicitMonth = _safeInt(args['month']);
+    
+    final settings = await _db.ensureSettings();
+    final DateTime from;
+    final DateTime to;
+    final String label;
+    
+    if (explicitYear == null && explicitMonth == null && settings.cycleEnabled) {
+      final currentCycle = await _db.getCurrentCycle();
+      if (currentCycle != null) {
+        from = currentCycle.startDate;
+        to = currentCycle.endDate ?? DateTime.now().add(const Duration(days: 30));
+        label = 'ciclo actual (desde ${from.day}/${from.month})';
+      } else {
+        from = DateTime(now.year, now.month, 1);
+        to = DateTime(now.year, now.month + 1, 1);
+        label = '${_monthName(now.month)} de ${now.year}';
+      }
+    } else {
+      final year = explicitYear ?? now.year;
+      final month = explicitMonth ?? now.month;
+      final lastDay = DateTime(year, month + 1, 0).day;
+      from = DateTime(year, month, 1);
+      to = DateTime(year, month, lastDay + 1);
+      label = '${_monthName(month)} de $year';
+    }
 
     final moves = await _db.filteredMovements(from: from, to: to);
     final cats = await _db.allCategories();
@@ -226,12 +272,12 @@ class FinnyToolExecutor {
       total += m.amount;
     }
 
-    if (spending.isEmpty) return 'No hay gastos en ${_monthName(month)} de $year.';
+    if (spending.isEmpty) return 'No hay gastos en $label.';
 
     final entries = spending.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 
     final buf = StringBuffer();
-    buf.writeln('Gasto en ${_monthName(month)} $year (total: ${formatCents(total)}):');
+    buf.writeln('Gasto en $label (total: ${formatCents(total)}):');
     for (final e in entries) {
       final cat = catMap[e.key];
       final pct = total > 0 ? (e.value / total * 100).toStringAsFixed(0) : '0';
@@ -241,7 +287,7 @@ class FinnyToolExecutor {
   }
 
   Future<String> _getHucha(Map<String, dynamic> args) async {
-    final name = args['name'] as String;
+    final name = _safeString(args['name']) ?? '';
     final jars = await _db.allJars();
     final jar = jars.where((j) => j.name.toLowerCase() == name.toLowerCase() && !j.archived).firstOrNull;
 
@@ -300,10 +346,42 @@ class FinnyToolExecutor {
       catMap[c.id] = c.name;
     }
 
+    final settings = await _db.ensureSettings();
+    final ({DateTime start, DateTime end}) boundaries;
+    final bool isCycle;
+    if (settings.cycleEnabled) {
+      final currentCycle = await _db.getCurrentCycle();
+      if (currentCycle != null) {
+        boundaries = (
+          start: currentCycle.startDate,
+          end: currentCycle.endDate ?? DateTime.now().add(const Duration(days: 30)),
+        );
+        isCycle = true;
+      } else {
+        boundaries = (
+          start: DateTime(now.year, now.month, 1),
+          end: DateTime(now.year, now.month + 1, 1),
+        );
+        isCycle = false;
+      }
+    } else {
+      boundaries = (
+        start: DateTime(now.year, now.month, 1),
+        end: DateTime(now.year, now.month + 1, 1),
+      );
+      isCycle = false;
+    }
+
     final buf = StringBuffer();
-    buf.writeln('Presupuestos ${_monthName(now.month)}:');
+    if (isCycle) {
+      final fromStr = '${boundaries.start.day}/${boundaries.start.month}';
+      buf.writeln('Presupuestos ciclo actual (desde $fromStr):');
+    } else {
+      buf.writeln('Presupuestos ${_monthName(now.month)}:');
+    }
+
     for (final b in budgets) {
-      final spent = await _db.spendingForCategoryAndMonth(b.categoryId, now.year, now.month);
+      final spent = await _db.spendingForCategoryInRange(b.categoryId, boundaries.start, boundaries.end);
       final catName = catMap[b.categoryId] ?? '?';
       final pct = b.amount > 0 ? (spent / b.amount * 100).toStringAsFixed(0) : '0';
       final warning = b.amount > 0 && spent >= b.amount * 0.8 ? ' ⚠️' : '';
@@ -314,11 +392,34 @@ class FinnyToolExecutor {
 
   Future<String> _getFlujoCaja(Map<String, dynamic> args) async {
     final now = DateTime.now();
-    final year = (args['year'] as num?)?.toInt() ?? now.year;
-    final month = (args['month'] as num?)?.toInt() ?? now.month;
-    final months = (args['months'] as num?)?.toInt() ?? 1;
+    final explicitYear = _safeInt(args['year']);
+    final explicitMonth = _safeInt(args['month']);
+    final months = _safeInt(args['months']) ?? 1;
 
+    final settings = await _db.ensureSettings();
     final buf = StringBuffer();
+
+    if (explicitYear == null && explicitMonth == null && settings.cycleEnabled) {
+      final cycles = await _db.getAllCycles();
+      if (cycles.isNotEmpty) {
+        final count = months.clamp(1, cycles.length);
+        for (int i = count - 1; i >= 0; i--) {
+          final cycle = cycles[i];
+          final start = cycle.startDate;
+          final end = cycle.endDate ?? DateTime.now().add(const Duration(days: 30));
+          final cf = await _db.cashFlowForDateRange(start, end);
+          final net = cf.income - cf.expense;
+          final netSign = net >= 0 ? '+' : '';
+          final startStr = '${start.day}/${start.month}/${start.year}';
+          final endStr = cycle.endDate != null ? '${cycle.endDate!.day}/${cycle.endDate!.month}/${cycle.endDate!.year}' : 'actual';
+          buf.writeln('Ciclo ($startStr a $endStr): +${formatCents(cf.income)} / -${formatCents(cf.expense)} (neto: $netSign${formatCents(net.abs())})');
+        }
+        return buf.toString();
+      }
+    }
+
+    final year = explicitYear ?? now.year;
+    final month = explicitMonth ?? now.month;
     for (int i = months - 1; i >= 0; i--) {
       int m = month - i;
       int y = year;

@@ -10,11 +10,15 @@ class ProfileService {
   static const _fileName = 'finny_profile.json';
 
   Future<UserProfile?> load() async {
-    final dir = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dir.path, _fileName));
-    if (!await file.exists()) return null;
-    final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    return UserProfile.fromJson(json);
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final file = File(p.join(dir.path, _fileName));
+      if (!await file.exists()) return null;
+      final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      return UserProfile.fromJson(json);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> save(UserProfile profile) async {

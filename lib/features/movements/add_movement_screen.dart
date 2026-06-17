@@ -42,6 +42,8 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
   bool _roundupEnabled = false;
   DateTime _selectedDate = DateTime.now();
   final _noteController = TextEditingController();
+  final _noteFocusNode = FocusNode();
+  bool _isSaving = false;
   String? _clipboardAmountText;
   int? _clipboardAmountCents;
   int? _previousAmountCents;
@@ -97,8 +99,16 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
 
   @override
   void dispose() {
+    _noteFocusNode.removeListener(_onNoteFocusChange);
+    _noteFocusNode.dispose();
     _noteController.dispose();
     super.dispose();
+  }
+
+  void _onNoteFocusChange() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   void _onDigit(int digit) {
@@ -160,7 +170,7 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
   }
 
   void _cycleType(int direction) {
-    final types = MovementType.values;
+    final types = MovementType.values.where((t) => t != MovementType.adjustment).toList();
     final currentIndex = types.indexOf(_type);
     final newIndex = (currentIndex + direction) % types.length;
     final newType = types[newIndex < 0 ? types.length - 1 : newIndex];
@@ -177,6 +187,7 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
         MovementType.expense => CategoryType.expense,
         MovementType.income => CategoryType.income,
         MovementType.transfer => CategoryType.both,
+        MovementType.adjustment => CategoryType.both,
       };
 
   void _openCategoryPicker(List<CategoryData> categories) {
@@ -244,6 +255,7 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
     if (_activeOperator != null && _previousAmountCents != null) {
       _evaluate();
     }
@@ -261,45 +273,52 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
       return;
     }
 
-    final service = ref.read(movementServiceProvider);
-    final result = await service.saveMovement(
-      amountCents: _amountCents,
-      type: _type,
-      accountId: _selectedAccount!.id,
-      date: _selectedDate,
-      categoryId: _isTransfer ? null : _selectedCategory!.id,
-      toAccountId: _isTransfer && !_destIsJar ? _selectedToAccount?.id : null,
-      jarId: _isTransfer && _destIsJar
-          ? _selectedToJar?.id
-          : _isTransfer
-              ? null
-              : _selectedJar?.id,
-      note: _noteController.text.trim().isEmpty
-          ? null
-          : _noteController.text.trim(),
-      roundupEnabled: _roundupEnabled,
-      existingId: widget.existing?.id,
-      existingAmount: widget.existing?.amount,
-    );
-
-    if (!mounted) return;
-
-    if (result.success) {
-      ref.read(movementsVersionProvider.notifier).state++;
-      if (_roundupEnabled && _type == MovementType.expense && _roundupAmount > 0) {
-        ref.invalidate(jarsProvider);
-      }
-      Navigator.of(context).pop(true);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result.message),
-          backgroundColor: Colors.red.shade600,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          duration: const Duration(seconds: 3),
-        ),
+    setState(() => _isSaving = true);
+    try {
+      final service = ref.read(movementServiceProvider);
+      final result = await service.saveMovement(
+        amountCents: _amountCents,
+        type: _type,
+        accountId: _selectedAccount!.id,
+        date: _selectedDate,
+        categoryId: _isTransfer ? null : _selectedCategory!.id,
+        toAccountId: _isTransfer && !_destIsJar ? _selectedToAccount?.id : null,
+        jarId: _isTransfer && _destIsJar
+            ? _selectedToJar?.id
+            : _isTransfer
+                ? null
+                : _selectedJar?.id,
+        note: _noteController.text.trim().isEmpty
+            ? null
+            : _noteController.text.trim(),
+        roundupEnabled: _roundupEnabled,
+        existingId: widget.existing?.id,
+        existingAmount: widget.existing?.amount,
       );
+
+      if (!mounted) return;
+
+      if (result.success) {
+        ref.read(movementsVersionProvider.notifier).state++;
+        if (_roundupEnabled && _type == MovementType.expense && _roundupAmount > 0) {
+          ref.invalidate(jarsProvider);
+        }
+        Navigator.of(context).pop(true);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(result.message),
+            backgroundColor: Colors.red.shade600,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
     }
   }
 
@@ -395,16 +414,18 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
                         textAlign: TextAlign.center,
                       ),
                     ],
-                    const SizedBox(height: 12),
-                    NumPad(
-                      onDigit: _onDigit,
-                      onBackspace: _onBackspace,
-                      onClear: _onClear,
-                      onPlus: () => _onOperator('+'),
-                      onMinus: () => _onOperator('−'),
-                      onEqual: _evaluate,
-                      onDecimal: _onDecimalShortcut,
-                    ),
+                    if (!_noteFocusNode.hasFocus) ...[
+                      const SizedBox(height: 12),
+                      NumPad(
+                        onDigit: _onDigit,
+                        onBackspace: _onBackspace,
+                        onClear: _onClear,
+                        onPlus: () => _onOperator('+'),
+                        onMinus: () => _onOperator('−'),
+                        onEqual: _evaluate,
+                        onDecimal: _onDecimalShortcut,
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -624,9 +645,12 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
                             constraints: const BoxConstraints(minHeight: 48),
                             child: TextField(
                               controller: _noteController,
+                              focusNode: _noteFocusNode,
+                              maxLength: 150,
                               decoration: InputDecoration(
                                 hintText: l10n.movement_note_hint,
                                 isDense: true,
+                                counterText: '',
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 12,
                                   vertical: 12,
@@ -684,7 +708,7 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
                       width: double.infinity,
                       height: 50,
                       child: FilledButton.icon(
-                        onPressed: _formValid ? _save : null,
+                        onPressed: (_formValid && !_isSaving) ? _save : null,
                         icon: const Icon(Icons.check_circle),
                         label: Text(
                           l10n.movement_save_button,
@@ -972,9 +996,12 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
                           constraints: const BoxConstraints(minHeight: 48),
                           child: TextField(
                             controller: _noteController,
+                            focusNode: _noteFocusNode,
+                            maxLength: 150,
                             decoration: InputDecoration(
                               hintText: l10n.movement_note_hint,
                               isDense: true,
+                              counterText: '',
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12,
                                 vertical: 12,
@@ -1027,22 +1054,24 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
                     ),
                   ),
 
-                  NumPad(
-                    onDigit: _onDigit,
-                    onBackspace: _onBackspace,
-                    onClear: _onClear,
-                    onPlus: () => _onOperator('+'),
-                    onMinus: () => _onOperator('−'),
-                    onEqual: _evaluate,
-                    onDecimal: _onDecimalShortcut,
-                  ),
-                  const SizedBox(height: 12),
+                  if (!_noteFocusNode.hasFocus) ...[
+                    NumPad(
+                      onDigit: _onDigit,
+                      onBackspace: _onBackspace,
+                      onClear: _onClear,
+                      onPlus: () => _onOperator('+'),
+                      onMinus: () => _onOperator('−'),
+                      onEqual: _evaluate,
+                      onDecimal: _onDecimalShortcut,
+                    ),
+                    const SizedBox(height: 12),
+                  ],
 
                   SizedBox(
                     width: double.infinity,
                     height: 50,
                     child: FilledButton.icon(
-                      onPressed: _formValid ? _save : null,
+                      onPressed: (_formValid && !_isSaving) ? _save : null,
                       icon: const Icon(Icons.check_circle),
                       label: Text(
                         l10n.movement_save_button,
@@ -1073,8 +1102,12 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
         title: Text(_isEditing ? l10n.movement_edit_title : l10n.movement_new_title),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: buildBody(),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        behavior: HitTestBehavior.opaque,
+        child: SafeArea(
+          child: buildBody(),
+        ),
       ),
     );
   }
@@ -1247,6 +1280,7 @@ class _AddMovementScreenState extends ConsumerState<AddMovementScreen> {
   @override
   void initState() {
     super.initState();
+    _noteFocusNode.addListener(_onNoteFocusChange);
 
     if (_isEditing) {
       final m = widget.existing!;

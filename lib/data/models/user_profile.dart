@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+
 class UserProfile {
   final String name;
   final String occupation;
@@ -7,6 +9,15 @@ class UserProfile {
   final String? financialConcern;
   final DateTime createdAt;
 
+  // Nuevos campos v2
+  final int? monthlySalaryNetCents;
+  final int? workingHoursPerMonth;
+  final int distribNeeds;
+  final int distribWants;
+  final int distribSavings;
+  final DateTime? lastReflectionDate;
+  final String? lastTipId;
+
   UserProfile({
     required this.name,
     required this.occupation,
@@ -15,6 +26,13 @@ class UserProfile {
     this.financialGoal,
     this.financialConcern,
     required this.createdAt,
+    this.monthlySalaryNetCents,
+    this.workingHoursPerMonth,
+    this.distribNeeds = 50,
+    this.distribWants = 30,
+    this.distribSavings = 20,
+    this.lastReflectionDate,
+    this.lastTipId,
   });
 
   String get personalityLabel {
@@ -32,6 +50,21 @@ class UserProfile {
     }
   }
 
+  String getLocalizedPersonalityLabel(AppLocalizations l10n) {
+    switch (personality) {
+      case 'directo':
+        return l10n.personality_direct;
+      case 'calido':
+        return l10n.personality_warm;
+      case 'analitico':
+        return l10n.personality_analytical;
+      case 'motivador':
+        return l10n.personality_motivational;
+      default:
+        return personality;
+    }
+  }
+
   Map<String, dynamic> toJson() => {
         'name': name,
         'occupation': occupation,
@@ -40,6 +73,13 @@ class UserProfile {
         'financialGoal': financialGoal,
         'financialConcern': financialConcern,
         'createdAt': createdAt.toIso8601String(),
+        'monthlySalaryNetCents': monthlySalaryNetCents,
+        'workingHoursPerMonth': workingHoursPerMonth,
+        'distribNeeds': distribNeeds,
+        'distribWants': distribWants,
+        'distribSavings': distribSavings,
+        'lastReflectionDate': lastReflectionDate?.toIso8601String(),
+        'lastTipId': lastTipId,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -50,5 +90,14 @@ class UserProfile {
         financialGoal: json['financialGoal'] as String?,
         financialConcern: json['financialConcern'] as String?,
         createdAt: DateTime.parse(json['createdAt'] as String),
+        monthlySalaryNetCents: json['monthlySalaryNetCents'] as int?,
+        workingHoursPerMonth: json['workingHoursPerMonth'] as int?,
+        distribNeeds: json['distribNeeds'] as int? ?? 50,
+        distribWants: json['distribWants'] as int? ?? 30,
+        distribSavings: json['distribSavings'] as int? ?? 20,
+        lastReflectionDate: json['lastReflectionDate'] != null
+            ? DateTime.parse(json['lastReflectionDate'] as String)
+            : null,
+        lastTipId: json['lastTipId'] as String?,
       );
 }

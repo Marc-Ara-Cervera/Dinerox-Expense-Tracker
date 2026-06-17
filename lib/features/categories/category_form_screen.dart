@@ -6,7 +6,6 @@ import '../../app/providers.dart';
 import '../../data/database/database.dart';
 import '../../core/icon_resolver.dart';
 import '../../l10n/app_localizations.dart';
-import '../upgrade/upgrade_screen.dart';
 
 class CategoryFormScreen extends ConsumerStatefulWidget {
   final CategoryData? existing;
@@ -23,6 +22,8 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
   CategoryType _type = CategoryType.expense;
   String _selectedIcon = 'restaurant';
   String _selectedColor = '#FF6B6B';
+  final _formKey = GlobalKey<FormState>();
+  bool _isSaving = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -81,36 +82,38 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
   }
 
   Future<void> _save() async {
-    final name = _nameController.text.trim();
-    if (name.isEmpty) return;
+    if (_isSaving) return;
+    if (!_formKey.currentState!.validate()) return;
 
-    final service = ref.read(categoryServiceProvider);
+    setState(() => _isSaving = true);
+    try {
+      final name = _nameController.text.trim();
+      final service = ref.read(categoryServiceProvider);
 
-    final result = await service.saveCategory(
-      name: name,
-      icon: _selectedIcon,
-      color: _selectedColor,
-      type: _type,
-      existingId: widget.existing?.id,
-    );
-
-    if (!mounted) return;
-
-    if (!result.success && result.message.startsWith('PRO_LIMIT:')) {
-      final featureName = result.message.split(':')[1];
-      await showProRequiredDialog(context, featureName: featureName, ref: ref);
-      return;
-    }
-
-    if (!result.success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+      final result = await service.saveCategory(
+        name: name,
+        icon: _selectedIcon,
+        color: _selectedColor,
+        type: _type,
+        existingId: widget.existing?.id,
       );
-      return;
-    }
 
-    ref.invalidate(categoriesProvider);
-    if (mounted) Navigator.of(context).pop(true);
+      if (!mounted) return;
+
+
+      if (!result.success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+        );
+        return;
+      }
+
+      ref.read(movementsVersionProvider.notifier).state++;
+      ref.invalidate(categoriesProvider);
+      if (mounted) Navigator.of(context).pop(true);
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
   Future<void> _delete() async {
@@ -177,21 +180,31 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: ListView(
-            children: [
-              const SizedBox(height: 16),
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              children: [
+                const SizedBox(height: 16),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextFormField(
-              controller: _nameController,
-              decoration: InputDecoration(
-                labelText: l10n.label_name,
-                border: const OutlineInputBorder(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextFormField(
+                controller: _nameController,
+                maxLength: 30,
+                decoration: InputDecoration(
+                  labelText: l10n.label_name,
+                  border: const OutlineInputBorder(),
+                  counterText: '',
+                ),
+                textCapitalization: TextCapitalization.sentences,
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return l10n.account_name_validation;
+                  }
+                  return null;
+                },
               ),
-              textCapitalization: TextCapitalization.sentences,
             ),
-          ),
 
           const SizedBox(height: 16),
 
@@ -335,7 +348,8 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
           ],
 
               const SizedBox(height: 32),
-            ],
+              ],
+            ),
           ),
         ),
       ),

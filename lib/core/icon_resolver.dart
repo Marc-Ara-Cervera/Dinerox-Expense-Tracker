@@ -42,6 +42,10 @@ IconData iconDataFromString(String iconName) {
       return Icons.pets;
     case 'card_giftcard':
       return Icons.card_giftcard;
+    case 'receipt_long':
+      return Icons.receipt_long;
+    case 'tune':
+      return Icons.tune;
     default:
       return Icons.account_balance;
   }

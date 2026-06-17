@@ -1,0 +1,32 @@
+[
+  {
+    "id": "myth_001",
+    "mito": "Investing in the stock market is like playing in a casino",
+    "realidad": "On the contrary! In the short term, it can certainly feel like an unpredictable roller coaster. But in the long term (10+ years) and using **diversified index funds**, you are not betting on red or black. You are buying a small share in the engine of the global economy: thousands of companies striving to innovate and grow every day. While casinos are designed so that the house always wins, long-term investing leverages the historical trend of global growth to multiply your savings.",
+    "principio": "P4"
+  },
+  {
+    "id": "myth_002",
+    "mito": "Renting a home is throwing money away",
+    "realidad": "This is a frequently repeated phrase, but it is false. Renting is not throwing money away: **it buys flexibility, peace of mind, and eliminates hidden costs**. When you rent, you forget about building repairs, property taxes, home insurance, and buying costs (which typically devour 10% of the property's price). If you rent and leverage the monthly difference by **systematically investing** it in productive assets, in the long run you can end up accumulating a higher net worth than by purchasing an oversized house.",
+    "principio": "P5"
+  },
+  {
+    "id": "myth_003",
+    "mito": "You need a lot of money to start saving or investing",
+    "realidad": "Not at all! That is a myth from the last century. Today, thanks to index funds and micro-savings, you can start investing with as little as **1 € or 50 € a month**. The magic here lies not in the amount of money you put in today, but in **the habit of consistency** and the power of **compound interest**. Starting early with a small amount will always beat starting late with a large sum, because time is the most crucial factor in multiplying your savings.",
+    "principio": "P1"
+  },
+  {
+    "id": "myth_004",
+    "mito": "Credit cards with low monthly payments are free money",
+    "realidad": "Watch out—this is one of the most dangerous traps in the financial system. Deferred payment or revolving credit cards hide brutal interest rates (between **15% and 25% APR**). By paying very low monthly installments, you are barely paying off the borrowed money; most of your payment goes toward interest. This creates **inverse compound interest** (a financial black hole) that will keep you paying double or triple for your purchases for years.",
+    "principio": "P3"
+  },
+  {
+    "id": "myth_005",
+    "mito": "Saving in a checking account is the safest option",
+    "realidad": "This is a harmful illusion of safety. Although seeing the same number on your screen gives you peace of mind, your idle money is losing the battle against **inflation** (the rising cost of living). If inflation is around 3% annually, your savings lose purchasing power every single day. Keeping your money sitting still in the long run is, ironically, the only way to **lose money with 100% certainty**.",
+    "principio": "P4"
+  }
+]

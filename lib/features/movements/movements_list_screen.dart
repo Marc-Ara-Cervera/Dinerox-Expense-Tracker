@@ -55,6 +55,7 @@ class _MovementsListScreenState extends ConsumerState<MovementsListScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    ref.watch(activeCurrencyProvider); // Fuerza rebuild si cambia la divisa
     final version = ref.watch(movementsVersionProvider);
 
     if (version != _lastVersion) {

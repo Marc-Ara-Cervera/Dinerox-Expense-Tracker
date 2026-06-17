@@ -34,10 +34,7 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
       ),
       body: accountsAsync.when(
         data: (allAccounts) {
-          final active = allAccounts.where((a) => !a.archived).toList();
-          final archived = allAccounts.where((a) => a.archived).toList();
-
-          if (active.isEmpty && archived.isEmpty) {
+          if (allAccounts.isEmpty) {
             return Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -68,18 +65,7 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              ...active.map((a) => _accountCard(theme, a, l10n)),
-              if (archived.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text(
-                  l10n.accounts_list_archived_header,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ...archived.map((a) => _accountCard(theme, a, l10n, archived: true)),
-              ],
+              ...allAccounts.map((a) => _accountCard(theme, a, l10n)),
               const SizedBox(height: 80),
             ],
           );
@@ -90,15 +76,14 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
     );
   }
 
-  Widget _accountCard(ThemeData theme, AccountData account, AppLocalizations l10n,
-      {bool archived = false}) {
+  Widget _accountCard(ThemeData theme, AccountData account, AppLocalizations l10n) {
     final balanceAsync = ref.watch(currentBalanceProvider(account.id));
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => archived ? null : _editAccount(account),
+        onTap: () => _editAccount(account),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -106,9 +91,7 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
               Icon(
                 iconDataFromString(account.icon),
                 size: 32,
-                color: archived
-                    ? theme.colorScheme.onSurfaceVariant
-                    : theme.colorScheme.primary,
+                color: theme.colorScheme.primary,
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -119,9 +102,6 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
                       account.name,
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: archived
-                            ? theme.colorScheme.onSurfaceVariant
-                            : null,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -148,16 +128,8 @@ class _AccountsListScreenState extends ConsumerState<AccountsListScreen> {
                   ],
                 ),
               ),
-              if (archived)
-                Chip(
-                  label: Text(l10n.account_archived_chip),
-                  labelStyle: theme.textTheme.labelSmall,
-                  backgroundColor:
-                      theme.colorScheme.surfaceContainerHighest,
-                ),
-              if (!archived)
-                Icon(Icons.chevron_right,
-                    color: theme.colorScheme.onSurfaceVariant),
+              Icon(Icons.chevron_right,
+                  color: theme.colorScheme.onSurfaceVariant),
             ],
           ),
         ),

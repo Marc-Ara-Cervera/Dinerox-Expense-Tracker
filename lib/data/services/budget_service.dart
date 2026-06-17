@@ -12,6 +12,20 @@ class BudgetService {
     required int amountCents,
     String? existingId,
   }) async {
+    final settings = await _db.ensureSettings();
+    if (!settings.isPro) {
+      if (existingId == null) {
+        final all = await _db.allBudgets();
+        final activeCount = all.where((b) => !b.archived).length;
+        if (activeCount >= 1) {
+          return (
+            success: false,
+            message: 'PRO_LIMIT:Presupuestos:Has alcanzado el límite de 1 presupuesto activo en la versión gratuita. Consigue Pro para añadir presupuestos ilimitados.',
+          );
+        }
+      }
+    }
+
     if (existingId != null) {
       final existing = await _db.budgetById(existingId);
       if (existing == null) {

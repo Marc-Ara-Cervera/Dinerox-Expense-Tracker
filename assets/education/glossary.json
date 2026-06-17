@@ -1,0 +1,50 @@
+[
+  {
+    "id": "term_001",
+    "termino": "Activo",
+    "definicion": "Cualquier recurso u objeto de valor que tiene la capacidad de **poner dinero en tu bolsillo** de forma recurrente o futura (por ejemplo, acciones que pagan dividendos, una vivienda alquilada a un inquilino, o un negocio automatizado).",
+    "principio": "P4"
+  },
+  {
+    "id": "term_002",
+    "termino": "Pasivo",
+    "definicion": "Cualquier obligación, compromiso o deuda que **saca dinero de tu bolsillo** de forma constante (por ejemplo, el préstamo del coche, los intereses de una tarjeta de crédito, o la hipoteca de tu vivienda habitual).",
+    "principio": "P3"
+  },
+  {
+    "id": "term_003",
+    "termino": "Interés Compuesto",
+    "definicion": "El efecto bola de nieve financiero. Consiste en reinvertir los beneficios generados por una inversión para que, en el siguiente periodo, esos intereses **generen nuevos intereses a su vez**, multiplicando tu capital de forma exponencial con el tiempo.",
+    "principio": "P4"
+  },
+  {
+    "id": "term_004",
+    "termino": "Fondo de Emergencia",
+    "definicion": "Tu extintor personal de incendios financieros. Es un colchón de dinero en efectivo, guardado en un lugar muy seguro y accesible, destinado **exclusivamente a cubrir gastos imprevistos** de supervivencia (despido, reparaciones urgentes, salud). Lo ideal es acumular entre **3 y 6 meses** de tus gastos básicos.",
+    "principio": "P2"
+  },
+  {
+    "id": "term_005",
+    "termino": "Inflación",
+    "definicion": "El ladrón invisible de tus ahorros. Es el aumento generalizado y continuo de los precios de las cosas. Si tu dinero se queda quieto en el banco sin generar intereses, la inflación provoca que cada año **puedas comprar menos cosas** con la misma cantidad.",
+    "principio": "P4"
+  },
+  {
+    "id": "term_006",
+    "termino": "Fondo Indexado",
+    "definicion": "Un fondo de inversión de bajo coste que no intenta ganarle a la bolsa adivinando el futuro, sino que simplemente **copia a un índice entero** (como el S&P 500 o el mercado mundial). Es la forma más barata, cómoda y diversificada de invertir a largo plazo.",
+    "principio": "P4"
+  },
+  {
+    "id": "term_007",
+    "termino": "TAE (Tasa Anual Equivalente)",
+    "definicion": "La brújula para comparar el coste o rendimiento real de los productos financieros. A diferencia del tipo de interés nominal (TIN), la TAE **incluye todas las comisiones, gastos y la frecuencia de los pagos**, mostrándote el porcentaje real que pagarás o recibirás al cabo de un año.",
+    "principio": "P3"
+  },
+  {
+    "id": "term_008",
+    "termino": "Inflación del Estilo de Vida",
+    "definicion": "La trampa de gastar más a medida que ganas más. Cuando consigues un aumento o un nuevo ingreso y, en lugar de ahorrar la diferencia, **subes tu nivel de vida automáticamente** (compras un coche mejor, comes en sitios más caros, etc.), manteniéndote atrapado en la carrera de la rata.",
+    "principio": "P5"
+  }
+]

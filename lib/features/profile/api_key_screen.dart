@@ -1,11 +1,9 @@
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/app_localizations.dart';
-import '../upgrade/upgrade_screen.dart';
 
 const _storage = FlutterSecureStorage();
 const _apiKeyKey = 'deepseek_api_key';
@@ -45,6 +43,19 @@ class _ApiKeyScreenState extends ConsumerState<ApiKeyScreen> {
   Future<void> _save() async {
     final key = _keyController.text.trim();
     if (key.isEmpty) return;
+
+    if (!key.startsWith('sk-') || key.length < 20) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('La clave de API debe comenzar con "sk-" y tener al menos 20 caracteres.'),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+      return;
+    }
 
     await _storage.write(key: _apiKeyKey, value: key);
 
@@ -93,7 +104,6 @@ class _ApiKeyScreenState extends ConsumerState<ApiKeyScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final isPro = ref.watch(isProProvider);
 
     if (_loading) {
       return Scaffold(
@@ -107,112 +117,7 @@ class _ApiKeyScreenState extends ConsumerState<ApiKeyScreen> {
         title: Text(l10n.apiKey_title),
         centerTitle: true,
       ),
-      body: isPro
-          ? _buildProContent(theme, l10n)
-          : _buildProBanner(theme, l10n),
-    );
-  }
-
-  Widget _buildProBanner(ThemeData theme, AppLocalizations l10n) {
-    return ListView(
-      children: [
-        const SizedBox(height: 32),
-
-        Center(
-          child: CircleAvatar(
-            radius: 40,
-            backgroundColor: theme.colorScheme.primaryContainer,
-            child: Icon(
-              Icons.psychology,
-              size: 40,
-              color: theme.colorScheme.onPrimaryContainer,
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Center(
-          child: Text(
-            l10n.apiKey_finnyName,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-
-        const SizedBox(height: 24),
-
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2),
-              ),
-            ),
-            child: Column(
-              children: [
-                Text(
-                  l10n.finny_locked_description,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                    height: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  height: 44,
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                            builder: (_) => const UpgradeScreen()),
-                      );
-                    },
-                    icon: const Icon(Icons.lock_open, size: 18),
-                    label: Text(l10n.finny_locked_unlock),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF0B1C30),
-                      foregroundColor: Colors.white,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
-        const SizedBox(height: 24),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.info_outline,
-                    size: 18, color: theme.colorScheme.onSurfaceVariant),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.apiKey_privacyNote,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+      body: _buildProContent(theme, l10n),
     );
   }
 

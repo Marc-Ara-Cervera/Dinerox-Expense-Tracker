@@ -136,16 +136,7 @@ class BudgetsListContent extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () => _delete(context, budget, ref),
-                    child: Text(
-                      l10n.budget_delete_button,
-                      style: TextStyle(
-                        color: theme.colorScheme.error,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
+
                 ],
               ),
               const SizedBox(height: 14),

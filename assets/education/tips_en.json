@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "tip_001",
+    "principio": "P1",
+    "texto_corto": "Have you paid yourself first? Experts recommend setting aside 10% to 20% of your income as soon as you get paid.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_002",
+    "principio": "P1",
+    "texto_corto": "Treat your savings as the most important bill of the month.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_003",
+    "principio": "P1",
+    "texto_corto": "Set up an automatic transfer on the 1st: savings should leave your account immediately upon getting paid to avoid the temptation to spend.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_004",
+    "principio": "P1",
+    "texto_corto": "Do not save what is left after spending: spend what is left after setting aside your automatic savings percentage.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_005",
+    "principio": "P1",
+    "texto_corto": "Establish a fixed savings percentage (ideally between 10% and 20%) and make it untouchable from the very first minute of the month.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_006",
+    "principio": "P1",
+    "texto_corto": "The habit of paying yourself first is more important than the initial amount.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_007",
+    "principio": "P1",
+    "texto_corto": "Automating your savings eliminates decision fatigue and the need for willpower.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_008",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first to escape the rat race.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_009",
+    "principio": "P1",
+    "texto_corto": "Every euro you set aside as soon as you get paid is a soldier working for your freedom.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_010",
+    "principio": "P1",
+    "texto_corto": "If your income increases, do not raise your standard of living.",
+    "academia_link": "articulo_ley_parkinson"
+  },
+  {
+    "id": "tip_011",
+    "principio": "P1",
+    "texto_corto": "Investing regularly (DCA) through pre-saving allows you to average out market costs and reduces financial stress.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_012",
+    "principio": "P1",
+    "texto_corto": "Make your savings invisible: move the money to another account as soon as you receive your salary to protect it from daily impulses.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_013",
+    "principio": "P1",
+    "texto_corto": "Consider saving as paying for your future freedom.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_014",
+    "principio": "P1",
+    "texto_corto": "Use technology to your advantage: schedule your savings to happen while you sleep.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_015",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first even if you have debts: build a minimal emergency fund to avoid falling further into debt when unexpected expenses arise.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_016",
+    "principio": "P1",
+    "texto_corto": "True wealth is not what you earn, but what you keep.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_017",
+    "principio": "P1",
+    "texto_corto": "Live on 80% of what you earn and pay yourself the remaining 20%. This simple adjustment guarantees long-term success.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_018",
+    "principio": "P1",
+    "texto_corto": "Prioritize your net worth over your ego. Invest in assets before spending on logos or luxury to impress others.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_019",
+    "principio": "P1",
+    "texto_corto": "If you don't decide where your money goes when you get paid, advertising will decide for you. Pay yourself first and give every euro a job.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_020",
+    "principio": "P1",
+    "texto_corto": "Take advantage of compound interest by starting as early as possible.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_021",
+    "principio": "P1",
+    "texto_corto": "Systematic saving is the foundation for investing in real assets like real estate or businesses that generate passive income.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_022",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first to have capital available (War Chest) to seize opportunities when the markets drop.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_023",
+    "principio": "P1",
+    "texto_corto": "Be strict with your \"MCSR\" (Monthly Capital Savings Rate). Without savings, there is no fuel for the investment engine.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_024",
+    "principio": "P1",
+    "texto_corto": "Apply Parkinson's Law: if you set aside money quickly, your brain will effortlessly adapt to living on the remaining balance.",
+    "academia_link": "articulo_ley_parkinson"
+  },
+  {
+    "id": "tip_025",
+    "principio": "P1",
+    "texto_corto": "No excuses. If you can pay for electricity or your mobile phone, you can pay yourself a fee for freedom.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_026",
+    "principio": "P1",
+    "texto_corto": "Divide your income as soon as you get paid: a percentage for savings, another for investing, and the rest for expenses.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_027",
+    "principio": "P1",
+    "texto_corto": "Automatize your savings on the very day you receive your salary.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_028",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first: this is the strategy that separates the top 1% from the rest of the population.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_029",
+    "principio": "P1",
+    "texto_corto": "The discipline of paying yourself first today is the salary of your future self. Don't leave them with nothing.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_030",
+    "principio": "P1",
+    "texto_corto": "Investing in index funds is ideal to complement your systematic savings due to low costs and diversification.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_031",
+    "principio": "P1",
+    "texto_corto": "Scheduled saving is the only real way to avoid depending solely on a public pension in the future.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_032",
+    "principio": "P1",
+    "texto_corto": "Reduce the attack surface of your finances by moving excess money out of your main spending account as soon as you get paid.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_033",
+    "principio": "P1",
+    "texto_corto": "The first 100,000 euros are the hardest; accelerate the process by increasing your scheduled savings rate.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_034",
+    "principio": "P1",
+    "texto_corto": "Hack your brain: schedule the transfer for the day after payday to avoid feeling the emotional impact of saving.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_035",
+    "principio": "P1",
+    "texto_corto": "Investing is self-defense against inflation. Pay yourself first to protect your purchasing power.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_036",
+    "principio": "P1",
+    "texto_corto": "Saving is not a punishmentâ€”it is financial self-care that reduces the stress of living paycheck to paycheck.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_037",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first to avoid unnecessary consumer debt. Saving is your insurance against \"installment fever.\"",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_038",
+    "principio": "P1",
+    "texto_corto": "Consistent saving for 5 to 10 years will make your life unrecognizable, thanks to compound growth.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_039",
+    "principio": "P1",
+    "texto_corto": "Differentiate between what adds value and superfluous spending. Eliminate the unnecessary to maximize your first payment.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_040",
+    "principio": "P1",
+    "texto_corto": "Be kind to your future self and do not force them to work out of necessity. Pay yourself first today.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_041",
+    "principio": "P1",
+    "texto_corto": "Your paycheck is your construction tool; use it to cement your future before paying others.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_042",
+    "principio": "P1",
+    "texto_corto": "Do not improvise with your money. The average millionaire has a system where savings are deducted before leisure spending.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_043",
+    "principio": "P1",
+    "texto_corto": "If you earn little, control your expenses strictly to set aside a small portion. The habit will generate future wealth.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_044",
+    "principio": "P1",
+    "texto_corto": "Investing in your financial education is also paying yourself. Learning to manage your money is your best asset.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_045",
+    "principio": "P1",
+    "texto_corto": "Saving is a conscious decision to postpone a small pleasure today for immense freedom tomorrow.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_046",
+    "principio": "P1",
+    "texto_corto": "Don't be a walking billboard spending money on brands. Own assets by paying yourself first.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_047",
+    "principio": "P1",
+    "texto_corto": "Program your financial time machine with automatic contributions and forget about watching the market daily.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_048",
+    "principio": "P1",
+    "texto_corto": "The goal is not to save what is left over, but to spend what remains after you have invested.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_049",
+    "principio": "P1",
+    "texto_corto": "Systematic saving is boring but effective. It is the toll required for your economic independence.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_050",
+    "principio": "P1",
+    "texto_corto": "Pay yourself first so you can buy assets, not liabilities. Assets will pay for your lifestyle later.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_051",
+    "principio": "P2",
+    "texto_corto": "Before pursuing aggressive investments, secure a solid foundation with an emergency fund of 3 to 6 months of fixed expenses.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_052",
+    "principio": "P2",
+    "texto_corto": "When starting, prioritize control: before investing, build a safety cushion to avoid depleting your capital in a crisis.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_053",
+    "principio": "P2",
+    "texto_corto": "An emergency fund gives you the peace of mind not to make desperate decisions or sell assets at a loss if the stock market falls.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_054",
+    "principio": "P2",
+    "texto_corto": "Automate your security: schedule a transfer when you get paid so your fund grows without relying on willpower.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_055",
+    "principio": "P2",
+    "texto_corto": "Identify your essential expenses and multiply them by 6: that is the target amount for your emergency freedom fund.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_056",
+    "principio": "P2",
+    "texto_corto": "Keep your fund in high-yield accounts that offer immediate liquidity and safety. Prioritize availability over returns.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_057",
+    "principio": "P2",
+    "texto_corto": "If you are self-employed or your income fluctuates, build a larger emergency fund, covering 6 to 12 months of basic expenses.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_058",
+    "principio": "P2",
+    "texto_corto": "The emergency fund is untouchable: use it only for real emergencies (health, urgent repairs) and never for whims or sales.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_059",
+    "principio": "P2",
+    "texto_corto": "Having this cushion grants you the power to say \"no\" to abusive jobs, as you do not depend on the next paycheck to live.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_060",
+    "principio": "P2",
+    "texto_corto": "Avoid the debt trap: a reserve fund prevents you from using credit cards or expensive loans in an emergency.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_061",
+    "principio": "P2",
+    "texto_corto": "If you use part of the fund for an emergency, your number one priority before investing again must be to fully replenish it.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_062",
+    "principio": "P2",
+    "texto_corto": "Review your fund once a year. If inflation or your expenses have risen, your emergency reserve must grow accordingly.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_063",
+    "principio": "P2",
+    "texto_corto": "Do not depend on the government or a fixed salary; build your own safety net so you are not tied to a job you dislike.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_064",
+    "principio": "P2",
+    "texto_corto": "Separate your accounts: keep your emergency fund in a different bank than your usual one to avoid temptation or impulsive spending.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_065",
+    "principio": "P2",
+    "texto_corto": "Eliminate micro-expenses or unused subscriptions to quickly build your first 1,000 â‚¬ or 2,000 â‚¬ of reserve fund.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_066",
+    "principio": "P2",
+    "texto_corto": "The emergency fund is the base: without it, investing in volatile assets is a risky gamble that can destabilize you.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_067",
+    "principio": "P2",
+    "texto_corto": "Financial freedom is knowing how many months you could survive at your current level if you stopped working today.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_068",
+    "principio": "P2",
+    "texto_corto": "Before buying a car or a house, make sure you maintain an untouchable margin of savings reserved for emergencies.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_069",
+    "principio": "P2",
+    "texto_corto": "If you receive extra income like bonuses, dividends, or inheritances, use them to reinforce your safety fund before thinking of luxuries.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_070",
+    "principio": "P2",
+    "texto_corto": "Saving for emergencies teaches you to manage more capital. If you don't take care of 1,000 â‚¬, you won't know how to protect 100,000 â‚¬.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_071",
+    "principio": "P2",
+    "texto_corto": "In times of crisis, liquidity is the most valuable asset: it protects you from panic and allows you to seize opportunities.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_072",
+    "principio": "P2",
+    "texto_corto": "Consider your fund as personal financial insurance that reduces stress by eliminating fear of the future.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_073",
+    "principio": "P2",
+    "texto_corto": "Do not lock your cushion in deposits with withdrawal penalties; search for high-yield accounts with easy access and guarantees.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_074",
+    "principio": "P2",
+    "texto_corto": "Even if it is just 20 â‚¬ or 50 â‚¬ a month, start your fund today. Consistency is far more important than the starting amount.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_075",
+    "principio": "P2",
+    "texto_corto": "Differentiate \"savings for goals\" (travel, gifts) from your \"emergency fund\" (survival). They are separate pools.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_076",
+    "principio": "P2",
+    "texto_corto": "Sell what you don't use on second-hand apps to quickly fund your first month of emergency savings.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_077",
+    "principio": "P2",
+    "texto_corto": "Do not compare yourself with others' status: having 6 months of expenses saved is worth more than showing off debt-fueled luxury.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_078",
+    "principio": "P2",
+    "texto_corto": "The emergency fund is your parachute: it turns a layoff into a temporary setback rather than a household crisis.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_079",
+    "principio": "P2",
+    "texto_corto": "If you have dependents, a 6-month fund is key to ensuring peace of mind and stability in your household.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_080",
+    "principio": "P2",
+    "texto_corto": "Even if you earn more money, keep your fixed expenses low so that your emergency fund is easier to complete.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_081",
+    "principio": "P2",
+    "texto_corto": "Use the app to identify financial leaks and automate transfers that protect and increase your reserve.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_082",
+    "principio": "P2",
+    "texto_corto": "Financial resilience starts here: an emergency fund makes you strong against any economic dip.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_083",
+    "principio": "P2",
+    "texto_corto": "Do not delegate your security to the government or third parties: nobody will care for your survival fund as much as you do.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_084",
+    "principio": "P2",
+    "texto_corto": "Having an emergency fund is key to being able to invest with a cool head and practice long-term patience.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_085",
+    "principio": "P2",
+    "texto_corto": "If you live with your parents, take advantage of the low expenses to save and build the fund that will give you an edge when you move out.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_086",
+    "principio": "P2",
+    "texto_corto": "A solid emergency fund prevents fear or alarmist news from dictating your financial decisions.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_087",
+    "principio": "P2",
+    "texto_corto": "Accumulated savings allow you to face career or personal crises with calm and room to maneuver.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_088",
+    "principio": "P2",
+    "texto_corto": "Do not invest money that you will need to live on in the short term. That capital must be reserved in your emergency fund.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_089",
+    "principio": "P2",
+    "texto_corto": "Pay yourself first: the emergency fund is the priority you must cover each month until it is complete.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_090",
+    "principio": "P2",
+    "texto_corto": "Simplicity is key: a separate, secure bank account is all you need for your emergency reserve.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_091",
+    "principio": "P2",
+    "texto_corto": "Immediate liquidity protects you from minor setbacks that are often the entry point to destructive debt.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_092",
+    "principio": "P2",
+    "texto_corto": "Differentiate \"wants\" (leisure, deals) from \"needs\" (health, housing). Your emergency fund is only triggered for the latter.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_093",
+    "principio": "P2",
+    "texto_corto": "In sound financial management, the safety of your foundation must always precede investment or speculation.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_094",
+    "principio": "P2",
+    "texto_corto": "Even with a high net worth, the reserve of immediate liquidity for emergencies should never disappear.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_095",
+    "principio": "P2",
+    "texto_corto": "Saving for emergencies is the bathtub drain plug: without it, your effort to earn more is lost to a serious problem.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_096",
+    "principio": "P2",
+    "texto_corto": "Financial stability is the first step to get out of the rat race and own your time.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_097",
+    "principio": "P2",
+    "texto_corto": "Do not wait to earn a high salary to start; if you don't manage 1,000 â‚¬ well, you will be just as vulnerable when you earn 10,000 â‚¬.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_098",
+    "principio": "P2",
+    "texto_corto": "If you share expenses as a couple, have a joint fund to protect the household from the loss of an income.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_099",
+    "principio": "P2",
+    "texto_corto": "An emergency fund buys you time to retrain or change careers if your job sector is affected.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_100",
+    "principio": "P2",
+    "texto_corto": "Having 6 months of expenses covered is the best remedy for financial insomnia and stress.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_101",
+    "principio": "P3",
+    "texto_corto": "Absolute priority! Before investing, eliminate any debt with interest rates above 7% to prevent capital leaks.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_102",
+    "principio": "P3",
+    "texto_corto": "Identify 'bad debt': loans for whims or assets that lose value quickly. They take away your freedom and trap you.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_103",
+    "principio": "P3",
+    "texto_corto": "Understand your balance sheet: good debt finances assets that bring you income; bad debt consumes your resources and impoverishes you.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_104",
+    "principio": "P3",
+    "texto_corto": "Flee from credit cards or consumer loans with high interest rates. They drain your wealth and delay your retirement.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_105",
+    "principio": "P3",
+    "texto_corto": "Key strategy: paying off a credit card debt at 25% is equivalent to obtaining a guaranteed, risk-free return of 25%.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_106",
+    "principio": "P3",
+    "texto_corto": "Smart investing: use good debt (such as investment mortgages) only if it pays for itself with the income it generates.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_107",
+    "principio": "P3",
+    "texto_corto": "Beware of revolving credit cards: their 20-27% interest rates are a destructive financial loop. Cancel them as soon as possible.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_108",
+    "principio": "P3",
+    "texto_corto": "Financing a new car is usually a mistake: it loses 20% of its value the moment it leaves the dealership, and you continue paying interest.",
+    "academia_link": "articulo_coche_nuevo"
+  },
+  {
+    "id": "tip_109",
+    "principio": "P3",
+    "texto_corto": "Golden rule: if it is not a productive asset and you cannot pay cash for it, do not buy it with consumer debt.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_110",
+    "principio": "P3",
+    "texto_corto": "Avalanche Method: list your debts from highest to lowest interest rate and attack the most expensive one first to save the most money.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_111",
+    "principio": "P3",
+    "texto_corto": "Snowball Method: list your debts by size and pay off the smallest one first. Quick wins will motivate you to keep going.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_112",
+    "principio": "P3",
+    "texto_corto": "Interest on investment loans is often tax-deductible. Use it to optimize your tax bill legally.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_113",
+    "principio": "P3",
+    "texto_corto": "Flee from deferred payments. They fragment your budget and silently reduce your monthly savings rate.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_114",
+    "principio": "P3",
+    "texto_corto": "Avoid accounts with maintenance fees and useless bank expenses. They eat away at your returns little by little.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_115",
+    "principio": "P3",
+    "texto_corto": "Do not justify with \"I deserve it\" to spend what would give you freedom. Real wealth is silent.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_116",
+    "principio": "P3",
+    "texto_corto": "For your mortgage, try to ensure the monthly payment does not exceed 30% of your net income and the total loan is not more than 4 times your annual salary.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_117",
+    "principio": "P3",
+    "texto_corto": "Use debt to multiply assets only if the return on investment far exceeds the cost of interest.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_118",
+    "principio": "P3",
+    "texto_corto": "Maintain an emergency fund so you don't have to resort to expensive loans or credit cards in the event of an unforeseen event.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_119",
+    "principio": "P3",
+    "texto_corto": "If your income increases, do not increase your debt. Keep expenses low and channel surplus money into investments.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_120",
+    "principio": "P3",
+    "texto_corto": "Having a high salary does not protect you if you spend everything. Without automatic savings, you are one step away from total vulnerability.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_121",
+    "principio": "P3",
+    "texto_corto": "A good financial habit is to prefer a 3-5 year old semi-new car paid in cash over a new one on installments.",
+    "academia_link": "articulo_coche_nuevo"
+  },
+  {
+    "id": "tip_122",
+    "principio": "P3",
+    "texto_corto": "Before investing in volatile or high-risk assets, make sure you have no outstanding consumer loans.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_123",
+    "principio": "P3",
+    "texto_corto": "Do not use debt to invest in what you do not understand. If you cannot explain your investment in 30 seconds, do not enter.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_124",
+    "principio": "P3",
+    "texto_corto": "With bad debt, time runs against you; with investing, time multiplies your net worth.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_125",
+    "principio": "P3",
+    "texto_corto": "Schedule an automatic transfer to your savings account as soon as you get paid, before you start spending.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_126",
+    "principio": "P3",
+    "texto_corto": "Consumer debts tie you to jobs you might not like; freedom is built by eliminating monthly payments.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_127",
+    "principio": "P3",
+    "texto_corto": "Use safe savings accounts for your emergency and reserve funds, keeping them separate from your spending account.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_128",
+    "principio": "P3",
+    "texto_corto": "Compare offers from at least 3 banks and negotiate terms before signing any loan or mortgage.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_129",
+    "principio": "P3",
+    "texto_corto": "Leverage is a double-edged sword: it multiplies your gains but also your losses if the market falls.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_130",
+    "principio": "P3",
+    "texto_corto": "Use money from your new savings to rebalance your investment portfolio instead of selling assets and paying taxes.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_131",
+    "principio": "P3",
+    "texto_corto": "The foundation of financial success is order. Bad debt is a symptom of disorder in your personal fundamentals.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_132",
+    "principio": "P3",
+    "texto_corto": "Paying off debt at the beginning of the loan saves you far more interest than at the end. Attack it as soon as possible!",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_133",
+    "principio": "P3",
+    "texto_corto": "You master debt when you use credit solely to acquire assets that generate positive cash flows.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_134",
+    "principio": "P3",
+    "texto_corto": "Panic Protection: Do not take on debt that you cannot cover if your income drops by 20%.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_135",
+    "principio": "P3",
+    "texto_corto": "Maturity Tip: The true upper class does not finance their lifestyle; they own the assets that pay for their expenses and whims.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_136",
+    "principio": "P3",
+    "texto_corto": "Combat Instruction: Treat consumer interest like parasites.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_137",
+    "principio": "P3",
+    "texto_corto": "The 5% Rule: Use it to calculate whether buying a home is a real investment or simply a debt that will limit your mobility.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_138",
+    "principio": "P3",
+    "texto_corto": "Calculate the total cost of ownership: don't just look at the monthly payment; add insurance, maintenance, and taxes before buying.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_139",
+    "principio": "P3",
+    "texto_corto": "Avoid the Hype: Do not take out loans to invest in 'shitcoins' or social media trends. Successful investing is usually boring.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_140",
+    "principio": "P3",
+    "texto_corto": "Escape the Rat Race: Stop working to pay for things you no longer use.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_141",
+    "principio": "P3",
+    "texto_corto": "Critical Failure: Going into debt to project status you do not have is the most common mistake.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_142",
+    "principio": "P3",
+    "texto_corto": "The 4 Buckets Protocol: Fill the protection and future buckets first. Luxuries are only filled with the final surplus.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_143",
+    "principio": "P3",
+    "texto_corto": "Minimalist Maintenance: It is preferable to invest in knowledge rather than appearances.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_144",
+    "principio": "P3",
+    "texto_corto": "Do not use invested money to pay off consumer debt; use your monthly savings to liquidate it step by step.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_145",
+    "principio": "P3",
+    "texto_corto": "Every euro you save in bank interest is a euro that multiplies in your favor thanks to compound interest.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_146",
+    "principio": "P3",
+    "texto_corto": "Round Up: Enable automatic spare change saving on your purchases.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_147",
+    "principio": "P3",
+    "texto_corto": "Prefer living in an affordable area rather than going into debt beyond your means for a home that doesn't yield profit.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_148",
+    "principio": "P3",
+    "texto_corto": "Financing Education: It is an epic-level debt if it increases your capacity to generate income.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_149",
+    "principio": "P3",
+    "texto_corto": "Side Mission: Review your statements quarterly and purge ghost subscriptions.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_150",
+    "principio": "P3",
+    "texto_corto": "Investor Wisdom: Do not let inflation evaporate your money.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_151",
+    "principio": "P4",
+    "texto_corto": "Inflation is the tax on non-investors. Your idle money in the bank loses value every year; put it to work.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_152",
+    "principio": "P4",
+    "texto_corto": "Compound interest is the most powerful force: reinvesting your earnings generates interest on interest in the long run.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_153",
+    "principio": "P4",
+    "texto_corto": "Invest simply: global index funds are ideal due to their low costs and broad diversification.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_154",
+    "principio": "P4",
+    "texto_corto": "Long-term equities beat cash and fixed income. Be patient and do not get scared by occasional drops.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_155",
+    "principio": "P4",
+    "texto_corto": "Only invest money you won't need in the next 5 years. This will prevent you from selling at a loss in bad times.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_156",
+    "principio": "P4",
+    "texto_corto": "Do not try to find the best stock on the market. Buy a global index fund and own a share of global growth.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_157",
+    "principio": "P4",
+    "texto_corto": "The best time to start investing was ten years ago; the second best time is today. Time is your greatest ally.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_158",
+    "principio": "P4",
+    "texto_corto": "Savings are the foundation, but investment is the engine of wealth. Idle money devalues; invested money multiplies.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_159",
+    "principio": "P4",
+    "texto_corto": "Flee from complex investments you do not understand. Simplicity usually beats sophistication in personal finance.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_160",
+    "principio": "P4",
+    "texto_corto": "Diversification is your only free lunch in finance: spread your money across different countries and sectors to reduce risks.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_161",
+    "principio": "P4",
+    "texto_corto": "Minimize fees. A 1% difference in management expenses can eat away a large part of your wealth over 30 years.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_162",
+    "principio": "P4",
+    "texto_corto": "Investing regularly (DCA) reduces the risk of entering at the worst time and averages out your purchase costs automatically.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_163",
+    "principio": "P4",
+    "texto_corto": "The stock market is not a casino; it is the reflection of the global economy and companies, which tend to grow in the long term.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_164",
+    "principio": "P4",
+    "texto_corto": "A yield-bearing account protects your emergency fund from inflation while providing total availability and low risk.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_165",
+    "principio": "P4",
+    "texto_corto": "Avoid frequent trading. Commission fees and taxes resulting from daily buying and selling erode your returns.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_166",
+    "principio": "P4",
+    "texto_corto": "Build your portfolio according to your risk profile: if you cannot stand seeing temporary drops, increase your allocation to fixed income.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_167",
+    "principio": "P4",
+    "texto_corto": "Do not invest on hunches or trends. Design a strategy, write it down, and follow it with discipline no matter what.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_168",
+    "principio": "P4",
+    "texto_corto": "Cash is for the short term (emergencies and near-term purchases); growth assets are for the long term.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_169",
+    "principio": "P4",
+    "texto_corto": "Create an automated investment routine and tune out the noise of daily news to gain peace of mind.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_170",
+    "principio": "P4",
+    "texto_corto": "Reinvested dividends accelerate compound interest. Opt for accumulating funds to optimize taxes.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_171",
+    "principio": "P4",
+    "texto_corto": "Use your savings to grow the core of your portfolio, which is what will give you peace of mind in the future.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_172",
+    "principio": "P4",
+    "texto_corto": "Learning the trade of finance takes time, but the benefits of knowing how to place your money correctly have no ceiling.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_173",
+    "principio": "P4",
+    "texto_corto": "Inflation is silent: if you do not grow your money, you lose purchasing power every year even if the balance remains the same.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_174",
+    "principio": "P4",
+    "texto_corto": "Anyone can learn to invest well if they spend a minimum amount of time understanding compound interest and diversification.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_175",
+    "principio": "P4",
+    "texto_corto": "Investing is the best way to protect your savings against the constant loss of value of traditional currencies.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_176",
+    "principio": "P4",
+    "texto_corto": "Consistency in investing beats genius: it is more profitable to be invested for the long term than to try to time the market.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_177",
+    "principio": "P4",
+    "texto_corto": "Real and invested assets capture inflation, converting rising prices into appreciation of your net worth.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_178",
+    "principio": "P4",
+    "texto_corto": "If you do not make your money work, you will have to work for money all your life; investing breaks that cycle.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_179",
+    "principio": "P4",
+    "texto_corto": "Over 10 to 20 year periods, the probability of gaining in diversified equities is very high, beating simple savings.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_180",
+    "principio": "P4",
+    "texto_corto": "Compound interest is an exponential force; it seems slow at first, but at the end of the road the growth is explosive.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_181",
+    "principio": "P4",
+    "texto_corto": "Technology and innovation are the engines that drive investments; position yourself where progress is happening.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_182",
+    "principio": "P4",
+    "texto_corto": "Investing in the world's largest companies ensures that your capital is linked to the most profitable assets in the global market.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_183",
+    "principio": "P4",
+    "texto_corto": "Automated investing eliminates human error and ensures your money works without being held back by your emotions.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_184",
+    "principio": "P4",
+    "texto_corto": "Constant saving must go hand in hand with investing so that the effort of not spending today turns into freedom tomorrow.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_185",
+    "principio": "P4",
+    "texto_corto": "Do not look for the quick hit; look to build a solid foundation of assets that generate recurring returns.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_186",
+    "principio": "P4",
+    "texto_corto": "Investing allows you to take advantage of crises as sales to buy quality assets at much lower prices.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_187",
+    "principio": "P4",
+    "texto_corto": "Diversification is the only \"free lunch\" in investing: it allows you to gain more while assuming less relative risk.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_188",
+    "principio": "P4",
+    "texto_corto": "True wealth is not what you spend, but the capital you have invested that generates income for you while you sleep.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_189",
+    "principio": "P4",
+    "texto_corto": "Pay fewer fees so that a larger portion of your returns remains in your pocket and works for you, not for the bank.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_190",
+    "principio": "P4",
+    "texto_corto": "Understand that money is an asset that must flow to where it generates the most value, not stay static losing real value.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_191",
+    "principio": "P4",
+    "texto_corto": "Investing gives you the power to capitalize on human progress; if the world advances, your invested money advances with it.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_192",
+    "principio": "P4",
+    "texto_corto": "To multiply your money: first save it, then have the discipline not to spend it, and finally put it to invest.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_193",
+    "principio": "P4",
+    "texto_corto": "Investing in the \"exponential era\" means being on the right side of future wealth distribution.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_194",
+    "principio": "P4",
+    "texto_corto": "Time is the most valuable ingredient in investing; start today, even if it is with a small amount, to maximize compound interest.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_195",
+    "principio": "P4",
+    "texto_corto": "Do not let the fear of volatility keep you from returns: fluctuations are the price of long-term growth.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_196",
+    "principio": "P4",
+    "texto_corto": "Financial education differentiates those who are slaves to their paycheck from those who use money to buy their freedom.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_197",
+    "principio": "P4",
+    "texto_corto": "Invest in what you understand, but keep learning to understand assets with higher growth potential.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_198",
+    "principio": "P4",
+    "texto_corto": "Wealth is built step by step: emergency fund, a solid investment base, and long-term diversification.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_199",
+    "principio": "P4",
+    "texto_corto": "Money is energy: if you invest it in productive assets, it will multiply in the background without requiring your time.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_200",
+    "principio": "P4",
+    "texto_corto": "Your final goal is freedom of time. The only path is owning assets that work and generate yields for you 24 hours a day.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_201",
+    "principio": "P5",
+    "texto_corto": "Intentional spending: be stingy with things that don't matter to you and spend abundantly on what truly makes you happy.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_202",
+    "principio": "P5",
+    "texto_corto": "Translate prices into hours of work. If something costs 100 â‚¬ and you earn 10 â‚¬ per hour, ask yourself if it is worth 10 hours of your life.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_203",
+    "principio": "P5",
+    "texto_corto": "Avoid micro-expenses: that daily specialty coffee or unused subscriptions add up to thousands of euros a year.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_204",
+    "principio": "P5",
+    "texto_corto": "Apply the 24-hour rule before buying a whim: let the initial emotion cool down and make a rational decision.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_205",
+    "principio": "P5",
+    "texto_corto": "A budget is not to limit you; it is a tool to give you permission to spend without guilt on what you truly value.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_206",
+    "principio": "P5",
+    "texto_corto": "Shopping with a closed list and on a full stomach will save you up to 20% on your supermarket bill.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_207",
+    "principio": "P5",
+    "texto_corto": "Status is expensive and useless: do not go into debt to impress people who do not care about you. Freedom is the real luxury.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_208",
+    "principio": "P5",
+    "texto_corto": "Review your active subscriptions once a quarter and cancel anything you haven't used in the past month.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_209",
+    "principio": "P5",
+    "texto_corto": "Plan your large expenses (trips, insurance, gifts) in advance by setting aside a specific small monthly amount.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_210",
+    "principio": "P5",
+    "texto_corto": "Leisure doesn't have to be expensive. Look for free or low-cost alternatives that bring you the same value or enjoyment.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_211",
+    "principio": "P5",
+    "texto_corto": "True wealth is measured in time and assets: do not sacrifice your freedom by working more just to show off or pay for the superfluous.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_212",
+    "principio": "P5",
+    "texto_corto": "Use the 50/30/20 rule: allocate 50% to basic needs, 30% to lifestyle, and 20% to savings and investment.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_213",
+    "principio": "P5",
+    "texto_corto": "Avoid social pressure: spending to impress others is the fastest way to ruin your financial future.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_214",
+    "principio": "P5",
+    "texto_corto": "Learn to say \"no\" to plans that don't fit your budget. True friends will respect and support your priorities.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_215",
+    "principio": "P5",
+    "texto_corto": "Buy semi-new cars (3-5 years old) to avoid depreciation and try to keep their cost below 25% of your annual salary.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_216",
+    "principio": "P5",
+    "texto_corto": "Do not let earning more translate into a heavier structure of fixed expenses. Keep your life simple and travel light.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_217",
+    "principio": "P5",
+    "texto_corto": "Invest in your education before buying luxuries. Knowledge is the asset that best protects you against inflation.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_218",
+    "principio": "P5",
+    "texto_corto": "Differentiate between real need and whim; do not turn wishes into needs under the excuse of \"I deserve it.\"",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_219",
+    "principio": "P5",
+    "texto_corto": "Calculate how much an hour of your life is worth and ask yourself if that new gadget is truly worth the hours of work required to pay for it.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_220",
+    "principio": "P5",
+    "texto_corto": "Maintain a safety cushion of 3 to 6 months of expenses before allowing yourself any increase in discretionary spending.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_221",
+    "principio": "P5",
+    "texto_corto": "Live below your means at the beginning to create the seed capital that compound interest will multiply later.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_222",
+    "principio": "P5",
+    "texto_corto": "Flee from sales traps: buying something you did not need just because it has a discount is not saving, it is spending.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_223",
+    "principio": "P5",
+    "texto_corto": "Use surplus money to buy time (assets) instead of renting an image of success through liabilities.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_224",
+    "principio": "P5",
+    "texto_corto": "Surround yourself with people who value freedom and saving over consumption. It will help you stay focused on your goals.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_225",
+    "principio": "P5",
+    "texto_corto": "Avoid \"vices\" and emotional spending that drain health and money; no yield justifies a habit that destroys you.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_226",
+    "principio": "P5",
+    "texto_corto": "Keep your fixed expenses as low as possible so that compound interest works in your favor and not against you.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_227",
+    "principio": "P5",
+    "texto_corto": "Do not inherit the poor consumption habits of the middle class that lives at the limit of their income; behave like an investor.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_228",
+    "principio": "P5",
+    "texto_corto": "If you treat yourself to a whim, pay cash and make sure it does not derail your monthly savings goals.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_229",
+    "principio": "P5",
+    "texto_corto": "Prioritize experiences and education over objects: the happiness of a trip or a new skill lasts longer than that of a physical luxury.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_230",
+    "principio": "P5",
+    "texto_corto": "Do not use a car as a symbol of success; it is a tool that depreciates. If you can, use more efficient transportation.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_231",
+    "principio": "P5",
+    "texto_corto": "Mercilessly cut expenses that do not bring you real value. Managing your money well requires being relentless with the superfluous.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_232",
+    "principio": "P5",
+    "texto_corto": "Do not spend the profits from your investments on luxuries. Keep that money working to accelerate compound interest.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_233",
+    "principio": "P5",
+    "texto_corto": "Use the envelope system or separate accounts to limit your variable expenses and protect your monthly savings.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_234",
+    "principio": "P5",
+    "texto_corto": "Adopt strategic frugality: it is not about living poorly, but about not overpaying for what is not essential to your happiness.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_235",
+    "principio": "P5",
+    "texto_corto": "Before buying something for status, think: \"if the world were blind, would I still want it?\".",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_236",
+    "principio": "P5",
+    "texto_corto": "Avoid pre-approved or consumer loans; they are the fastest way to enter the \"rat race.\"",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_237",
+    "principio": "P5",
+    "texto_corto": "Do not let the convenience of immediate credit fool you; always analyze the total cost of ownership (TCO) before buying.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_238",
+    "principio": "P5",
+    "texto_corto": "Plan your major purchases in advance to take advantage of real discounts instead of buying on emotional impulse.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_239",
+    "principio": "P5",
+    "texto_corto": "Do not live in a financial \"house of cards\" where you project success but your bank account is always at the limit.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_240",
+    "principio": "P5",
+    "texto_corto": "Use money as a tool to gain peace of mind and options, not to buy things that require expensive maintenance.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_241",
+    "principio": "P5",
+    "texto_corto": "If you rent housing and it is cheaper than buying, systematically invest the difference to generate real wealth.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_242",
+    "principio": "P5",
+    "texto_corto": "Do not trust the public pension; build your own capital through rational spending habits and constant saving.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_243",
+    "principio": "P5",
+    "texto_corto": "Be humble when you do well; boasting about financial success usually attracts unnecessary status expenses.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_244",
+    "principio": "P5",
+    "texto_corto": "Prefer liquid assets that you can sell in case of need over locking up money in illiquid luxuries.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_245",
+    "principio": "P5",
+    "texto_corto": "Do not get carried away by market euphoria to increase your personal expenses; keep a cool head and the plan intact.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_246",
+    "principio": "P5",
+    "texto_corto": "Every euro not wasted on showing off is an \"employee\" you can put to work for your future freedom.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_247",
+    "principio": "P5",
+    "texto_corto": "Reduce the \"attack surface\": do not keep all your money visible in your daily spending account to avoid temptation.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_248",
+    "principio": "P5",
+    "texto_corto": "Value each euro invested for its future potential thanks to compound interest, not just for its current value.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_249",
+    "principio": "P5",
+    "texto_corto": "Do not buy professional gear for a hobby before mastering the skill. Start with the basics and save the difference.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_250",
+    "principio": "P5",
+    "texto_corto": "Parkinson's Law: your expenses will always rise to meet your income unless you set automatic savings limits.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_251",
+    "principio": "P6",
+    "texto_corto": "Control your emotions: panic and euphoria are the greatest enemies of your investments. Keep a cool head.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_252",
+    "principio": "P6",
+    "texto_corto": "Patience pays in finance. Solid wealth is not built in a weekend; it requires consistency and years.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_253",
+    "principio": "P6",
+    "texto_corto": "Accept uncertainty: markets fluctuate. Drops are the price paid for obtaining superior returns.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_254",
+    "principio": "P6",
+    "texto_corto": "Do not panic sell! Selling in dips turns temporary losses into real ones. Stick to your plan and let the storm pass.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_255",
+    "principio": "P6",
+    "texto_corto": "Delayed gratification is a financial superpower: knowing how to wait today buys you freedom and peace of mind tomorrow.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_256",
+    "principio": "P6",
+    "texto_corto": "Master your ego. Showing off wealth keeps you trapped in debt; true wealth is invisible and buys freedom.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_257",
+    "principio": "P6",
+    "texto_corto": "Ignore sensationalist media noise. Their predictions generate anxiety; follow your long-term strategy.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_258",
+    "principio": "P6",
+    "texto_corto": "Distrust quick schemes or very high guaranteed returns. They are usually direct routes to scams.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_259",
+    "principio": "P6",
+    "texto_corto": "The emergency fund is your shield. It gives you the necessary peace of mind not to make desperate decisions in bad times.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_260",
+    "principio": "P6",
+    "texto_corto": "Avoid FOMO (fear of missing out). Do not invest in assets just because they are fashionable or rising fast.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_261",
+    "principio": "P6",
+    "texto_corto": "Successful investing is usually boring and consistent. If you are looking for adrenaline or strong emotions, do not seek it with your savings.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_262",
+    "principio": "P6",
+    "texto_corto": "Automate as much as you can. Contributing constantly (DCA) removes hesitation and human error from your strategy.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_263",
+    "principio": "P6",
+    "texto_corto": "Beware of euphoria: when everyone feels like a financial genius because the market is rising, it's time to be cautious.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_264",
+    "principio": "P6",
+    "texto_corto": "Cool down your brain with a waiting rule before an impulse purchase. If it doesn't matter to you in a few days, don't buy it.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_265",
+    "principio": "P6",
+    "texto_corto": "Do not try to guess the perfect time to buy or sell. Being invested long-term is far more profitable.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_266",
+    "principio": "P6",
+    "texto_corto": "If an investment keeps you awake, reduce the risk. Your peace of mind must always come before returns.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_267",
+    "principio": "P6",
+    "texto_corto": "Pay yourself first! Set aside your savings as soon as you get paid. If you wait until the end of the month, your impulses will have spent it.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_268",
+    "principio": "P6",
+    "texto_corto": "Humility protects your finances. Recognizing a mistake in time and rectifying it prevents the hole in your pocket from growing.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_269",
+    "principio": "P6",
+    "texto_corto": "Master your impulses. Advertising is designed to make you spend; have a clear plan to maintain your financial sovereignty.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_270",
+    "principio": "P6",
+    "texto_corto": "Do not spend to compensate for stress or frustration. Emotional consumption offers brief relief but damages your future.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_271",
+    "principio": "P6",
+    "texto_corto": "View market crises as sales. If the economy progresses, a drop is a good buying opportunity.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_272",
+    "principio": "P6",
+    "texto_corto": "Differentiate price from value. Price is what you pay today; value is what that acquisition brings you in the long run.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_273",
+    "principio": "P6",
+    "texto_corto": "Do not compare yourself to lifestyles on social media. They are usually an illusion financed with debt.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_274",
+    "principio": "P6",
+    "texto_corto": "Consistency beats talent. In finance, the winner is the one who is able to stay the course and not quit during bumps.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_275",
+    "principio": "P6",
+    "texto_corto": "Set simple rules for your investments. Having a plan gives you peace and prevents you from improvising under the effects of fear.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_276",
+    "principio": "P6",
+    "texto_corto": "Financial freedom is not just about accumulating; it is the peace of not having to look at money to decide about your time and life.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_277",
+    "principio": "P6",
+    "texto_corto": "Leverage and consumer debts subtract future options. Avoid them to avoid living under constant pressure.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_278",
+    "principio": "P6",
+    "texto_corto": "Talk about money naturally at home. Communication and transparency improve family decision-making.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_279",
+    "principio": "P6",
+    "texto_corto": "Do not trade with your investments out of boredom or fun. Your money should grow in a boring and silent way.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_280",
+    "principio": "P6",
+    "texto_corto": "Volatility is the price of admission to equities to beat inflation. Learn to live with it.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_281",
+    "principio": "P6",
+    "texto_corto": "Question every \"deal.\" Buying something you don't need just because it's discounted is not saving, it is impulse spending.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_282",
+    "principio": "P6",
+    "texto_corto": "Do not fall in love with any asset. If your initial thesis fails or the asset no longer adds value, get rid of it coldly.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_283",
+    "principio": "P6",
+    "texto_corto": "Learn from your own experience. Managing your successes and losses shapes your character and judgment as a saver.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_284",
+    "principio": "P6",
+    "texto_corto": "Beware of financial gurus. Nobody knows the future; your best defense is your education, judgment, and skepticism.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_285",
+    "principio": "P6",
+    "texto_corto": "Financial envy is toxic. Just because others gain quickly doesn't mean your long-term plan is wrong.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_286",
+    "principio": "P6",
+    "texto_corto": "Do not measure your personal value by your bank balance. Separating your identity from money will allow you to manage it without fear.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_287",
+    "principio": "P6",
+    "texto_corto": "Be optimistic about the future but realistic with your numbers. Faith without consistency or habits is just a fantasy.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_288",
+    "principio": "P6",
+    "texto_corto": "Avoid analysis paralysis. It is better to start today with a simple plan and learn along the way than to seek perfection.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_289",
+    "principio": "P6",
+    "texto_corto": "Faced with unexpected income, apply a waiting period. Do not spend or invest anything until the initial euphoria cools down.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_290",
+    "principio": "P6",
+    "texto_corto": "Surround yourself with people with healthy financial habits. A toxic environment can incite you to make poor decisions.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_291",
+    "principio": "P6",
+    "texto_corto": "Do not seek external validation with your purchases. True freedom starts when you stop needing to show off.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_292",
+    "principio": "P6",
+    "texto_corto": "Learn to admit your losses quickly. Do not hold onto bad investments out of pride or to avoid admitting the mistake.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_293",
+    "principio": "P6",
+    "texto_corto": "Saving is a habit, like going to the gym. Overcoming the first few months is the hardest part, then it comes naturally.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_294",
+    "principio": "P6",
+    "texto_corto": "Use emotional firewalls: if you feel fear or greed controlling you, turn off the screen and do not trade.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_295",
+    "principio": "P6",
+    "texto_corto": "Prepare for the financial winter: maintain a portion of liquidity and invest wisely when things are going well.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_296",
+    "principio": "P6",
+    "texto_corto": "The global economy grows in the long term thanks to human progress. Do not get off the train because of geopolitical bumps.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_297",
+    "principio": "P6",
+    "texto_corto": "Your education is your most valuable asset. Financial knowledge is the only thing that no crisis can take away from you.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_298",
+    "principio": "P6",
+    "texto_corto": "Be a creator of assets, not just a consumer. Value owning what produces more than spending on what disappears.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_299",
+    "principio": "P6",
+    "texto_corto": "Do not regret past mistakes. View them as cheap lessons to optimize your present financial health.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_300",
+    "principio": "P6",
+    "texto_corto": "The final goal is peace of mind. If your strategy stresses you, simplify it. Consistency beats complexity.",
+    "academia_link": "articulo_psicologia_dinero"
+  }
+]

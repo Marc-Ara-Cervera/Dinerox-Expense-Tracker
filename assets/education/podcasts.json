@@ -1,0 +1,149 @@
+[
+  {
+    "id": "podcast_001",
+    "principio": "P4",
+    "titulo": {
+      "es": "Combatiendo la Inflación",
+      "en": "Fighting Inflation"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/1_Combatiendo la Inflación.mp3",
+      "en": "assets/education/podcasts/1_Fighting Inflation.mp3"
+    },
+    "duracion_segundos": {
+      "es": 186,
+      "en": 138
+    },
+    "tags": [
+      "inflacion",
+      "inversion",
+      "ahorro"
+    ]
+  },
+  {
+    "id": "podcast_002",
+    "principio": "P3",
+    "titulo": {
+      "es": "El Mito de Alquilar vs. Comprar",
+      "en": "The Myth of Renting vs. Buying"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/1_El Mito de Alquilar vs. Comprar.mp3",
+      "en": "assets/education/podcasts/2_The Myth of Renting vs. Buying.mp3"
+    },
+    "duracion_segundos": {
+      "es": 145,
+      "en": 166
+    },
+    "tags": [
+      "vivienda",
+      "deuda",
+      "inversion"
+    ]
+  },
+  {
+    "id": "podcast_003",
+    "principio": "P4",
+    "titulo": {
+      "es": "Inversión Pasiva y Eficiente",
+      "en": "Passive and Efficient Investing"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/3_Inversión Pasiva y Eficiente.mp3",
+      "en": "assets/education/podcasts/3_Passive and Efficient Investing.mp3"
+    },
+    "duracion_segundos": {
+      "es": 206,
+      "en": 175
+    },
+    "tags": [
+      "inversion_pasiva",
+      "fondos_indexados",
+      "largo_plazo"
+    ]
+  },
+  {
+    "id": "podcast_004",
+    "principio": "P2",
+    "titulo": {
+      "es": "Fondos de Emergencia",
+      "en": "Emergency Funds"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/4_Fondos de Emergencia.mp3",
+      "en": "assets/education/podcasts/4_Emergency Funds.mp3"
+    },
+    "duracion_segundos": {
+      "es": 232,
+      "en": 152
+    },
+    "tags": [
+      "seguridad",
+      "colchon",
+      "ahorro"
+    ]
+  },
+  {
+    "id": "podcast_005",
+    "principio": "P5",
+    "titulo": {
+      "es": "Las Trampas del Estatus y el Gasto",
+      "en": "The Status and Spending Traps"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/5_Las Trampas del Estatus y el Gasto.mp3",
+      "en": "assets/education/podcasts/5_The Status and Spending Traps.mp3"
+    },
+    "duracion_segundos": {
+      "es": 162,
+      "en": 155
+    },
+    "tags": [
+      "estilo_vida",
+      "gasto_intencional",
+      "psicologia"
+    ]
+  },
+  {
+    "id": "podcast_006",
+    "principio": "P4",
+    "titulo": {
+      "es": "El Poder del Interés Compuesto",
+      "en": "The Power of Compound Interest"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/6_El Poder del Interés Compuesto.mp3",
+      "en": "assets/education/podcasts/6_The Power of Compound Interest.mp3"
+    },
+    "duracion_segundos": {
+      "es": 174,
+      "en": 163
+    },
+    "tags": [
+      "interes_compuesto",
+      "tiempo",
+      "multiplicar"
+    ]
+  },
+  {
+    "id": "podcast_007",
+    "principio": "P3",
+    "titulo": {
+      "es": "Apalancamiento y Deuda Inteligente",
+      "en": "Leverage and Smart Debt"
+    },
+    "archivo": {
+      "es": "assets/education/podcasts/7_Apalancamiento y Deuda Inteligente.mp3",
+      "en": "assets/education/podcasts/7_Leverage and Smart Debt.mp3"
+    },
+    "duracion_segundos": {
+      "es": 225,
+      "en": 114
+    },
+    "tags": [
+      "deuda_inteligente",
+      "apalancamiento",
+      "credito"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "podcast_001",
+    "principio": "P4",
+    "titulo": "Fighting Inflation",
+    "archivo": "assets/education/podcasts/1_Fighting Inflation.mp3",
+    "duracion_segundos": 138,
+    "tags": [
+      "inflation",
+      "investing",
+      "savings"
+    ]
+  },
+  {
+    "id": "podcast_002",
+    "principio": "P3",
+    "titulo": "The Myth of Renting vs. Buying",
+    "archivo": "assets/education/podcasts/2_The Myth of Renting vs. Buying.mp3",
+    "duracion_segundos": 166,
+    "tags": [
+      "housing",
+      "debt",
+      "investing"
+    ]
+  },
+  {
+    "id": "podcast_003",
+    "principio": "P4",
+    "titulo": "Passive and Efficient Investing",
+    "archivo": "assets/education/podcasts/3_Passive and Efficient Investing.mp3",
+    "duracion_segundos": 175,
+    "tags": [
+      "passive_investing",
+      "index_funds",
+      "long_term"
+    ]
+  },
+  {
+    "id": "podcast_004",
+    "principio": "P2",
+    "titulo": "Emergency Funds",
+    "archivo": "assets/education/podcasts/4_Emergency Funds.mp3",
+    "duracion_segundos": 152,
+    "tags": [
+      "safety",
+      "cushion",
+      "savings"
+    ]
+  },
+  {
+    "id": "podcast_005",
+    "principio": "P5",
+    "titulo": "The Status and Spending Traps",
+    "archivo": "assets/education/podcasts/5_The Status and Spending Traps.mp3",
+    "duracion_segundos": 155,
+    "tags": [
+      "lifestyle",
+      "intentional_spending",
+      "psychology"
+    ]
+  },
+  {
+    "id": "podcast_006",
+    "principio": "P4",
+    "titulo": "The Power of Compound Interest",
+    "archivo": "assets/education/podcasts/6_The Power of Compound Interest.mp3",
+    "duracion_segundos": 163,
+    "tags": [
+      "compound_interest",
+      "time",
+      "multiply"
+    ]
+  },
+  {
+    "id": "podcast_007",
+    "principio": "P3",
+    "titulo": "Leverage and Smart Debt",
+    "archivo": "assets/education/podcasts/7_Leverage and Smart Debt.mp3",
+    "duracion_segundos": 114,
+    "tags": [
+      "smart_debt",
+      "leverage",
+      "credit"
+    ]
+  }
+]

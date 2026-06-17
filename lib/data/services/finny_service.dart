@@ -100,7 +100,11 @@ class FinnyService {
     ];
 
     final history = await _loadMessages(sessionId);
-    for (final msg in history) {
+    // Truncate to the last 15 messages to prevent context window token overflow
+    final recentHistory = history.length > 15
+        ? history.sublist(history.length - 15)
+        : history;
+    for (final msg in recentHistory) {
       final role = msg.role == AssistantRole.user ? 'user' : 'assistant';
       apiMessages.add({'role': role, 'content': msg.content});
     }
@@ -110,49 +114,101 @@ class FinnyService {
     final toolExecutor = FinnyToolExecutor(_db);
 
     try {
-      // Step 1: Send with tools (non-streaming) to let Finny decide what data it needs
       var messages = List<Map<String, dynamic>>.from(apiMessages);
 
       for (int round = 0; round < 5; round++) {
-        final response = await client
-            .post(
-              Uri.parse(_baseUrl),
-              headers: _headers(apiKey),
-              body: jsonEncode({
-                'model': _model,
-                'messages': messages,
-                'tools': tools,
-                'stream': false,
-                'temperature': 0.7,
-                'max_tokens': 1024,
-              }),
-            )
-            .timeout(const Duration(seconds: 60));
+        final request = http.Request('POST', Uri.parse(_baseUrl));
+        request.headers.addAll(_headers(apiKey));
+        request.body = jsonEncode({
+          'model': _model,
+          'messages': messages,
+          'tools': tools,
+          'stream': true,
+          'temperature': 0.7,
+          'max_tokens': 1024,
+        });
+
+        final response = await client.send(request).timeout(const Duration(seconds: 45));
 
         if (response.statusCode != 200) {
-          print('🔥 Finny API error ${response.statusCode}: ${response.body}');
-          yield _handleHttpError(response.statusCode, response.body);
+          final errBody = await response.stream.bytesToString();
+          print('🔥 Finny API error ${response.statusCode}: $errBody');
+          yield _handleHttpError(response.statusCode, errBody);
           return;
         }
 
-        final data = jsonDecode(response.body) as Map<String, dynamic>;
-        final choices = data['choices'] as List?;
-        if (choices == null || choices.isEmpty) {
-          yield '[Error: Respuesta vacía de DeepSeek.]';
-          return;
+        final toolCallsBuilder = <int, Map<String, dynamic>>{};
+        var accumulatedText = '';
+        var hasContent = false;
+
+        final stream = response.stream
+            .transform(utf8.decoder)
+            .transform(const LineSplitter());
+
+        await for (final line in stream) {
+          if (line.isEmpty) continue;
+          if (line.startsWith('data: ')) {
+            final dataStr = line.substring(6).trim();
+            if (dataStr == '[DONE]') break;
+
+            try {
+              final json = jsonDecode(dataStr) as Map<String, dynamic>;
+              final choices = json['choices'] as List?;
+              if (choices == null || choices.isEmpty) continue;
+              final choice = choices[0] as Map<String, dynamic>;
+
+              final delta = choice['delta'] as Map<String, dynamic>?;
+              if (delta == null) continue;
+
+              // 1. Accumulate tool calls if present
+              final toolCalls = delta['tool_calls'] as List?;
+              if (toolCalls != null && toolCalls.isNotEmpty) {
+                for (final tc in toolCalls) {
+                  final index = tc['index'] as int? ?? 0;
+                  final builder = toolCallsBuilder.putIfAbsent(index, () => {
+                    'id': '',
+                    'type': 'function',
+                    'function': {'name': '', 'arguments': ''}
+                  });
+                  if (tc['id'] != null) builder['id'] = tc['id'];
+                  final fn = tc['function'] as Map?;
+                  if (fn != null) {
+                    final fnBuilder = builder['function'] as Map;
+                    if (fn['name'] != null) fnBuilder['name'] = fn['name'];
+                    if (fn['arguments'] != null) {
+                      fnBuilder['arguments'] = (fnBuilder['arguments'] as String) + (fn['arguments'] as String);
+                    }
+                  }
+                }
+              }
+
+              // 2. Stream text content chunks to user
+              final textChunk = delta['content'] as String? ?? '';
+              if (textChunk.isNotEmpty) {
+                hasContent = true;
+                accumulatedText += textChunk;
+                yield textChunk;
+              }
+            } catch (e) {
+              print('Error parsing SSE line: $e');
+            }
+          }
         }
 
-        final msg = choices[0]['message'] as Map<String, dynamic>;
+        // If the LLM requested database tool calls, execute them and continue to the next turn
+        if (toolCallsBuilder.isNotEmpty) {
+          final finalToolCalls = toolCallsBuilder.values.toList();
+          print('🔧 Finny tool calls (round $round): ${finalToolCalls.length}');
 
-        // If Finny wants to call tools, execute them
-        final toolCalls = msg['tool_calls'] as List?;
-        if (toolCalls != null && toolCalls.isNotEmpty) {
-          print('🔧 Finny tool calls (round $round): ${toolCalls.length}');
-          // Add assistant's tool call decision to messages
-          messages.add(msg);
+          // Save assistant tool call in the messages list
+          messages.add({
+            'role': 'assistant',
+            'content': null,
+            'tool_calls': finalToolCalls,
+          });
 
-          // Execute each tool and add results
-          for (final tc in toolCalls) {
+          // Run each tool and feed results back to the messages list
+          for (final tc in finalToolCalls) {
             final fn = tc['function'] as Map<String, dynamic>;
             final name = fn['name'] as String;
             final args = fn['arguments'] as String;
@@ -167,72 +223,34 @@ class FinnyService {
             });
           }
 
-          // Continue loop to get final response
           continue;
         }
 
-        // No tool calls — stream the final response for smooth UX
-        final responseBuffer = StringBuffer();
-
-        final streamRequest = http.Request('POST', Uri.parse(_baseUrl));
-        streamRequest.headers.addAll(_headers(apiKey));
-        streamRequest.body = jsonEncode({
-          'model': _model,
-          'messages': messages,
-          'stream': true,
-          'temperature': 0.7,
-          'max_tokens': 1024,
-        });
-
-        final streamedResponse =
-            await client.send(streamRequest).timeout(const Duration(seconds: 90));
-
-        if (streamedResponse.statusCode != 200) {
-          yield _handleHttpError(
-              streamedResponse.statusCode, 'Streaming failed');
-          return;
-        }
-
-        await for (final chunk in streamedResponse.stream
-            .transform(utf8.decoder)
-            .transform(const LineSplitter())) {
-          if (!chunk.startsWith('data: ')) continue;
-          final data = chunk.substring(6).trim();
-          if (data == '[DONE]') break;
-
-          try {
-            final json = jsonDecode(data) as Map<String, dynamic>;
-            final choices = json['choices'] as List?;
-            if (choices == null || choices.isEmpty) continue;
-            final delta = choices[0]['delta'] as Map<String, dynamic>?;
-            final token = delta?['content'] as String?;
-            if (token != null && token.isNotEmpty) {
-              responseBuffer.write(token);
-              yield token;
-            }
-          } catch (_) {}
-        }
-
-        final fullResponse = responseBuffer.toString();
-        if (fullResponse.isNotEmpty) {
+        // If we reached this point with text content, save it and complete the stream
+        if (hasContent) {
           await _db.insertAssistantMessage(
             AssistantMessagesCompanion(
               role: Value(AssistantRole.assistant),
-              content: Value(fullResponse),
+              content: Value(accumulatedText),
               sessionId: Value(sessionId),
               id: const Value.absent(),
               createdAt: const Value.absent(),
             ),
           );
+          return;
         }
-        return;
       }
 
       yield '[Error: Demasiadas iteraciones de búsqueda. Simplifica tu pregunta.]';
     } on TimeoutException {
-      yield '[Error: La solicitud tardó demasiado. Inténtalo de nuevo.]';
-    } on http.ClientException catch (e) {
-      yield '[Error de conexión: ${e.message}]';
+      yield '[Error: La solicitud tardó demasiado. Sin respuesta del servidor.]';
+    } on Exception catch (e) {
+      final msg = e.toString().contains('SocketException')
+          ? 'Sin conexión a internet. Revisa tu red.'
+          : 'No se pudo conectar con el servidor de IA.';
+      yield '[Error de conexión: $msg]';
+    } catch (e) {
+      yield '[Error inesperado: $e]';
     } finally {
       client.close();
     }
@@ -276,7 +294,8 @@ class FinnyService {
     final context = await _makeContext();
     final snapshot = await context.buildCompactSnapshot();
     final dayStart = DateTime(date.year, date.month, date.day);
-    final todayData = await context.buildDateRangeMovements(dayStart, DateTime.now());
+    final dayEnd = dayStart.add(const Duration(days: 1));
+    final todayData = await context.buildDateRangeMovements(dayStart, dayEnd);
     final fullSnapshot = '$snapshot\n$todayData';
     final systemPrompt = context.buildSystemPrompt();
 
@@ -398,11 +417,9 @@ class FinnyService {
         final content = choices[0]['message']?['content'] as String?;
         return content?.trim() ?? '';
       }
-      return '';
-    } on TimeoutException {
-      return '';
-    } on http.ClientException {
-      return '';
+      return _handleHttpError(response.statusCode, response.body);
+    } catch (_) {
+      return '[Error: Sin conexión a internet o tiempo de espera agotado.]';
     } finally {
       client.close();
     }

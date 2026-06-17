@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/formatters/currency_formatter.dart';
 import '../../core/icon_resolver.dart';
 import '../../data/database/database.dart';
 import '../../l10n/app_localizations.dart';
+import '../movements/account_picker.dart';
+import '../jars/jar_picker.dart';
 
 class RecurringFormScreen extends ConsumerStatefulWidget {
   final RecurringMovementData? existing;
@@ -31,6 +34,8 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
   DateTime _selectedDate = DateTime.now();
   bool get _isTransfer => _type == MovementType.transfer;
   bool get _isEditing => widget.existing != null;
+  final _formKey = GlobalKey<FormState>();
+  bool _isSaving = false;
 
   @override
   void initState() {
@@ -91,6 +96,8 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
+    if (!_formKey.currentState!.validate()) return;
     if (!_formValid) {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -99,34 +106,39 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
       return;
     }
 
-    final service = ref.read(recurringServiceProvider);
-    final result = await service.saveRecurring(
-      amountCents: _amountCents,
-      type: _type,
-      startDate: _selectedDate,
-      recurrenceType: _recurrenceType,
-      accountId: _selectedAccount!.id,
-      categoryId: _selectedCategory?.id,
-      toAccountId: _isTransfer && !_destIsJar ? _selectedToAccount?.id : null,
-      jarId: _isTransfer && _destIsJar
-          ? _selectedToJar?.id
-          : _isTransfer
-              ? null
-              : _selectedJar?.id,
-      note: _noteController.text.trim().isEmpty
-          ? null
-          : _noteController.text.trim(),
-      existingId: widget.existing?.id,
-    );
+    setState(() => _isSaving = true);
+    try {
+      final service = ref.read(recurringServiceProvider);
+      final result = await service.saveRecurring(
+        amountCents: _amountCents,
+        type: _type,
+        startDate: _selectedDate,
+        recurrenceType: _recurrenceType,
+        accountId: _selectedAccount!.id,
+        categoryId: _selectedCategory?.id,
+        toAccountId: _isTransfer && !_destIsJar ? _selectedToAccount?.id : null,
+        jarId: _isTransfer && _destIsJar
+            ? _selectedToJar?.id
+            : _isTransfer
+                ? null
+                : _selectedJar?.id,
+        note: _noteController.text.trim().isEmpty
+            ? null
+            : _noteController.text.trim(),
+        existingId: widget.existing?.id,
+      );
 
-    if (!mounted) return;
-    if (result.success) {
-      ref.read(movementsVersionProvider.notifier).state++;
-      Navigator.of(context).pop(true);
+      if (!mounted) return;
+      if (result.success) {
+        ref.read(movementsVersionProvider.notifier).state++;
+        Navigator.of(context).pop(true);
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result.message)),
+      );
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(result.message)),
-    );
   }
 
   Future<void> _delete() async {
@@ -180,20 +192,11 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: active
-            .where((a) => exclude == null || a.id != exclude.id)
-            .map((a) => ListTile(
-                  leading: Icon(iconDataFromString(a.icon)),
-                  title: Text(a.name),
-                  selected: a.id == selected?.id,
-                  onTap: () {
-                    onSelected(a);
-                    Navigator.of(context).pop();
-                  },
-                ))
-            .toList(),
+      builder: (_) => AccountPicker(
+        accounts: active,
+        selected: selected,
+        exclude: exclude,
+        onSelected: onSelected,
       ),
     );
   }
@@ -202,6 +205,7 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
         MovementType.expense => CategoryType.expense,
         MovementType.income => CategoryType.income,
         MovementType.transfer => CategoryType.both,
+        MovementType.adjustment => CategoryType.both,
       };
 
   @override
@@ -237,25 +241,36 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
           Text(l10n.recurring_amount_label,
               style: theme.textTheme.labelMedium
                   ?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
-          TextField(
+          TextFormField(
             controller: _amountController,
-            keyboardType: TextInputType.number,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
             onChanged: (v) {
-              final cleaned = v.replaceAll(',', '.');
-              final parsed = double.tryParse(cleaned);
-              setState(() => _amountCents = parsed != null ? (parsed * 100).round() : 0);
+              final parsed = parseToCents(v);
+              setState(() => _amountCents = parsed ?? 0);
+            },
+            validator: (v) {
+              if (v == null || v.trim().isEmpty) {
+                return l10n.budget_required;
+              }
+              final cents = parseToCents(v.trim());
+              if (cents == null || cents <= 0) {
+                return l10n.budget_invalid_amount;
+              }
+              return null;
             },
           ),
           const SizedBox(height: 16),
@@ -265,11 +280,14 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                   ?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Row(
-            children: MovementType.values.map((t) {
+            children: MovementType.values
+                .where((t) => t != MovementType.adjustment)
+                .map((t) {
               final label = switch (t) {
                 MovementType.expense => l10n.movement_type_expense,
                 MovementType.income => l10n.movement_type_income,
                 MovementType.transfer => l10n.movement_type_transfer,
+                MovementType.adjustment => '',
               };
               return Expanded(
                 child: Padding(
@@ -386,7 +404,10 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
           ],
 
           if (_isTransfer) ...[
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   l10n.recurring_dest_label,
@@ -394,7 +415,6 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(width: 8),
                 if (hasMultipleAccounts)
                   ChoiceChip(
                     label: Text(l10n.recurring_dest_account,
@@ -406,7 +426,6 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                     }),
                     visualDensity: VisualDensity.compact,
                   ),
-                if (hasMultipleAccounts) const SizedBox(width: 4),
                 ChoiceChip(
                   label: Text(l10n.recurring_dest_jar,
                       style: const TextStyle(fontSize: 11)),
@@ -433,17 +452,10 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                         context: context,
                         isScrollControlled: true,
                         useSafeArea: true,
-                        builder: (_) => Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: jars.map((j) => ListTile(
-                                leading:
-                                    Icon(iconDataFromString(j.icon)),
-                                title: Text(j.name),
-                                onTap: () {
-                                  setState(() => _selectedToJar = j);
-                                  Navigator.of(context).pop();
-                                },
-                              )).toList(),
+                        builder: (_) => JarPicker(
+                          jars: jars,
+                          selected: _selectedToJar,
+                          onSelected: (j) => setState(() => _selectedToJar = j),
                         ),
                       );
                     },
@@ -480,16 +492,10 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
-                  builder: (_) => Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: jars.map((j) => ListTile(
-                          leading: Icon(iconDataFromString(j.icon)),
-                          title: Text(j.name),
-                          onTap: () {
-                            setState(() => _selectedJar = j);
-                            Navigator.of(context).pop();
-                          },
-                        )).toList(),
+                  builder: (_) => JarPicker(
+                    jars: jars,
+                    selected: _selectedJar,
+                    onSelected: (j) => setState(() => _selectedJar = j),
                   ),
                 );
               },
@@ -497,19 +503,21 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
             const SizedBox(height: 8),
           ],
 
-          TextField(
+          TextFormField(
             controller: _noteController,
+            maxLength: 150,
             decoration: InputDecoration(
               labelText: l10n.recurring_note_optional,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
+              counterText: '',
             ),
           ),
           const SizedBox(height: 24),
 
           FilledButton(
-            onPressed: _formValid ? _save : null,
+            onPressed: (_formValid && !_isSaving) ? _save : null,
             child: Text(_isEditing ? l10n.recurring_save_changes : l10n.recurring_create),
           ),
           if (_isEditing)
@@ -524,7 +532,8 @@ class _RecurringFormScreenState extends ConsumerState<RecurringFormScreen> {
                 ),
               ),
             ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

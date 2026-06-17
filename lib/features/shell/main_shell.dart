@@ -10,15 +10,19 @@ import '../chat/chat_screen.dart';
 import '../chat/widgets/floating_chat_bar.dart';
 import '../dashboard/dashboard_page.dart';
 import '../planes/planes_shell.dart';
+import '../stats/stats_screen.dart';
 import '../movements/add_movement_screen.dart';
 import '../profile/profile_screen.dart';
-import '../stats/stats_screen.dart';
-import '../onboarding/widgets/pulser_widget.dart';
-import '../upgrade/upgrade_screen.dart';
 import '../../shared/widgets/fade_indexed_stack.dart';
 import '../../shared/widgets/premium_bounceable.dart';
+import '../../shared/widgets/spotlight_overlay.dart';
 
 class MainShell extends ConsumerStatefulWidget {
+  static final GlobalKey balanceCardKey = GlobalKey();
+  static final GlobalKey plansTabKey = GlobalKey();
+  static final GlobalKey addTabKey = GlobalKey();
+  static final GlobalKey profileTabKey = GlobalKey();
+
   const MainShell({super.key});
 
   @override
@@ -32,220 +36,75 @@ class _MainShellState extends ConsumerState<MainShell> {
 
   Future<void> _completeTutorial() async {
     setState(() => _showTutorialLocal = false);
-    final settings = ref.read(featureFlagsProvider);
-    await ref.read(settingsStateProvider.notifier).updateSettings(
-      settings.copyWith(tutorialCompleted: true),
-    );
+    try {
+      final settings = ref.read(featureFlagsProvider);
+      await ref.read(settingsStateProvider.notifier).updateSettings(
+        settings.copyWith(tutorialCompleted: true),
+      );
+    } catch (e) {
+      debugPrint('Error al guardar tutorialCompleted en BD: $e');
+    }
   }
 
   void _nextTutorialStep() {
     setState(() {
       _tutorialStep++;
       if (_tutorialStep == 1) {
-        _currentIndex = 0;
+        _currentIndex = 0; // Asegurarse de estar en Dashboard
       } else if (_tutorialStep == 2) {
-        _currentIndex = 1;
+        _currentIndex = 1; // Cambiar a la pestaña Planes
       } else if (_tutorialStep == 3) {
-        _currentIndex = 2; // Añadir
+        _currentIndex = 0; // Volver a la pestaña principal (Añadir está en el BottomNav)
       } else if (_tutorialStep == 4) {
-        _currentIndex = 3; // Stats
-      } else if (_tutorialStep == 5) {
-        _currentIndex = 4; // Perfil (Ajustes y Personalización)
-      } else if (_tutorialStep == 6) {
-        _currentIndex = 4; // Perfil (Finny, tu Asesor IA)
-      } else if (_tutorialStep > 6) {
+        _currentIndex = 4; // Cambiar a la pestaña Perfil
+      } else if (_tutorialStep > 4) {
         _completeTutorial();
       }
     });
   }
 
-  Widget _buildTutorialFocusIndicator(BuildContext context, int step) {
-    if (step == 0) return const SizedBox.shrink();
-
-    final isTablet = context.isTablet;
-
-    int tabIndex = 0;
-    if (step == 1) tabIndex = 0;
-    if (step == 2) tabIndex = 1;
-    if (step == 3) tabIndex = 2;
-    if (step == 4) tabIndex = 3;
-    if (step == 5) tabIndex = 4;
-    if (step == 6) tabIndex = 4;
-
-    const arrowSize = 38.0;
-
-    if (isTablet) {
-      final itemHeight = 64.0; // Alto aproximado de cada ítem en el menú lateral
-      // El menú lateral tiene: 16 (padding) + 44 (logo container) + 32 (espacio) = 92px de offset inicial
-      final centerY = 92.0 + (tabIndex + 0.5) * itemHeight + MediaQuery.of(context).padding.top;
-
-      return Positioned(
-        left: 85.0,
-        top: centerY - (arrowSize / 2),
-        child: PulserWidget(
-          duration: const Duration(milliseconds: 1500),
-          child: const Icon(
-            Icons.arrow_back_rounded,
-            color: Color(0xFFFFD700),
-            size: arrowSize,
-            shadows: [
-              Shadow(
-                color: Colors.black38,
-                blurRadius: 10,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-        ),
-      );
-    } else {
-      final screenWidth = MediaQuery.of(context).size.width;
-      final itemWidth = screenWidth / 5.0;
-      final centerX = (tabIndex + 0.5) * itemWidth;
-
-      return Positioned(
-        bottom: MediaQuery.of(context).padding.bottom + 65.0,
-        left: centerX - (arrowSize / 2),
-        child: PulserWidget(
-          duration: const Duration(milliseconds: 1500),
-          child: const Icon(
-            Icons.arrow_downward_rounded,
-            color: Color(0xFFFFD700),
-            size: arrowSize,
-            shadows: [
-              Shadow(
-                color: Colors.black38,
-                blurRadius: 10,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-  }
-
-  Widget _buildTutorialCard(BuildContext context, ThemeData theme, AppLocalizations l10n) {
+  Widget _buildSpotlightOverlay(BuildContext context, ThemeData theme, AppLocalizations l10n) {
+    GlobalKey? targetKey;
     String title = '';
     String desc = '';
-    
+
     switch (_tutorialStep) {
       case 0:
-        title = l10n.tutorial_step1_title;
-        desc = l10n.tutorial_step1_desc;
+        targetKey = null;
+        title = l10n.tutorial_spotlight_step0_title;
+        desc = l10n.tutorial_spotlight_step0_desc;
         break;
       case 1:
-        title = l10n.tutorial_step2_title;
-        desc = l10n.tutorial_step2_desc;
+        targetKey = MainShell.balanceCardKey;
+        title = l10n.tutorial_spotlight_step1_title;
+        desc = l10n.tutorial_spotlight_step1_desc;
         break;
       case 2:
-        title = l10n.tutorial_step3_title;
-        desc = l10n.tutorial_step3_desc;
+        targetKey = MainShell.plansTabKey;
+        title = l10n.tutorial_spotlight_step2_title;
+        desc = l10n.tutorial_spotlight_step2_desc;
         break;
       case 3:
-        title = l10n.tutorial_step4_title;
-        desc = l10n.tutorial_step4_desc;
+        targetKey = MainShell.addTabKey;
+        title = l10n.tutorial_spotlight_step3_title;
+        desc = l10n.tutorial_spotlight_step3_desc;
         break;
       case 4:
-        title = l10n.tutorial_step5_title;
-        desc = l10n.tutorial_step5_desc;
-        break;
-      case 5:
-        title = l10n.tutorial_step6_title;
-        desc = l10n.tutorial_step6_desc;
-        break;
-      case 6:
-        title = l10n.tutorial_step7_title;
-        desc = l10n.tutorial_step7_desc;
+        targetKey = MainShell.profileTabKey;
+        title = l10n.tutorial_spotlight_step4_title;
+        desc = l10n.tutorial_spotlight_step4_desc;
         break;
     }
 
-    final isWelcome = _tutorialStep == 0;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 28),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-            child: Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surface.withValues(alpha: 0.8),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.4),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 30,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (isWelcome) ...[
-                    Icon(
-                      Icons.explore_outlined,
-                      size: 48,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    desc,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      TextButton(
-                        onPressed: _completeTutorial,
-                        child: Text(
-                          l10n.tutorial_skip,
-                          style: TextStyle(
-                            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-                      FilledButton(
-                        onPressed: _nextTutorialStep,
-                        style: FilledButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Text(
-                          _tutorialStep == 6 ? l10n.tutorial_finish : l10n.tutorial_next,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    return SpotlightOverlay(
+      targetKey: targetKey,
+      title: title,
+      description: desc,
+      nextLabel: _tutorialStep == 4 ? l10n.tutorial_finish : l10n.tutorial_next,
+      skipLabel: l10n.tutorial_skip,
+      onNext: _nextTutorialStep,
+      onSkip: _completeTutorial,
+      isLastStep: _tutorialStep == 4,
     );
   }
 
@@ -254,14 +113,7 @@ class _MainShellState extends ConsumerState<MainShell> {
       _openAddMovement();
       return;
     }
-    if (index == 3) {
-      final isPro = ref.read(isProProvider);
-      if (!isPro) {
-        final l10n = AppLocalizations.of(context);
-        showProRequiredDialog(context, featureName: l10n.stats_title, ref: ref);
-        return;
-      }
-    }
+
     FocusScope.of(context).unfocus();
     setState(() => _currentIndex = index);
   }
@@ -311,7 +163,6 @@ class _MainShellState extends ConsumerState<MainShell> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final hasApiKey = ref.watch(hasApiKeyProvider);
-    final isPro = ref.watch(isProProvider);
     final settings = ref.watch(featureFlagsProvider);
     final showTutorial = !settings.tutorialCompleted && _showTutorialLocal;
     final isTablet = context.isTablet;
@@ -332,7 +183,7 @@ class _MainShellState extends ConsumerState<MainShell> {
             ),
           ),
         ),
-        if (isPro && hasApiKey)
+        if (hasApiKey)
           FloatingChatBar(
             onOpenChat: _openChat,
             onQuickSend: _openChatWithMessage,
@@ -346,24 +197,16 @@ class _MainShellState extends ConsumerState<MainShell> {
           body: isTablet
               ? Row(
                   children: [
-                    _buildSideNav(theme, isPro, l10n),
+                    _buildSideNav(theme, l10n),
                     Expanded(child: mainContent),
                   ],
                 )
               : mainContent,
-          bottomNavigationBar: isTablet ? null : _buildNavBar(theme, isPro, l10n),
+          bottomNavigationBar: isTablet ? null : _buildNavBar(theme, l10n),
         ),
         if (showTutorial)
           Positioned.fill(
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.65),
-              child: Stack(
-                children: [
-                  _buildTutorialFocusIndicator(context, _tutorialStep),
-                  _buildTutorialCard(context, theme, l10n),
-                ],
-              ),
-            ),
+            child: _buildSpotlightOverlay(context, theme, l10n),
           ),
       ],
     );
@@ -404,59 +247,62 @@ class _MainShellState extends ConsumerState<MainShell> {
     );
   }
 
-  Widget _buildSideNav(ThemeData theme, bool isPro, AppLocalizations l10n) {
-    return ClipRRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          width: 80,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface.withValues(alpha: 0.85),
-            border: Border(
-              right: BorderSide(
-                color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+  Widget _buildSideNav(ThemeData theme, AppLocalizations l10n) {
+    // RepaintBoundary aísla el BackdropFilter del árbol de repaint principal,
+    // reduciendo el trabajo de GPU cuando el contenido detrás hace scroll.
+    return RepaintBoundary(
+      child: ClipRRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: Container(
+            width: 80,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface.withValues(alpha: 0.85),
+              border: Border(
+                right: BorderSide(
+                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+                ),
               ),
             ),
-          ),
-          child: SafeArea(
-            right: false,
-            child: Column(
-              children: [
-                const SizedBox(height: 24),
-                // Logo o icono superior
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.savings,
-                    color: theme.colorScheme.primary,
-                    size: 28,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        _navItemSide(0, Icons.home, Icons.home, l10n.shell_tab_home, theme, l10n: l10n),
-                        const SizedBox(height: 16),
-                        _navItemSide(1, Icons.flag, Icons.flag, l10n.shell_tab_plans, theme, l10n: l10n),
-                        const SizedBox(height: 16),
-                        _navItemSide(2, Icons.add_circle, Icons.add_circle, l10n.shell_tab_add, theme,
-                            isAdd: true, l10n: l10n),
-                        const SizedBox(height: 16),
-                        _navItemSide(3, Icons.bar_chart, Icons.bar_chart, l10n.shell_tab_stats, theme,
-                            isProLocked: !isPro, l10n: l10n),
-                        const SizedBox(height: 16),
-                        _navItemSide(4, Icons.person, Icons.person, l10n.shell_tab_profile, theme, l10n: l10n),
-                      ],
+            child: SafeArea(
+              right: false,
+              child: Column(
+                children: [
+                  const SizedBox(height: 24),
+                  // Logo o icono superior
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.savings,
+                      color: theme.colorScheme.primary,
+                      size: 28,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 32),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          _navItemSide(0, Icons.home, Icons.home, l10n.shell_tab_home, theme, l10n: l10n),
+                          const SizedBox(height: 16),
+                          _navItemSide(1, Icons.flag, Icons.flag, l10n.shell_tab_plans, theme, l10n: l10n),
+                          const SizedBox(height: 16),
+                          _navItemSide(2, Icons.add_circle, Icons.add_circle, l10n.shell_tab_add, theme,
+                              isAdd: true, l10n: l10n),
+                          const SizedBox(height: 16),
+                          _navItemSide(3, Icons.bar_chart, Icons.bar_chart, l10n.shell_tab_stats, theme, l10n: l10n),
+                          const SizedBox(height: 16),
+                          _navItemSide(4, Icons.person, Icons.person, l10n.shell_tab_profile, theme, l10n: l10n),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -464,7 +310,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     );
   }
 
-  Widget _buildNavBar(ThemeData theme, bool isPro, AppLocalizations l10n) {
+  Widget _buildNavBar(ThemeData theme, AppLocalizations l10n) {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
         textScaler: TextScaler.linear(
@@ -499,12 +345,10 @@ class _MainShellState extends ConsumerState<MainShell> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Expanded(child: _navItem(0, Icons.home, Icons.home, l10n.shell_tab_home, theme, l10n: l10n)),
-                    Expanded(child: _navItem(1, Icons.flag, Icons.flag, l10n.shell_tab_plans, theme, l10n: l10n)),
-                    Expanded(child: _navItem(2, Icons.add_circle, Icons.add_circle, l10n.shell_tab_add, theme,
-                        isAdd: true, l10n: l10n)),
-                    Expanded(child: _navItem(3, Icons.bar_chart, Icons.bar_chart, l10n.shell_tab_stats, theme,
-                        isProLocked: !isPro, l10n: l10n)),
-                    Expanded(child: _navItem(4, Icons.person, Icons.person, l10n.shell_tab_profile, theme, l10n: l10n)),
+                    Expanded(child: _navItem(1, Icons.flag, Icons.flag, l10n.shell_tab_plans, theme, key: MainShell.plansTabKey, l10n: l10n)),
+                    Expanded(child: _navItem(2, Icons.add_circle, Icons.add_circle, l10n.shell_tab_add, theme, key: MainShell.addTabKey, isAdd: true, l10n: l10n)),
+                    Expanded(child: _navItem(3, Icons.bar_chart, Icons.bar_chart, l10n.shell_tab_stats, theme, l10n: l10n)),
+                    Expanded(child: _navItem(4, Icons.person, Icons.person, l10n.shell_tab_profile, theme, key: MainShell.profileTabKey, l10n: l10n)),
                   ],
                 ),
               ),
@@ -517,7 +361,7 @@ class _MainShellState extends ConsumerState<MainShell> {
 
   Widget _navItem(int index, IconData icon, IconData activeIcon, String label,
       ThemeData theme,
-      {bool isAdd = false, bool isProLocked = false, required AppLocalizations l10n}) {
+      {Key? key, bool isAdd = false, required AppLocalizations l10n}) {
     final isActive = _currentIndex == index;
     final color = isActive
         ? theme.colorScheme.onSurface
@@ -525,11 +369,8 @@ class _MainShellState extends ConsumerState<MainShell> {
     final isExtremeScale = context.isExtremeTextScale;
 
     return PremiumBounceable(
+      key: key,
       onTap: () {
-        if (isProLocked) {
-          showProRequiredDialog(context, featureName: l10n.stats_title, ref: ref);
-          return;
-        }
         _onTabTapped(index);
       },
       child: AnimatedContainer(
@@ -552,16 +393,6 @@ class _MainShellState extends ConsumerState<MainShell> {
                   size: isAdd ? 28 : (isExtremeScale ? 26 : 24),
                   color: isAdd ? theme.colorScheme.primary : color,
                 ),
-                if (isProLocked)
-                  Positioned(
-                    right: -8,
-                    top: -4,
-                    child: Icon(
-                      Icons.lock,
-                      size: 12,
-                      color: const Color(0xFFD4A017).withValues(alpha: 0.8),
-                    ),
-                  ),
               ],
             ),
             if (!isExtremeScale) ...[
@@ -570,17 +401,6 @@ class _MainShellState extends ConsumerState<MainShell> {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (isProLocked) ...[
-                    Text(
-                      l10n.badge_pro,
-                      style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFFD4A017).withValues(alpha: 0.9),
-                      ),
-                    ),
-                    const SizedBox(width: 2),
-                  ],
                   Flexible(
                     child: Text(
                       label,
@@ -604,7 +424,7 @@ class _MainShellState extends ConsumerState<MainShell> {
 
   Widget _navItemSide(int index, IconData icon, IconData activeIcon, String label,
       ThemeData theme,
-      {bool isAdd = false, bool isProLocked = false, required AppLocalizations l10n}) {
+      {bool isAdd = false, required AppLocalizations l10n}) {
     final isActive = _currentIndex == index;
     final color = isActive
         ? theme.colorScheme.onSurface
@@ -612,10 +432,6 @@ class _MainShellState extends ConsumerState<MainShell> {
 
     return PremiumBounceable(
       onTap: () {
-        if (isProLocked) {
-          showProRequiredDialog(context, featureName: l10n.stats_title, ref: ref);
-          return;
-        }
         _onTabTapped(index);
       },
       child: Container(
@@ -642,16 +458,6 @@ class _MainShellState extends ConsumerState<MainShell> {
                     size: isAdd ? 28 : 24,
                     color: isAdd ? theme.colorScheme.primary : color,
                   ),
-                  if (isProLocked)
-                    Positioned(
-                      right: -8,
-                      top: -4,
-                      child: Icon(
-                        Icons.lock,
-                        size: 12,
-                        color: const Color(0xFFD4A017).withValues(alpha: 0.8),
-                      ),
-                    ),
                 ],
               ),
               const SizedBox(height: 2),

@@ -17,7 +17,7 @@ class SettingsService {
   }) {
     return _db.updateSettings(
       SettingsCompanion(
-        currency: const Value('EUR'),
+        currency: const Value<String>.absent(),
         theme: theme != null
             ? Value<AppTheme>(theme)
             : const Value<AppTheme>.absent(),
@@ -49,7 +49,7 @@ class SettingsService {
   Future<void> markApiKeySet() {
     return _db.updateSettings(
       SettingsCompanion(
-        currency: const Value('EUR'),
+        currency: const Value<String>.absent(),
         deepseekApiKeySet: const Value<bool>(true),
         theme: const Value<AppTheme>.absent(),
         nightReviewTime: const Value<int>.absent(),
@@ -73,7 +73,7 @@ class SettingsService {
   Future<void> markProUnlocked() {
     return _db.updateSettings(
       SettingsCompanion(
-        currency: const Value('EUR'),
+        currency: const Value<String>.absent(),
         isPro: const Value<bool>(true),
         theme: const Value<AppTheme>.absent(),
         nightReviewTime: const Value<int>.absent(),
@@ -99,14 +99,16 @@ class SettingsService {
     bool? showDashboardCashFlow,
     bool? showDashboardBudget,
     bool? showDashboardFinny,
+    bool? showDashboardTip,
     bool? enableJars,
     bool? enableDebts,
     bool? enableBudgets,
     bool? enableRecurring,
+    bool? enableTools,
   }) {
     return _db.updateSettings(
       SettingsCompanion(
-        currency: const Value('EUR'),
+        currency: const Value<String>.absent(),
         showDashboardPlanes: showDashboardPlanes != null
             ? Value<bool>(showDashboardPlanes)
             : const Value<bool>.absent(),
@@ -118,6 +120,9 @@ class SettingsService {
             : const Value<bool>.absent(),
         showDashboardFinny: showDashboardFinny != null
             ? Value<bool>(showDashboardFinny)
+            : const Value<bool>.absent(),
+        showDashboardTip: showDashboardTip != null
+            ? Value<bool>(showDashboardTip)
             : const Value<bool>.absent(),
         enableJars: enableJars != null
             ? Value<bool>(enableJars)
@@ -131,6 +136,38 @@ class SettingsService {
         enableRecurring: enableRecurring != null
             ? Value<bool>(enableRecurring)
             : const Value<bool>.absent(),
+        enableTools: enableTools != null
+            ? Value<bool>(enableTools)
+            : const Value<bool>.absent(),
+        theme: const Value<AppTheme>.absent(),
+        nightReviewTime: const Value<int>.absent(),
+        nightReviewEnabled: const Value<bool>.absent(),
+        language: const Value<String>.absent(),
+        deepseekApiKeySet: const Value<bool>.absent(),
+        onboardingCompleted: const Value<bool>.absent(),
+        firstLaunchAt: const Value<DateTime?>.absent(),
+        isPro: const Value<bool>.absent(),
+      ),
+    );
+  }
+
+  Future<void> updateCycleSettings({
+    bool? cycleEnabled,
+    int? cycleCooldownDays,
+    String? salaryCategoryId,
+  }) {
+    return _db.updateSettings(
+      SettingsCompanion(
+        currency: const Value<String>.absent(),
+        cycleEnabled: cycleEnabled != null
+            ? Value<bool>(cycleEnabled)
+            : const Value<bool>.absent(),
+        cycleCooldownDays: cycleCooldownDays != null
+            ? Value<int>(cycleCooldownDays)
+            : const Value<int>.absent(),
+        salaryCategoryId: salaryCategoryId != null
+            ? Value<String?>(salaryCategoryId)
+            : const Value<String?>.absent(),
         theme: const Value<AppTheme>.absent(),
         nightReviewTime: const Value<int>.absent(),
         nightReviewEnabled: const Value<bool>.absent(),

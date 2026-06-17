@@ -82,18 +82,38 @@ class NumPad extends StatelessWidget {
     );
   }
 
+  String _semanticLabelFor(String label) {
+    return switch (label) {
+      '⌫' => 'Borrar dígito',
+      'C' => 'Limpiar todo',
+      '+' => 'Sumar',
+      '−' => 'Restar',
+      '=' => 'Calcular resultado',
+      ',' => 'Punto decimal',
+      _ => 'Número $label',
+    };
+  }
+
   Widget _buildKey(BuildContext context, String label, VoidCallback onTap) {
     final theme = Theme.of(context);
-    return PremiumBounceable(
-      onTap: onTap,
-      child: Material(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
-        child: Center(
-          child: Text(
-            label,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w500,
+    return Semantics(
+      button: true,
+      label: _semanticLabelFor(label),
+      child: PremiumBounceable(
+        onTap: onTap,
+        child: Material(
+          color: theme.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(12),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Center(
+              child: Text(
+                label,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
           ),
         ),
@@ -103,17 +123,25 @@ class NumPad extends StatelessWidget {
 
   Widget _buildActionKey(
       BuildContext context, String label, VoidCallback onTap, ThemeData theme) {
-    return PremiumBounceable(
-      onTap: onTap,
-      child: Material(
-        color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(12),
-        child: Center(
-          child: Text(
-            label,
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w600,
+    return Semantics(
+      button: true,
+      label: _semanticLabelFor(label),
+      child: PremiumBounceable(
+        onTap: onTap,
+        child: Material(
+          color: theme.colorScheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(12),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Center(
+              child: Text(
+                label,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ),

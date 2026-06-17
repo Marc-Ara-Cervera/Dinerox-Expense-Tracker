@@ -137,13 +137,13 @@ List<MovementData> applyMovementFilter({
 
   if (filter.minAmountCents != null) {
     filtered = filtered
-        .where((m) => m.amount >= filter.minAmountCents!)
+        .where((m) => m.amount.abs() >= filter.minAmountCents!)
         .toList();
   }
 
   if (filter.maxAmountCents != null) {
     filtered = filtered
-        .where((m) => m.amount <= filter.maxAmountCents!)
+        .where((m) => m.amount.abs() <= filter.maxAmountCents!)
         .toList();
   }
 
@@ -165,20 +165,29 @@ List<MovementData> applyMovementFilter({
 
   if (filter.jarIds.isNotEmpty) {
     filtered = filtered
-        .where(
-            (m) => m.jarId != null && filter.jarIds.contains(m.jarId))
+        .where((m) =>
+            (m.jarId != null && filter.jarIds.contains(m.jarId)) ||
+            (m.toJarId != null && filter.jarIds.contains(m.toJarId)))
         .toList();
   }
 
   switch (filter.sortOrder) {
     case MovementSortOrder.dateDesc:
-      filtered.sort((a, b) => b.date.compareTo(a.date));
+      filtered.sort((a, b) {
+        final cmp = b.date.compareTo(a.date);
+        if (cmp != 0) return cmp;
+        return b.createdAt.compareTo(a.createdAt);
+      });
     case MovementSortOrder.dateAsc:
-      filtered.sort((a, b) => a.date.compareTo(b.date));
+      filtered.sort((a, b) {
+        final cmp = a.date.compareTo(b.date);
+        if (cmp != 0) return cmp;
+        return a.createdAt.compareTo(b.createdAt);
+      });
     case MovementSortOrder.amountDesc:
-      filtered.sort((a, b) => b.amount.compareTo(a.amount));
+      filtered.sort((a, b) => b.amount.abs().compareTo(a.amount.abs()));
     case MovementSortOrder.amountAsc:
-      filtered.sort((a, b) => a.amount.compareTo(b.amount));
+      filtered.sort((a, b) => a.amount.abs().compareTo(b.amount.abs()));
   }
 
   return filtered;

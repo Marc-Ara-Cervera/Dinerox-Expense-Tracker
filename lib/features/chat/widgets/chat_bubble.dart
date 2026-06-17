@@ -177,51 +177,21 @@ class _ThinkingDots extends StatefulWidget {
 }
 
 class _ThinkingDotsState extends State<_ThinkingDots>
-    with TickerProviderStateMixin {
-  late final List<AnimationController> _controllers;
-  late final List<Animation<double>> _animations;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controllers = List.generate(3, (i) {
-      return AnimationController(
-        vsync: this,
-        duration: const Duration(milliseconds: 600),
-      );
-    });
-
-    _animations = List.generate(3, (i) {
-      return Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(
-          parent: _controllers[i],
-          curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
-        ),
-      );
-    });
-
-    _startCycle();
-  }
-
-  void _startCycle() {
-    for (int i = 0; i < 3; i++) {
-      Future.delayed(Duration(milliseconds: i * 200), () {
-        if (mounted) {
-          _controllers[i]
-            ..reset()
-            ..forward().then((_) {
-              if (i == 2 && mounted) _startCycle();
-            });
-        }
-      });
-    }
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat();
   }
 
   @override
   void dispose() {
-    for (final c in _controllers) {
-      c.dispose();
-    }
+    _controller.dispose();
     super.dispose();
   }
 
@@ -232,15 +202,25 @@ class _ThinkingDotsState extends State<_ThinkingDots>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: List.generate(3, (i) {
+          final begin = i * 0.2;
+          final end = begin + 0.6;
+          final animation = CurvedAnimation(
+            parent: _controller,
+            curve: Interval(begin, end, curve: Curves.easeInOut),
+          );
+
           return AnimatedBuilder(
-            animation: _animations[i],
+            animation: animation,
             builder: (context, child) {
+              final t = animation.value;
+              final double value = t < 0.5 ? t * 2.0 : (1.0 - t) * 2.0;
+
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2),
                 child: Opacity(
-                  opacity: 0.3 + _animations[i].value * 0.7,
+                  opacity: 0.3 + value * 0.7,
                   child: Transform.translate(
-                    offset: Offset(0, -4 * (1 - _animations[i].value)),
+                    offset: Offset(0, -4 * value),
                     child: Container(
                       width: 7,
                       height: 7,
@@ -310,7 +290,6 @@ class _TypewriterTextState extends State<_TypewriterText>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Show full text with the streaming animation (pulse + cursor)
     final visibleText = _visibleCount >= widget.text.length
         ? widget.text
         : widget.text.substring(0, _visibleCount);
@@ -318,36 +297,35 @@ class _TypewriterTextState extends State<_TypewriterText>
     return AnimatedBuilder(
       animation: _cursorCtrl,
       builder: (context, child) {
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Flexible(
-              child: Text(
-                visibleText,
+        return Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: visibleText,
                 style: widget.style?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),
               ),
-            ),
-            ScaleTransition(
-              scale:
-                  Tween<double>(begin: 1.0, end: 1.3).animate(_cursorCtrl),
-              child: FadeTransition(
-                opacity:
-                    Tween<double>(begin: 0.3, end: 1.0).animate(_cursorCtrl),
-                child: Container(
-                  width: 2,
-                  height: 14,
-                  margin: const EdgeInsets.only(left: 1, bottom: 2),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary,
-                    borderRadius: BorderRadius.circular(1),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 1.0, end: 1.3).animate(_cursorCtrl),
+                  child: FadeTransition(
+                    opacity: Tween<double>(begin: 0.3, end: 1.0).animate(_cursorCtrl),
+                    child: Container(
+                      width: 2,
+                      height: 14,
+                      margin: const EdgeInsets.only(left: 2),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(1),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

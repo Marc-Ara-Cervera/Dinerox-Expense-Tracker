@@ -151,8 +151,34 @@ class FinnyContext {
     }
 
     // Monthly cash flow
-    final cashFlow = await _db.cashFlowForMonth(now.year, now.month);
-    buf.writeln('Flujo ${_monthName(now.month)}: +${formatCents(cashFlow.income)} / -${formatCents(cashFlow.expense)}');
+    final settings = await _db.ensureSettings();
+    final ({DateTime start, DateTime end}) boundaries;
+    if (settings.cycleEnabled) {
+      final currentCycle = await _db.getCurrentCycle();
+      if (currentCycle != null) {
+        boundaries = (
+          start: currentCycle.startDate,
+          end: currentCycle.endDate ?? DateTime.now().add(const Duration(days: 30)),
+        );
+      } else {
+        boundaries = (
+          start: DateTime(now.year, now.month, 1),
+          end: DateTime(now.year, now.month + 1, 1),
+        );
+      }
+    } else {
+      boundaries = (
+        start: DateTime(now.year, now.month, 1),
+        end: DateTime(now.year, now.month + 1, 1),
+      );
+    }
+
+    final cashFlow = await _db.cashFlowForDateRange(boundaries.start, boundaries.end);
+    if (settings.cycleEnabled && (await _db.getCurrentCycle()) != null) {
+      buf.writeln('Flujo del ciclo actual (desde ${dayStr(boundaries.start)}): +${formatCents(cashFlow.income)} / -${formatCents(cashFlow.expense)}');
+    } else {
+      buf.writeln('Flujo ${_monthName(now.month)}: +${formatCents(cashFlow.income)} / -${formatCents(cashFlow.expense)}');
+    }
 
     // Jars summary (1 line)
     final jars = await _db.allJars();
@@ -182,10 +208,10 @@ class FinnyContext {
       buf.writeln('Últimos 5 movimientos:');
       for (final m in recent) {
         final catName = m.categoryId != null ? (catMap[m.categoryId] ?? '?') : '-';
-        final sign = m.type == MovementType.income ? '+' : '-';
-        final typeChar = m.type == MovementType.transfer ? '↔' : sign;
+        final sign = (m.type == MovementType.income || (m.type == MovementType.adjustment && m.amount >= 0)) ? '+' : '-';
+        final typeChar = m.type == MovementType.transfer ? '↔' : (m.type == MovementType.adjustment ? '🔧' : sign);
         final note = m.note != null && m.note!.isNotEmpty ? ' (${m.note})' : '';
-        buf.writeln('  ${dayStr(m.date)} $typeChar${formatCents(m.amount)} $catName$note');
+        buf.writeln('  ${dayStr(m.date)} $typeChar${formatCents(m.amount.abs())} $catName$note');
       }
     }
 
@@ -198,7 +224,14 @@ class FinnyContext {
 
   Future<String> buildCategoryBreakdown() async {
     final now = DateTime.now();
-    final from = DateTime(now.year, now.month, 1);
+    final settings = await _db.ensureSettings();
+    final DateTime from;
+    if (settings.cycleEnabled) {
+      final currentCycle = await _db.getCurrentCycle();
+      from = currentCycle?.startDate ?? DateTime(now.year, now.month, 1);
+    } else {
+      from = DateTime(now.year, now.month, 1);
+    }
     final moves = await _db.filteredMovements(from: from, to: now);
     final cats = await _db.allCategories();
     final catMap = <String, CategoryData>{};
@@ -277,8 +310,8 @@ class FinnyContext {
     if (moves.isNotEmpty) {
       buf.writeln('  Últimos movimientos:');
       for (final mv in moves.take(8)) {
-        final sign = mv.type == MovementType.income ? '+' : '-';
-        buf.writeln('    ${dayStr(mv.date)} $sign${formatCents(mv.amount)}');
+        final sign = (mv.type == MovementType.income || (mv.type == MovementType.adjustment && mv.amount >= 0)) ? '+' : '-';
+        buf.writeln('    ${dayStr(mv.date)} $sign${formatCents(mv.amount.abs())}');
       }
     }
     return buf.toString();
@@ -319,6 +352,13 @@ class FinnyContext {
     for (final m in moves) {
       if (m.type == MovementType.expense) totalExpense += m.amount;
       if (m.type == MovementType.income) totalIncome += m.amount;
+      if (m.type == MovementType.adjustment) {
+        if (m.amount >= 0) {
+          totalIncome += m.amount;
+        } else {
+          totalExpense += m.amount.abs();
+        }
+      }
     }
 
     final buf = StringBuffer();
@@ -328,9 +368,9 @@ class FinnyContext {
     buf.writeln('  ${moves.length} movimientos:');
     for (final m in moves.take(15)) {
       final catName = m.categoryId != null ? (catMap[m.categoryId] ?? '?') : '-';
-      final sign = m.type == MovementType.income ? '+' : m.type == MovementType.transfer ? '↔' : '-';
+      final sign = (m.type == MovementType.income || (m.type == MovementType.adjustment && m.amount >= 0)) ? '+' : m.type == MovementType.transfer ? '↔' : '-';
       final note = m.note != null && m.note!.isNotEmpty ? ' (${m.note})' : '';
-      buf.writeln('    ${dayStr(m.date)} $sign${formatCents(m.amount)} $catName$note');
+      buf.writeln('    ${dayStr(m.date)} $sign${formatCents(m.amount.abs())} $catName$note');
     }
     return buf.toString();
   }
@@ -346,10 +386,32 @@ class FinnyContext {
       catMap[c.id] = c.name;
     }
 
+    final settings = await _db.ensureSettings();
+    final ({DateTime start, DateTime end}) boundaries;
+    if (settings.cycleEnabled) {
+      final currentCycle = await _db.getCurrentCycle();
+      if (currentCycle != null) {
+        boundaries = (
+          start: currentCycle.startDate,
+          end: currentCycle.endDate ?? DateTime.now().add(const Duration(days: 30)),
+        );
+      } else {
+        boundaries = (
+          start: DateTime(now.year, now.month, 1),
+          end: DateTime(now.year, now.month + 1, 1),
+        );
+      }
+    } else {
+      boundaries = (
+        start: DateTime(now.year, now.month, 1),
+        end: DateTime(now.year, now.month + 1, 1),
+      );
+    }
+
     final buf = StringBuffer();
     buf.writeln('--- DATOS: PRESUPUESTOS ---');
     for (final b in budgets) {
-      final spent = await _db.spendingForCategoryAndMonth(b.categoryId, now.year, now.month);
+      final spent = await _db.spendingForCategoryInRange(b.categoryId, boundaries.start, boundaries.end);
       final catName = catMap[b.categoryId] ?? '?';
       final pct = b.amount > 0 ? (spent / b.amount * 100).toStringAsFixed(0) : '0';
       final warning = b.amount > 0 && spent >= b.amount * 0.8 ? ' ⚠️' : '';
@@ -374,20 +436,50 @@ class FinnyContext {
 
   Future<String> buildComparisonSnapshot() async {
     final now = DateTime.now();
-    final thisMonth = await _db.cashFlowForMonth(now.year, now.month);
-    final prevMonth = now.month == 1 ? 12 : now.month - 1;
-    final prevYear = now.month == 1 ? now.year - 1 : now.year;
-    final lastMonth = await _db.cashFlowForMonth(prevYear, prevMonth);
-
+    final settings = await _db.ensureSettings();
     final buf = StringBuffer();
     buf.writeln('--- DATOS: COMPARATIVA ---');
-    buf.writeln('  Este mes: +${formatCents(thisMonth.income)} / -${formatCents(thisMonth.expense)}');
-    buf.writeln('  Mes pasado: +${formatCents(lastMonth.income)} / -${formatCents(lastMonth.expense)}');
-    final thisNet = thisMonth.income - thisMonth.expense;
-    final lastNet = lastMonth.income - lastMonth.expense;
-    if (lastNet != 0) {
-      final change = ((thisNet - lastNet) / lastNet.abs() * 100).toStringAsFixed(0);
-      buf.writeln('  Cambio neto: $change%');
+
+    if (settings.cycleEnabled) {
+      final cycles = await _db.getAllCycles();
+      if (cycles.isNotEmpty) {
+        final current = cycles[0];
+        final currentFlow = await _db.cashFlowForDateRange(
+          current.startDate,
+          current.endDate ?? DateTime.now().add(const Duration(days: 30)),
+        );
+        buf.writeln('  Ciclo actual (desde ${dayStr(current.startDate)}): +${formatCents(currentFlow.income)} / -${formatCents(currentFlow.expense)}');
+        
+        if (cycles.length > 1) {
+          final prev = cycles[1];
+          final prevFlow = await _db.cashFlowForDateRange(
+            prev.startDate,
+            prev.endDate ?? prev.startDate.add(const Duration(days: 30)),
+          );
+          buf.writeln('  Ciclo anterior (desde ${dayStr(prev.startDate)}): +${formatCents(prevFlow.income)} / -${formatCents(prevFlow.expense)}');
+          
+          final thisNet = currentFlow.income - currentFlow.expense;
+          final lastNet = prevFlow.income - prevFlow.expense;
+          if (lastNet != 0) {
+            final change = ((thisNet - lastNet) / lastNet.abs() * 100).toStringAsFixed(0);
+            buf.writeln('  Cambio neto: $change%');
+          }
+        }
+      }
+    } else {
+      final thisMonth = await _db.cashFlowForMonth(now.year, now.month);
+      final prevMonth = now.month == 1 ? 12 : now.month - 1;
+      final prevYear = now.month == 1 ? now.year - 1 : now.year;
+      final lastMonth = await _db.cashFlowForMonth(prevYear, prevMonth);
+
+      buf.writeln('  Este mes: +${formatCents(thisMonth.income)} / -${formatCents(thisMonth.expense)}');
+      buf.writeln('  Mes pasado: +${formatCents(lastMonth.income)} / -${formatCents(lastMonth.expense)}');
+      final thisNet = thisMonth.income - thisMonth.expense;
+      final lastNet = lastMonth.income - lastMonth.expense;
+      if (lastNet != 0) {
+        final change = ((thisNet - lastNet) / lastNet.abs() * 100).toStringAsFixed(0);
+        buf.writeln('  Cambio neto: $change%');
+      }
     }
     return buf.toString();
   }

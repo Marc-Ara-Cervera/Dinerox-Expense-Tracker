@@ -1,0 +1,62 @@
+[
+  {
+    "id": "reflection_001",
+    "texto": "Was your largest purchase this week a need or a want?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_002",
+    "texto": "If you could go back in time and undo a single expense from this week, which one would you choose?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_003",
+    "texto": "Did you feel social pressure or a need to show off in any of your purchases this week?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_004",
+    "texto": "Which expense this week brought you real value or lasting happiness, and which was purely fleeting?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_005",
+    "texto": "Are you closer to or further from your financial savings goals than you were last week?",
+    "principio": "P1"
+  },
+  {
+    "id": "reflection_006",
+    "texto": "Did you buy anything this week to fill an emotional void (stress, boredom, fatigue)?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_007",
+    "texto": "Can you identify any recurring micro-expenses this week that you could easily eliminate or reduce?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_008",
+    "texto": "If you faced an unexpected expense of 500 € tomorrow, could you cover it with your emergency fund without going into debt?",
+    "principio": "P2"
+  },
+  {
+    "id": "reflection_009",
+    "texto": "Have you postponed any non-urgent purchase for 24-48 hours this week to avoid impulsive buying?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_010",
+    "texto": "Have you dedicated any time this week to learning about investing or personal finance?",
+    "principio": "P4"
+  },
+  {
+    "id": "reflection_011",
+    "texto": "Have you paid for any subscription or service this week that you haven't actually used in the past month?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_012",
+    "texto": "Has your level of debt or installment payments this week caused you any mental anxiety?",
+    "principio": "P3"
+  }
+]

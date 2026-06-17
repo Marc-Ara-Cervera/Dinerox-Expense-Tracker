@@ -22,14 +22,23 @@ class FinnyInsightCard extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
+    final isError = insight.startsWith('[Error:');
+    final cleanInsight = isError
+        ? insight.replaceAll('[Error:', '').replaceAll(']', '')
+        : insight;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.primaryContainer.withValues(alpha: 0.08),
+          color: isError
+              ? theme.colorScheme.errorContainer.withValues(alpha: 0.1)
+              : theme.colorScheme.primaryContainer.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2),
+            color: isError
+                ? theme.colorScheme.error.withValues(alpha: 0.2)
+                : theme.colorScheme.outlineVariant.withValues(alpha: 0.2),
           ),
         ),
         child: Material(
@@ -37,19 +46,23 @@ class FinnyInsightCard extends ConsumerWidget {
           borderRadius: BorderRadius.circular(16),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const ChatScreen(),
-                ),
-              );
-            },
+            onTap: isError
+                ? onRefresh
+                : () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ChatScreen(),
+                      ),
+                    );
+                  },
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const FinnyAvatar(radius: 16),
+                  isError
+                      ? Icon(Icons.error_outline, color: theme.colorScheme.error, size: 32)
+                      : const FinnyAvatar(radius: 16),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -57,15 +70,21 @@ class FinnyInsightCard extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Text(
-                              l10n.finny_insight_title,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: theme.colorScheme.primary,
+                            Expanded(
+                              child: Text(
+                                isError
+                                    ? (l10n.localeName == 'en' ? 'Analysis Error' : 'Error de análisis')
+                                    : l10n.finny_insight_title,
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: isError ? theme.colorScheme.error : theme.colorScheme.primary,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const Spacer(),
-                            if (onRefresh != null)
+                            if (onRefresh != null) ...[
+                              const SizedBox(width: 8),
                               SizedBox(
                                 width: 28,
                                 height: 28,
@@ -74,11 +93,12 @@ class FinnyInsightCard extends ConsumerWidget {
                                   iconSize: 16,
                                   icon: Icon(
                                     Icons.refresh,
-                                    color: theme.colorScheme.onSurfaceVariant,
+                                    color: isError ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
                                   ),
                                   onPressed: onRefresh,
                                 ),
                               ),
+                            ],
                           ],
                         ),
                         const SizedBox(height: 4),
@@ -96,7 +116,7 @@ class FinnyInsightCard extends ConsumerWidget {
                           )
                         else ...[
                           Text(
-                            insight,
+                            cleanInsight,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurface,
                               height: 1.35,
@@ -104,9 +124,11 @@ class FinnyInsightCard extends ConsumerWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            l10n.finny_insight_talk,
+                            isError
+                                ? (l10n.localeName == 'en' ? 'Tap to retry' : 'Toca para reintentar')
+                                : l10n.finny_insight_talk,
                             style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.primary,
+                              color: isError ? theme.colorScheme.error : theme.colorScheme.primary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

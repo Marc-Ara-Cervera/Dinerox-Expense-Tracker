@@ -1,4 +1,3 @@
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,7 +6,6 @@ import '../../core/formatters/currency_formatter.dart';
 import '../../core/icon_resolver.dart';
 import '../../data/database/database.dart';
 import '../../l10n/app_localizations.dart';
-import '../upgrade/upgrade_screen.dart';
 
 class AccountFormScreen extends ConsumerStatefulWidget {
   final AccountData? existing;
@@ -23,6 +21,7 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   final _balanceController = TextEditingController();
   String _selectedIcon = 'account_balance';
   final _formKey = GlobalKey<FormState>();
+  bool _isSaving = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -47,38 +46,39 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
     if (!_formKey.currentState!.validate()) return;
 
-    final service = ref.read(accountServiceProvider);
-    final balance = parseToCents(_balanceController.text) ?? 0;
+    setState(() => _isSaving = true);
+    try {
+      final service = ref.read(accountServiceProvider);
+      final balance = parseToCents(_balanceController.text) ?? 0;
 
-    final result = await service.saveAccount(
-      name: _nameController.text.trim(),
-      icon: _selectedIcon,
-      initialBalance: balance,
-      existingId: widget.existing?.id,
-    );
-
-    if (!mounted) return;
-
-    if (!result.success && result.message.startsWith('PRO_LIMIT:')) {
-      final featureName = result.message.split(':')[1];
-      await showProRequiredDialog(context, featureName: featureName, ref: ref);
-      return;
-    }
-
-    if (!result.success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+      final result = await service.saveAccount(
+        name: _nameController.text.trim(),
+        icon: _selectedIcon,
+        initialBalance: balance,
+        existingId: widget.existing?.id,
       );
-      return;
-    }
 
-    ref.read(movementsVersionProvider.notifier).state++;
-    if (mounted) Navigator.of(context).pop(true);
+      if (!mounted) return;
+
+
+      if (!result.success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result.message), behavior: SnackBarBehavior.floating),
+        );
+        return;
+      }
+
+      ref.read(movementsVersionProvider.notifier).state++;
+      if (mounted) Navigator.of(context).pop(true);
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
-  Future<void> _archive() async {
+  Future<void> _delete() async {
     if (!_isEditing) return;
 
     final l10n = AppLocalizations.of(context)!;
@@ -94,21 +94,104 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.action_archive),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            child: Text(l10n.action_delete),
           ),
         ],
       ),
     );
 
     if (confirmed == true) {
-      final db = ref.read(databaseProvider);
-      await db.updateAccount(
-        widget.existing!.toCompanion(true).copyWith(
-              archived: const Value(true),
-            ),
-      );
+      final service = ref.read(accountServiceProvider);
+      await service.deleteAccount(widget.existing!.id);
       ref.read(movementsVersionProvider.notifier).state++;
       if (mounted) Navigator.of(context).pop(true);
+    }
+  }
+
+  Future<void> _showReconcileDialog(int currentBalanceCents) async {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final controller = TextEditingController(
+      text: formatCents(currentBalanceCents)
+          .replaceAll(' €', '')
+          .replaceAll('.', ''),
+    );
+
+    final targetVal = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.account_reconcile_dialog_title),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.account_reconcile_dialog_body),
+            const SizedBox(height: 16),
+            TextField(
+              controller: controller,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                labelText: l10n.account_reconcile_target_label,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.euro),
+              ),
+              autofocus: true,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              final val = parseToCents(controller.text);
+              Navigator.of(ctx).pop(val);
+            },
+            child: Text(l10n.common_confirm),
+          ),
+        ],
+      ),
+    );
+
+    if (targetVal != null && targetVal != currentBalanceCents) {
+      final difference = targetVal - currentBalanceCents;
+      
+      final service = ref.read(movementServiceProvider);
+      final result = await service.saveMovement(
+        amountCents: difference,
+        type: MovementType.adjustment,
+        accountId: widget.existing!.id,
+        date: DateTime.now(),
+        note: l10n.movement_adjustment_note,
+        categoryId: null,
+      );
+
+      if (mounted) {
+        if (result.success) {
+          ref.read(movementsVersionProvider.notifier).state++;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(l10n.account_reconcile_success),
+              backgroundColor: Colors.green.shade600,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(result.message),
+              backgroundColor: theme.colorScheme.error,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+      }
     }
   }
 
@@ -132,11 +215,13 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
             TextFormField(
               controller: _nameController,
               textInputAction: TextInputAction.next,
+              maxLength: 30,
               decoration: InputDecoration(
                 labelText: l10n.account_name_label,
                 hintText: l10n.account_name_hint,
                 border: const OutlineInputBorder(),
                 prefixIcon: const Icon(Icons.edit),
+                counterText: '',
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -175,6 +260,68 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
                 );
               }).toList(),
             ),
+            if (_isEditing) ...[
+              const SizedBox(height: 24),
+              Card(
+                color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.account_balance_current,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            ref.watch(currentBalanceProvider(widget.existing!.id)).when(
+                              data: (bal) => Text(
+                                formatCents(bal),
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.colorScheme.primary,
+                                ),
+                              ),
+                              loading: () => const SizedBox(
+                                height: 16,
+                                width: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              ),
+                              error: (_, __) => const Text('Error'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      FilledButton.icon(
+                        onPressed: () async {
+                          final currentBal = ref.read(currentBalanceProvider(widget.existing!.id)).value ?? 0;
+                          await _showReconcileDialog(currentBal);
+                        },
+                        icon: const Icon(Icons.tune, size: 18),
+                        label: Text(l10n.account_reconcile_button),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             TextFormField(
               controller: _balanceController,
@@ -182,18 +329,26 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
                   const TextInputType.numberWithOptions(decimal: true),
               textInputAction: TextInputAction.done,
               decoration: InputDecoration(
-                labelText: l10n.account_balance_label,
+                labelText: _isEditing ? 'Saldo inicial' : l10n.account_balance_label,
                 hintText: l10n.account_balance_hint,
                 border: const OutlineInputBorder(),
                 prefixIcon: const Icon(Icons.euro),
               ),
+              validator: (value) {
+                if (value != null && value.trim().isNotEmpty) {
+                  if (parseToCents(value) == null) {
+                    return l10n.budget_invalid_amount;
+                  }
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 32),
             SizedBox(
               width: double.infinity,
               height: 48,
               child: FilledButton.icon(
-                onPressed: _save,
+                onPressed: _isSaving ? null : _save,
                 icon: const Icon(Icons.check),
                 label: Text(l10n.common_save, style: const TextStyle(fontSize: 16)),
               ),
@@ -204,12 +359,13 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
                 width: double.infinity,
                 height: 48,
                 child: OutlinedButton.icon(
-                  onPressed: _archive,
-                  icon: const Icon(Icons.archive_outlined),
+                  onPressed: _delete,
+                  icon: const Icon(Icons.delete_outline),
                   label: Text(l10n.account_archive_button,
                       style: const TextStyle(fontSize: 16)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: theme.colorScheme.error,
+                    side: BorderSide(color: theme.colorScheme.error.withValues(alpha: 0.5)),
                   ),
                 ),
               ),

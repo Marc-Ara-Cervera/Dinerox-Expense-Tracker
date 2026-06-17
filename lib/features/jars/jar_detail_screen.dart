@@ -106,152 +106,155 @@ class _JarDetailScreenState extends ConsumerState<JarDetailScreen> {
                       ),
                       Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const SizedBox(width: double.infinity),
-                            Container(
-                              width: 56,
-                              height: 56,
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer
-                                    .withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(16),
+                        child: SingleChildScrollView(
+                          physics: const NeverScrollableScrollPhysics(),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              const SizedBox(width: double.infinity),
+                              Container(
+                                width: 56,
+                                height: 56,
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.primaryContainer
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Icon(
+                                  iconDataFromString(jar.icon),
+                                  size: 28,
+                                  color: theme.colorScheme.primary,
+                                ),
                               ),
-                              child: Icon(
-                                iconDataFromString(jar.icon),
-                                size: 28,
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              jar.name,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 8),
-                            balanceAsync.when(
-                              data: (balance) => Text(
-                                formatCents(balance),
-                                style: theme.textTheme.headlineSmall?.copyWith(
+                              const SizedBox(height: 12),
+                              Text(
+                                jar.name,
+                                style: theme.textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: theme.colorScheme.onSurface,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
-                              loading: () =>
-                                  const CircularProgressIndicator(),
-                              error: (_, _) => const Text('--'),
-                            ),
-                            if (jar.excludeFromAvailable) ...[
-                              const SizedBox(height: 4),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: theme
-                                      .colorScheme.surfaceContainerHighest,
-                                  borderRadius:
-                                      BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  l10n.jar_excluded_chip,
-                                  style:
-                                      theme.textTheme.labelSmall?.copyWith(
-                                    color: theme
-                                        .colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ),
-                            ],
-                            if (jar.goalAmount != null &&
-                                jar.goalAmount! > 0) ...[
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 8),
                               balanceAsync.when(
-                                data: (balance) {
-                                  final progress = (balance /
-                                          jar.goalAmount!)
-                                      .clamp(0.0, 1.0);
-                                  final pct = (progress * 100)
-                                      .toStringAsFixed(0);
-                                  return Column(
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(4),
-                                        child:
-                                            LinearProgressIndicator(
-                                          value: progress,
-                                          minHeight: 8,
-                                          backgroundColor: theme
-                                              .colorScheme
-                                              .surfaceContainerHighest,
-                                          color: theme.colorScheme
-                                              .primary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceBetween,
-                                        children: [
-                                          Text('$pct%',
-                                              style: theme
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      fontWeight:
-                                                          FontWeight
-                                                              .w600)),
-                                          Flexible(
-                                            child: Text(
-                                              '${formatCents(balance)} / ${formatCents(jar.goalAmount!)}',
-                                              style: theme
-                                                  .textTheme.bodySmall,
-                                              maxLines: 1,
-                                              overflow:
-                                                  TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  );
-                                },
+                                data: (balance) => Text(
+                                  formatCents(balance),
+                                  style: theme.textTheme.headlineSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: theme.colorScheme.onSurface,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
                                 loading: () =>
-                                    const SizedBox.shrink(),
-                                error: (_, _) =>
-                                    const SizedBox.shrink(),
+                                    const CircularProgressIndicator(),
+                                error: (_, _) => const Text('--'),
                               ),
-                            ],
-                            if (jar.goalDate != null) ...[
-                              const SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.center,
-                                children: [
-                                  const Icon(Icons.calendar_today,
-                                      size: 14),
-                                  const SizedBox(width: 6),
-                                  Flexible(
-                                    child: Text(
-                                      _formatGoalDate(
-                                          jar.goalDate!, l10n),
-                                      style:
-                                          theme.textTheme.bodySmall,
-                                      maxLines: 1,
-                                      overflow:
-                                          TextOverflow.ellipsis,
+                              if (jar.excludeFromAvailable) ...[
+                                const SizedBox(height: 4),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: theme
+                                        .colorScheme.surfaceContainerHighest,
+                                    borderRadius:
+                                        BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    l10n.jar_excluded_chip,
+                                    style:
+                                        theme.textTheme.labelSmall?.copyWith(
+                                      color: theme
+                                          .colorScheme.onSurfaceVariant,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
+                              if (jar.goalAmount != null &&
+                                  jar.goalAmount! > 0) ...[
+                                const SizedBox(height: 16),
+                                balanceAsync.when(
+                                  data: (balance) {
+                                    final progress = (balance /
+                                            jar.goalAmount!)
+                                        .clamp(0.0, 1.0);
+                                    final pct = (progress * 100)
+                                        .toStringAsFixed(0);
+                                    return Column(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                          child:
+                                              LinearProgressIndicator(
+                                            value: progress,
+                                            minHeight: 8,
+                                            backgroundColor: theme
+                                                .colorScheme
+                                                .surfaceContainerHighest,
+                                            color: theme.colorScheme
+                                                .primary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .spaceBetween,
+                                          children: [
+                                            Text('$pct%',
+                                                style: theme
+                                                    .textTheme
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight
+                                                                .w600)),
+                                            Flexible(
+                                              child: Text(
+                                                '${formatCents(balance)} / ${formatCents(jar.goalAmount!)}',
+                                                style: theme
+                                                    .textTheme.bodySmall,
+                                                maxLines: 1,
+                                                overflow:
+                                                    TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                  loading: () =>
+                                      const SizedBox.shrink(),
+                                  error: (_, _) =>
+                                      const SizedBox.shrink(),
+                                ),
+                              ],
+                              if (jar.goalDate != null) ...[
+                                const SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.calendar_today,
+                                        size: 14),
+                                    const SizedBox(width: 6),
+                                    Flexible(
+                                      child: Text(
+                                        _formatGoalDate(
+                                            jar.goalDate!, l10n),
+                                        style:
+                                            theme.textTheme.bodySmall,
+                                        maxLines: 1,
+                                        overflow:
+                                            TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                     ],

@@ -7,6 +7,18 @@ import 'package:path/path.dart' as p;
 class BackupService {
   static const _backupPrefix = 'Dinerox_backup';
 
+  // SQLite files start with exactly these 16 bytes: "SQLite format 3\000"
+  static const _sqliteHeader = [83, 81, 76, 105, 116, 101, 32, 102, 111, 114, 109, 97, 116, 32, 51, 0];
+
+  /// Returns true if [bytes] starts with the SQLite magic header.
+  bool _isSqliteFile(List<int> bytes) {
+    if (bytes.length < 16) return false;
+    for (var i = 0; i < 16; i++) {
+      if (bytes[i] != _sqliteHeader[i]) return false;
+    }
+    return true;
+  }
+
   /// Exports the database to a user-chosen location via file picker.
   Future<String?> exportToDirectory() async {
     final dbDir = await getApplicationDocumentsDirectory();
@@ -49,7 +61,9 @@ class BackupService {
   }
 
   /// Lets the user pick a backup file to restore. Returns true on success.
-  Future<bool> importFromFile() async {
+  Future<bool> importFromFile({
+    Future<void> Function()? onBeforeReplace,
+  }) async {
     final result = await FilePicker.platform.pickFiles(
       dialogTitle: 'Selecciona un archivo de backup (.db)',
       allowMultiple: false,
@@ -63,8 +77,28 @@ class BackupService {
     final sourceFile = File(sourcePath);
     if (!await sourceFile.exists()) return false;
 
+    // Validate SQLite signature before replacing the live database
+    final headerBytes = await sourceFile
+        .openRead(0, 16)
+        .expand((chunk) => chunk)
+        .take(16)
+        .toList();
+    if (!_isSqliteFile(headerBytes)) {
+      throw const FormatException(
+        'El archivo seleccionado no es una base de datos SQLite válida.',
+      );
+    }
+
+    await onBeforeReplace?.call();
+
     final dbDir = await getApplicationDocumentsDirectory();
     final dbFile = File(p.join(dbDir.path, 'dinerox.db'));
+
+    // Delete old WAL/SHM to avoid conflicts with restored DB
+    final walFile = File('${dbFile.path}-wal');
+    final shmFile = File('${dbFile.path}-shm');
+    if (await walFile.exists()) await walFile.delete();
+    if (await shmFile.exists()) await shmFile.delete();
 
     // Backup current DB before overwriting, just in case
     if (await dbFile.exists()) {
@@ -105,6 +139,18 @@ class BackupService {
 
     final sourceFile = File(sourcePath);
     if (!await sourceFile.exists()) return false;
+
+    // Validate SQLite signature before replacing the live database
+    final headerBytes = await sourceFile
+        .openRead(0, 16)
+        .expand((chunk) => chunk)
+        .take(16)
+        .toList();
+    if (!_isSqliteFile(headerBytes)) {
+      throw const FormatException(
+        'El archivo seleccionado no es una base de datos SQLite válida.',
+      );
+    }
 
     await onBeforeReplace?.call();
 

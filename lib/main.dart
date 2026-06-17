@@ -12,8 +12,6 @@ import 'data/database/database.dart';
 import 'data/services/backup_service.dart';
 import 'data/services/recurring_service.dart';
 import 'l10n/app_localizations.dart';
-import 'shared/widgets/safe_loader_painter.dart';
-
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -61,20 +59,7 @@ Future<void> _initBackgroundServices(WidgetRef ref, AppDatabase db, SettingsData
     final initialized = await ns.init();
     debugPrint('🚀 [main] [initBackgroundServices] NotificationsService inicializado con resultado: $initialized');
 
-    if (settings.nightReviewEnabled) {
-      final totalMinutes = settings.nightReviewTime;
-      final hour = totalMinutes ~/ 60;
-      final minute = totalMinutes % 60;
-      debugPrint('🚀 [main] [initBackgroundServices] Revisión nocturna habilitada en Settings. Programando para $hour:$minute (total minutos: $totalMinutes)...');
-      final scheduleResult = await ns.scheduleNightReview(hour, minute);
-      if (scheduleResult.success) {
-        debugPrint('🚀 [main] [initBackgroundServices] ✅ Revisión nocturna programada con éxito desde el inicio de la app.');
-      } else {
-        debugPrint('🚀 [main] [initBackgroundServices] ❌ Error al programar la revisión nocturna al iniciar: ${scheduleResult.error}');
-      }
-    } else {
-      debugPrint('🚀 [main] [initBackgroundServices] ℹ️ La revisión nocturna no está habilitada en los ajustes del usuario.');
-    }
+
   } catch (e, stack) {
     debugPrint('🚀 [main] [initBackgroundServices] ❌ Error crítico durante la inicialización de notificaciones: $e\n$stack');
   }
@@ -111,6 +96,24 @@ class DineroxApp extends ConsumerWidget {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _initBackgroundServices(ref, db, settings);
           });
+        }
+      }
+    });
+
+    ref.listen<AsyncValue<bool>>(shouldScheduleNightReviewProvider, (previous, next) async {
+      if (next is AsyncData<bool>) {
+        final shouldSchedule = next.value;
+        final settings = ref.read(settingsStateProvider);
+        final ns = NotificationsService();
+        if (shouldSchedule) {
+          final totalMinutes = settings.nightReviewTime;
+          final hour = totalMinutes ~/ 60;
+          final minute = totalMinutes % 60;
+          debugPrint('🚀 [NotificationSync] Programando/Verificando revisión nocturna para $hour:$minute...');
+          await ns.scheduleNightReview(hour, minute);
+        } else {
+          debugPrint('🚀 [NotificationSync] Cancelando recordatorio de revisión nocturna por falta de pendientes...');
+          await ns.cancelNightReview();
         }
       }
     });
@@ -200,26 +203,31 @@ class AppStartupWrapper extends ConsumerStatefulWidget {
 
 class _AppStartupWrapperState extends ConsumerState<AppStartupWrapper>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _slideController;
-  late final Animation<Offset> _slideAnimation;
+  late final AnimationController _transitionController;
+  late final Animation<double> _fadeAnimation;
+  late final Animation<double> _scaleAnimation;
   bool _isSplashVisible = true;
   bool _animationStarted = false;
 
   @override
   void initState() {
     super.initState();
-    // Animación de deslizamiento vertical de 0.0 a 1.0 (pantalla abajo)
-    _slideController = AnimationController(
+    // Animación de desvanecimiento y escala
+    _transitionController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 650),
+      duration: const Duration(milliseconds: 800),
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: Offset.zero,
-      end: const Offset(0.0, 1.0),
-    ).animate(
+    _fadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
       CurvedAnimation(
-        parent: _slideController,
+        parent: _transitionController,
+        curve: Curves.easeInOutCubic,
+      ),
+    );
+
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.15).animate(
+      CurvedAnimation(
+        parent: _transitionController,
         curve: Curves.easeInOutCubic,
       ),
     );
@@ -236,7 +244,7 @@ class _AppStartupWrapperState extends ConsumerState<AppStartupWrapper>
     setState(() {
       _animationStarted = true;
     });
-    _slideController.forward().then((_) {
+    _transitionController.forward().then((_) {
       if (mounted) {
         setState(() {
           _isSplashVisible = false;
@@ -247,7 +255,7 @@ class _AppStartupWrapperState extends ConsumerState<AppStartupWrapper>
 
   @override
   void dispose() {
-    _slideController.dispose();
+    _transitionController.dispose();
     super.dispose();
   }
 
@@ -267,11 +275,14 @@ class _AppStartupWrapperState extends ConsumerState<AppStartupWrapper>
         // La aplicación principal siempre se renderiza por debajo
         widget.child,
 
-        // Si la pantalla de carga aún debe ser visible, la superponemos con la animación de deslizamiento
+        // Si la pantalla de carga aún debe ser visible, la superponemos con la animación
         if (_isSplashVisible)
-          SlideTransition(
-            position: _slideAnimation,
-            child: const _AppSplashLoadingScreenContent(),
+          FadeTransition(
+            opacity: _fadeAnimation,
+            child: ScaleTransition(
+              scale: _scaleAnimation,
+              child: const _AppSplashLoadingScreenContent(),
+            ),
           ),
 
         // Si la carga falla críticamente y no tenemos datos cargados en absoluto
@@ -285,44 +296,70 @@ class _AppStartupWrapperState extends ConsumerState<AppStartupWrapper>
   }
 }
 
-class _AppSplashLoadingScreenContent extends StatelessWidget {
+class _AppSplashLoadingScreenContent extends StatefulWidget {
   const _AppSplashLoadingScreenContent();
 
   @override
+  State<_AppSplashLoadingScreenContent> createState() => _AppSplashLoadingScreenContentState();
+}
+
+class _AppSplashLoadingScreenContentState extends State<_AppSplashLoadingScreenContent>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _pulseController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    const backgroundColor = Color(0xFF121318);
+    const navyColor = Color(0xFF0B1C30);
     const accentColor = Color(0xFFA5C9FC);
 
     return Scaffold(
-      backgroundColor: backgroundColor,
+      backgroundColor: navyColor,
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Caja fuerte circular con rotación infinita en el centro
-            const SafeLoader(
-              size: 130.0,
-              color: accentColor,
-              rotationDuration: Duration(milliseconds: 2500),
-            ),
-            const SizedBox(height: 36),
-            // Un texto sutil de la app para vestir la interfaz premium
-            Text(
-              'DINEROX',
-              style: TextStyle(
-                color: accentColor.withValues(alpha: 0.9),
-                fontSize: 16,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 6.0,
-                shadows: [
-                  Shadow(
-                    color: accentColor.withValues(alpha: 0.3),
-                    blurRadius: 8,
+        child: AnimatedBuilder(
+          animation: _pulseController,
+          builder: (context, child) {
+            final scale = 1.0 + (_pulseController.value * 0.03); // Pulso muy sutil
+            final glowOpacity = 0.1 + (_pulseController.value * 0.2); // Resplandor más suave
+
+            return Transform.scale(
+              scale: scale,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'DINEROX',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 12.0,
+                      shadows: [
+                        Shadow(
+                          color: accentColor.withValues(alpha: 0.4),
+                          blurRadius: 16,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

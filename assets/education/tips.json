@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "tip_001",
+    "principio": "P1",
+    "texto_corto": "¿Te has pagado ya a ti mismo? Los expertos recomiendan apartar entre el 10% y el 20% de tu sueldo nada más cobrar.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_002",
+    "principio": "P1",
+    "texto_corto": "Trata tu ahorro como la factura más importante del mes.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_003",
+    "principio": "P1",
+    "texto_corto": "Programa una transferencia automática el día 1: el ahorro debe salir nada más cobrar para evitar la tentación de gastar.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_004",
+    "principio": "P1",
+    "texto_corto": "No ahorres lo que te queda tras gastar: gasta lo que te queda tras separar tu porcentaje de ahorro automático.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_005",
+    "principio": "P1",
+    "texto_corto": "Establece un porcentaje fijo de ahorro (idealmente entre el 10% y el 20%) y hazlo intocable desde el primer minuto del mes.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_006",
+    "principio": "P1",
+    "texto_corto": "El hábito de pagarte primero es más importante que la cantidad inicial.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_007",
+    "principio": "P1",
+    "texto_corto": "La automatización del ahorro elimina la fatiga de decisión y la necesidad de fuerza de voluntad.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_008",
+    "principio": "P1",
+    "texto_corto": "Págate a ti mismo primero para salir de la carrera de la rata.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_009",
+    "principio": "P1",
+    "texto_corto": "Cada euro que separas nada más cobrar es un soldado trabajando para tu libertad.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_010",
+    "principio": "P1",
+    "texto_corto": "Si tus ingresos aumentan, no subas tu nivel de vida.",
+    "academia_link": "articulo_ley_parkinson"
+  },
+  {
+    "id": "tip_011",
+    "principio": "P1",
+    "texto_corto": "Invertir de forma recurrente (DCA) mediante el preahorro permite promediar el coste del mercado y reduce el estrés financiero.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_012",
+    "principio": "P1",
+    "texto_corto": "Haz tu ahorro invisible: mueve el dinero a otra cuenta nada más cobrar para protegerlo de tus impulsos del día a día.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_013",
+    "principio": "P1",
+    "texto_corto": "Considera el ahorro como el pago por tu libertad futura.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_014",
+    "principio": "P1",
+    "texto_corto": "Usa la tecnología a tu favor: programa tu ahorro para que ocurra mientras duermes.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_015",
+    "principio": "P1",
+    "texto_corto": "Págate primero incluso si tienes deudas: crea un fondo de emergencia mínimo para no endeudarte más ante un imprevisto.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_016",
+    "principio": "P1",
+    "texto_corto": "La verdadera riqueza no es lo que ganas, sino lo que mantienes.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_017",
+    "principio": "P1",
+    "texto_corto": "Vive con el 80% de lo que ganas y págate el 20% a ti mismo. Este simple ajuste garantiza el éxito a largo plazo.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_018",
+    "principio": "P1",
+    "texto_corto": "Prioriza tu patrimonio sobre tu ego. Invierte en activos antes de gastar en logos o lujos para impresionar a terceros.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_019",
+    "principio": "P1",
+    "texto_corto": "Si no decides a dónde va tu dinero al cobrar, la publicidad decidirá por ti. Págate primero y asigna una tarea a cada euro.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_020",
+    "principio": "P1",
+    "texto_corto": "Aprovecha el interés compuesto empezando lo antes posible.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_021",
+    "principio": "P1",
+    "texto_corto": "El ahorro sistemático es la base para invertir en activos reales como inmuebles o negocios que generen ingresos pasivos.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_022",
+    "principio": "P1",
+    "texto_corto": "Págate primero para tener capital disponible (Caja de Guerra) y aprovechar las oportunidades cuando los mercados caigan.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_023",
+    "principio": "P1",
+    "texto_corto": "Sé estricto con tu \"CAMA\" (Capacidad de Ahorro Mensual). Sin ahorro no hay combustible para el motor de la inversión.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_024",
+    "principio": "P1",
+    "texto_corto": "Aplica la Ley de Parkinson: si apartas el dinero rápido, tu cerebro se adaptará sin esfuerzo a vivir con el resto disponible.",
+    "academia_link": "articulo_ley_parkinson"
+  },
+  {
+    "id": "tip_025",
+    "principio": "P1",
+    "texto_corto": "No busques excusas. Si puedes pagar la luz o el móvil, puedes pagarte a ti mismo una cuota de libertad.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_026",
+    "principio": "P1",
+    "texto_corto": "Divide tus ingresos nada más cobrar: un porcentaje para ahorro, otro para inversión y el resto para gastos.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_027",
+    "principio": "P1",
+    "texto_corto": "Automatiza tu ahorro el mismo día que recibes tu salario.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_028",
+    "principio": "P1",
+    "texto_corto": "Págate a ti mismo primero: es la estrategia que separa al 1% del resto de la población.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_029",
+    "principio": "P1",
+    "texto_corto": "La disciplina de pagarte primero hoy es el sueldo de tu \"yo\" del futuro. No le dejes sin nada.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_030",
+    "principio": "P1",
+    "texto_corto": "Invertir in fondos indexados es ideal para complementar tu ahorro sistemático por su bajo coste y diversificación.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_031",
+    "principio": "P1",
+    "texto_corto": "El ahorro programado es la única forma real de no depender exclusivamente de una pensión pública en el futuro.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_032",
+    "principio": "P1",
+    "texto_corto": "Reduce la superficie de ataque de tus finanzas moviendo el excedente fuera de tu cuenta operativa nada más cobrar.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_033",
+    "principio": "P1",
+    "texto_corto": "Los primeros 100.000 euros son los más difíciles; acelera el proceso aumentando tu tasa de ahorro programada.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_034",
+    "principio": "P1",
+    "texto_corto": "Hackea tu cerebro: programa la transferencia el día después de cobrar para no sentir el impacto emocional del ahorro.",
+    "academia_link": "articulo_ahorro_invisible"
+  },
+  {
+    "id": "tip_035",
+    "principio": "P1",
+    "texto_corto": "Invertir es defensa propia contra la inflación. Págate primero para proteger tu poder adquisitivo.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_036",
+    "principio": "P1",
+    "texto_corto": "El ahorro no es castigo, es autocuidado financiero que reduce el estrés de vivir al día.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_037",
+    "principio": "P1",
+    "texto_corto": "Págate primero para evitar deudas de consumo innecesarias. El ahorro es tu seguro contra la \"cuotitis\".",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_038",
+    "principio": "P1",
+    "texto_corto": "El ahorro constante durante 5 a 10 años hará que tu vida sea irreconocible gracias al crecimiento compuesto.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_039",
+    "principio": "P1",
+    "texto_corto": "Diferencia entre lo que aporta valor y el gasto superfluo. Elimina lo innecesario para maximizar tu primer pago.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_040",
+    "principio": "P1",
+    "texto_corto": "Sé amable con tu \"yo\" del futuro y no le obligues a trabajar por necesidad. Págate primero hoy.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_041",
+    "principio": "P1",
+    "texto_corto": "Tu nómina es tu herramienta de construcción; úsala para cimentar tu futuro antes de pagar a terceros.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_042",
+    "principio": "P1",
+    "texto_corto": "No improvises con tu dinero. El millonario promedio tiene un sistema donde el ahorro sale antes que el ocio.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_043",
+    "principio": "P1",
+    "texto_corto": "Si ganas poco, controla tus gastos al máximo para separar una pequeña parte. El hábito genera el dinero posterior.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_044",
+    "principio": "P1",
+    "texto_corto": "Invertir en tu educación financiera también es pagarte a ti mismo. Aprender a gestionar tu dinero es tu mejor activo.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_045",
+    "principio": "P1",
+    "texto_corto": "El ahorro es una decisión consciente de posponer un placer pequeño hoy por una libertad enorme mañana.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_046",
+    "principio": "P1",
+    "texto_corto": "No seas un \"hombre anuncio\" gastando en marcas. Sé dueño de activos pagándote a ti mismo primero.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_047",
+    "principio": "P1",
+    "texto_corto": "Programa tu máquina del tiempo financiera con aportaciones automáticas y olvídate de mirar el mercado a diario.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_048",
+    "principio": "P1",
+    "texto_corto": "La meta no es ahorrar lo que sobre, sino gastar lo que quede después de haber invertido.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_049",
+    "principio": "P1",
+    "texto_corto": "El ahorro sistemático es aburrido pero eficaz. Es el peaje necesario hacia tu independencia económica.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_050",
+    "principio": "P1",
+    "texto_corto": "Págate a ti mismo primero para poder comprar activos, no pasivos. Los activos pagarán tu estilo de vida después.",
+    "academia_link": "articulo_pagate_primero"
+  },
+  {
+    "id": "tip_051",
+    "principio": "P2",
+    "texto_corto": "Antes de inversiones agresivas, asegura una base sólida con un fondo de emergencia de 3 a 6 meses de tus gastos fijos.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_052",
+    "principio": "P2",
+    "texto_corto": "Al empezar, prioriza el control: antes de invertir, construye un colchón de seguridad para no descapitalizarte ante crisis.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_053",
+    "principio": "P2",
+    "texto_corto": "El fondo de emergencia te da la tranquilidad para no tomar decisiones desesperadas ni vender activos con pérdidas si la bolsa cae.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_054",
+    "principio": "P2",
+    "texto_corto": "Automatiza tu seguridad: programa una transferencia al cobrar para que tu fondo crezca sin depender de tu fuerza de voluntad.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_055",
+    "principio": "P2",
+    "texto_corto": "Identifica tus gastos esenciales y multiplícalos por 6: esa es la cifra objetivo para tu fondo de libertad ante imprevistos.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_056",
+    "principio": "P2",
+    "texto_corto": "Mantén tu fondo en cuentas remuneradas que ofrezcan liquidez inmediata y seguridad. Prioriza disponibilidad sobre rentabilidad.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_057",
+    "principio": "P2",
+    "texto_corto": "Si eres autónomo o tus ingresos varían, construye un fondo de emergencia más amplio, de 6 a 12 meses de gastos básicos.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_058",
+    "principio": "P2",
+    "texto_corto": "El fondo de emergencia es intocable: úsalo solo para imprevistos reales (salud, averías) y nunca para caprichos u ofertas.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_059",
+    "principio": "P2",
+    "texto_corto": "Tener este colchón te otorga el poder de decir \"no\" a trabajos abusivos, al no depender de la próxima nómina para vivir.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_060",
+    "principio": "P2",
+    "texto_corto": "Evita la trampa de la deuda: un fondo de reserva impide que uses tarjetas de crédito o préstamos caros ante un imprevisto.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_061",
+    "principio": "P2",
+    "texto_corto": "Si utilizas parte del fondo por una urgencia, tu prioridad número uno antes de volver a invertir debe ser reponerlo totalmente.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_062",
+    "principio": "P2",
+    "texto_corto": "Revisa tu fondo una vez al año. Si la inflación o tus gastos han subido, tu reserva de emergencia debe crecer a la par.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_063",
+    "principio": "P2",
+    "texto_corto": "No dependas del Estado ni de un sueldo fijo; construye tu red de seguridad para no atarte a un empleo que no te gusta.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_064",
+    "principio": "P2",
+    "texto_corto": "Separa las cuentas: ten tu fondo de emergencia en un banco distinto al habitual para evitar tentaciones o gastos por impulso.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_065",
+    "principio": "P2",
+    "texto_corto": "Elimina gastos hormiga o suscripciones sin usar para crear rápidamente tus primeros 1.000 € o 2.000 € de fondo de reserva.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_066",
+    "principio": "P2",
+    "texto_corto": "El fondo de emergencia es la base: sin él, invertir en activos volátiles es una apuesta arriesgada que puede desestabilizarte.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_067",
+    "principio": "P2",
+    "texto_corto": "La libertad financiera es saber cuántos meses podrías vivir con tu nivel actual si dejaras de trabajar hoy mismo.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_068",
+    "principio": "P2",
+    "texto_corto": "Antes de comprar un coche o una casa, asegúrate de conservar un margen intocable de ahorro reservado para imprevistos.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_069",
+    "principio": "P2",
+    "texto_corto": "Si recibes ingresos extra como bonus, dividendos o herencias, úsalos para blindar tu fondo de seguridad antes de pensar en lujos.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_070",
+    "principio": "P2",
+    "texto_corto": "Ahorrar para imprevistos te enseña a gestionar más capital. Si no cuidas 1.000 €, no sabrás proteger 100.000 €.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_071",
+    "principio": "P2",
+    "texto_corto": "En momentos de crisis, la liquidez es el activo más valioso: te protege del pánico y te permite aprovechar oportunidades.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_072",
+    "principio": "P2",
+    "texto_corto": "Considera tu fondo como un seguro financiero personal que reduce el estrés al eliminar el miedo al futuro.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_073",
+    "principio": "P2",
+    "texto_corto": "No bloquees tu colchón en depósitos con penalizaciones; busca cuentas remuneradas de fácil acceso y garantizadas.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_074",
+    "principio": "P2",
+    "texto_corto": "Aunque sea con 20 € o 50 € al mes, empieza hoy tu fondo. La constancia es mucho más importante que la cifra de inicio.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_075",
+    "principio": "P2",
+    "texto_corto": "Diferencia el \"ahorro para metas\" (viajes, regalos) de tu \"fondo de emergencia\" (supervivencia). Son bolsas distintas.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_076",
+    "principio": "P2",
+    "texto_corto": "Vende lo que no uses en aplicaciones de segunda mano para financiar rápido tu primer mes de fondo de emergencia.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_077",
+    "principio": "P2",
+    "texto_corto": "No te compares con el estatus ajeno: tener 6 meses de gastos ahorrados vale más que lucir lujos financiados con deuda.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_078",
+    "principio": "P2",
+    "texto_corto": "El fondo de emergencia es tu paracaídas: hace que un despido sea solo un bache temporal y no una crisis familiar.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_079",
+    "principio": "P2",
+    "texto_corto": "Si tienes personas a tu cargo, un fondo de 6 meses es clave para asegurar la tranquilidad y estabilidad de tu hogar.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_080",
+    "principio": "P2",
+    "texto_corto": "Aunque ganes más dinero, mantén tus gastos fijos bajos para que tu fondo de emergencia sea más fácil de completar.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_081",
+    "principio": "P2",
+    "texto_corto": "Usa la app para identificar fugas de dinero y automatiza las transferencias que protegen e incrementan tu reserva.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_082",
+    "principio": "P2",
+    "texto_corto": "La resiliencia financiera empieza aquí: un fondo de emergencia te hace fuerte ante cualquier bache de la economía.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_083",
+    "principio": "P2",
+    "texto_corto": "No delegues tu seguridad en el Estado ni en terceros: nadie cuidará de tu fondo de supervivencia tanto como tú.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_084",
+    "principio": "P2",
+    "texto_corto": "Tener un fondo de emergencia es clave para poder invertir con la mente fría y ser paciente a largo plazo.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_085",
+    "principio": "P2",
+    "texto_corto": "Si vives con tus padres, aprovecha los bajos gastos para ahorrar y crear el fondo que te dará ventaja al independizarte.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_086",
+    "principio": "P2",
+    "texto_corto": "Un fondo de emergencia sólido evita que el miedo o las noticias alarmistas dicten tus decisiones financieras.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_087",
+    "principio": "P2",
+    "texto_corto": "El ahorro acumulado te permite afrontar las crisis laborales o personales con tranquilidad y margen de maniobra.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_088",
+    "principio": "P2",
+    "texto_corto": "No inviertas dinero que necesites para vivir a corto plazo. Ese capital debe reservarse en tu fondo de emergencia.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_089",
+    "principio": "P2",
+    "texto_corto": "Págate a ti primero: el fondo de emergencia es la prioridad que debes cubrir cada mes hasta completarlo.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_090",
+    "principio": "P2",
+    "texto_corto": "La sencillez es clave: una cuenta bancaria separada y segura es todo lo que necesitas para tu reserva de emergencia.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_091",
+    "principio": "P2",
+    "texto_corto": "La liquidez inmediata te protege de imprevistos menores que suelen ser la puerta de entrada a deudas destructivas.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_092",
+    "principio": "P2",
+    "texto_corto": "Diferencia \"deseo\" (ocio, ofertas) de \"necesidad\" (salud, casa). Tu fondo de emergencia solo se activa para lo segundo.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_093",
+    "principio": "P2",
+    "texto_corto": "En una buena gestión financiera, la seguridad de tu base siempre debe preceder a la inversión o especulación.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_094",
+    "principio": "P2",
+    "texto_corto": "Incluso con un patrimonio elevado, la reserva de liquidez inmediata para imprevistos nunca debe desaparecer.",
+    "academia_link": "articulo_escondite_emergencia"
+  },
+  {
+    "id": "tip_095",
+    "principio": "P2",
+    "texto_corto": "El ahorro para emergencias es el tapón de la bañera: sin él, tu esfuerzo por ganar más se pierde ante un problema serio.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_096",
+    "principio": "P2",
+    "texto_corto": "La estabilidad financiera es el primer paso para salir de la carrera de la rata y ser dueño de tu tiempo.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_097",
+    "principio": "P2",
+    "texto_corto": "No esperes a ganar un gran sueldo para empezar; si no administras bien 1.000€, estarás igual de vulnerable cuando ganes 10.000€.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_098",
+    "principio": "P2",
+    "texto_corto": "Si compartes gastos en pareja, tened un fondo conjunto para proteger al hogar ante la pérdida de un ingreso.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_099",
+    "principio": "P2",
+    "texto_corto": "El fondo de emergencia te compra tiempo para formarte o cambiar de carrera si tu sector laboral se ve afectado.",
+    "academia_link": "articulo_fondo_emergencia"
+  },
+  {
+    "id": "tip_100",
+    "principio": "P2",
+    "texto_corto": "Tener 6 meses de gastos cubiertos es el mejor remedio contra el insomnio financiero y el estrés.",
+    "academia_link": "articulo_calcular_colchon"
+  },
+  {
+    "id": "tip_101",
+    "principio": "P3",
+    "texto_corto": "¡Prioridad absoluta! Antes de invertir, elimina cualquier deuda con intereses superiores al 7% para evitar fugas de capital.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_102",
+    "principio": "P3",
+    "texto_corto": "Identifica la 'deuda mala': préstamos para caprichos o bienes que pierden valor rápido. Te restan libertad y te atrapan.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_103",
+    "principio": "P3",
+    "texto_corto": "Entiende tu balance: la deuda buena financia activos que te traen ingresos; la mala consume tus recursos y te empobrece.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_104",
+    "principio": "P3",
+    "texto_corto": "Huye de las tarjetas de crédito o préstamos al consumo con altos intereses. Drenan tu riqueza y retrasan tu jubilación.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_105",
+    "principio": "P3",
+    "texto_corto": "Estrategia clave: pagar una deuda de tarjeta al 25% equivale a obtener una rentabilidad del 25% garantizada y sin riesgo.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_106",
+    "principio": "P3",
+    "texto_corto": "Inversión inteligente: usa deuda buena (como hipotecas de inversión) solo si se paga sola con los ingresos que genera.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_107",
+    "principio": "P3",
+    "texto_corto": "Cuidado con las tarjetas revolving: sus intereses del 20-27% son un bucle financiero destructivo. Cancélalas cuanto antes.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_108",
+    "principio": "P3",
+    "texto_corto": "Financiar un coche nuevo suele ser un error: pierde un 20% de valor al salir de la tienda y sigues pagando intereses.",
+    "academia_link": "articulo_coche_nuevo"
+  },
+  {
+    "id": "tip_109",
+    "principio": "P3",
+    "texto_corto": "Regla de oro: si no es un activo productivo y no puedes pagarlo al contado, no lo compres con deuda de consumo.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_110",
+    "principio": "P3",
+    "texto_corto": "Método Avalancha: ordena tus deudas de mayor a menor interés y ataca primero la más cara para ahorrar más dinero.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_111",
+    "principio": "P3",
+    "texto_corto": "Método Bola de Nieve: ordena deudas por tamaño y paga la menor primero. La victoria rápida te motivará a seguir.",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_112",
+    "principio": "P3",
+    "texto_corto": "Los intereses de deudas para inversión suelen ser deducibles. Úsalos para optimizar tu factura fiscal legalmente.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_113",
+    "principio": "P3",
+    "texto_corto": "Huye del pago aplazado. Fragmenta tu presupuesto y reduce silenciosamente tu capacidad de ahorro mensual.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_114",
+    "principio": "P3",
+    "texto_corto": "Evita cuentas con comisiones de mantenimiento y gastos bancarios inútiles. Se comen tu rentabilidad poco a poco.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_115",
+    "principio": "P3",
+    "texto_corto": "No te justifiques con el \"me lo merezco\" para gastar lo que te daría la libertad. La riqueza real es silenciosa.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_116",
+    "principio": "P3",
+    "texto_corto": "Para tu hipoteca, procura que la cuota no supere el 30% de tus ingresos netos ni el total sea mayor a 4 veces tu sueldo anual.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_117",
+    "principio": "P3",
+    "texto_corto": "Usa la deuda para multiplicar activos solo si el retorno de la inversión supera con creces el coste de los intereses.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_118",
+    "principio": "P3",
+    "texto_corto": "Mantén un fondo de emergencia para no tener que recurrir a préstamos caros o tarjetas ante cualquier imprevisto.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_119",
+    "principio": "P3",
+    "texto_corto": "Si tus ingresos aumentan, no aumentes tus deudas. Mantén gastos bajos y canaliza el dinero sobrante a inversión.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_120",
+    "principio": "P3",
+    "texto_corto": "Tener una nómina alta no te protege si gastas todo. Sin ahorro automático, estás a un paso de la vulnerabilidad total.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_121",
+    "principio": "P3",
+    "texto_corto": "Un buen hábito financiero es preferir un coche seminuevo de 3-5 años pagado al contado que uno nuevo a plazos.",
+    "academia_link": "articulo_coche_nuevo"
+  },
+  {
+    "id": "tip_122",
+    "principio": "P3",
+    "texto_corto": "Antes de invertir en activos volátiles o de alto riesgo, asegúrate de no tener préstamos de consumo pendientes.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_123",
+    "principio": "P3",
+    "texto_corto": "No uses deuda para invertir en lo que no entiendes. Si no sabes explicar tu inversión en 30 segundos, no entres.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_124",
+    "principio": "P3",
+    "texto_corto": "En la deuda mala, el tiempo corre en tu contra; en la inversión, el tiempo multiplica tu patrimonio.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_125",
+    "principio": "P3",
+    "texto_corto": "Programa una transferencia automática a tu cuenta de ahorro nada más cobrar, antes de empezar a gastar.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_126",
+    "principio": "P3",
+    "texto_corto": "Las deudas de consumo te atan a trabajos que quizás no te gusten; la libertad se construye eliminando cuotas mensuales.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_127",
+    "principio": "P3",
+    "texto_corto": "Usa cuentas de ahorro seguras para tu fondo de reserva e imprevistos, manteniéndolo separado de tu cuenta de gastos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_128",
+    "principio": "P3",
+    "texto_corto": "Compara las ofertas de al menos 3 bancos y negocia condiciones antes de contratar cualquier préstamo o hipoteca.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_129",
+    "principio": "P3",
+    "texto_corto": "El apalancamiento es un arma de doble filo: multiplica tus ganancias pero también tus pérdidas si el mercado cae.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_130",
+    "principio": "P3",
+    "texto_corto": "Usa el dinero de tus nuevos ahorros para rebalancear tu cartera de inversión en lugar de vender activos y pagar impuestos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_131",
+    "principio": "P3",
+    "texto_corto": "La base del éxito financiero es el orden. La deuda mala es un síntoma de desorden en tus fundamentos personales.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_132",
+    "principio": "P3",
+    "texto_corto": "Amortizar deuda al principio del préstamo te ahorra muchos más intereses que al final. ¡Atácala lo antes posible!",
+    "academia_link": "articulo_estrategias_deudas"
+  },
+  {
+    "id": "tip_133",
+    "principio": "P3",
+    "texto_corto": "Dominas las deudas cuando usas el crédito únicamente para adquirir activos que generen flujos de caja positivos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_134",
+    "principio": "P3",
+    "texto_corto": "Protección contra el Pánico: No pidas deuda que no puedas cubrir si tus ingresos bajan un 20%.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_135",
+    "principio": "P3",
+    "texto_corto": "Tip de Madurez: La verdadera clase alta no financia su estilo de vida; posee los activos que pagan sus gastos y caprichos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_136",
+    "principio": "P3",
+    "texto_corto": "Instrucción de Combate: Trata a los intereses de consumo como parásitos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_137",
+    "principio": "P3",
+    "texto_corto": "Regla del 5%: Úsala para calcular si comprar una vivienda es una inversión real o simplemente una deuda que limitará tu movilidad.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_138",
+    "principio": "P3",
+    "texto_corto": "Calcula el coste total de propiedad: no mires solo la cuota; suma seguros, mantenimiento e impuestos antes de comprar.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_139",
+    "principio": "P3",
+    "texto_corto": "Evita el Hype: No pidas préstamos para invertir en 'shitcoins' o modas de redes sociales. La inversión exitosa suele ser aburrida.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_140",
+    "principio": "P3",
+    "texto_corto": "Escapa de la Carrera de la Rata: Deja de trabajar para pagar cosas que ya no usas.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_141",
+    "principio": "P3",
+    "texto_corto": "Fallo Crítico: Endeudarse para aparentar un estatus que no tienes es el error más común.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_142",
+    "principio": "P3",
+    "texto_corto": "Protocolo de los 4 Cubos: Llena primero los cubos de protección y futuro. Los lujos solo se llenan con el excedente final.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_143",
+    "principio": "P3",
+    "texto_corto": "Mantenimiento Minimalista: Es preferible invertir en conocimiento que en apariencias.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_144",
+    "principio": "P3",
+    "texto_corto": "No uses el dinero invertido para pagar deudas de consumo; utiliza tu ahorro mensual para liquidarlas paso a paso.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_145",
+    "principio": "P3",
+    "texto_corto": "Cada euro que ahorras en intereses bancarios es un euro que se multiplica a tu favor gracias al interés compuesto.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_146",
+    "principio": "P3",
+    "texto_corto": "Redondeo (Round up): Activa el ahorro automático de céntimos en tus compras.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_147",
+    "principio": "P3",
+    "texto_corto": "Prefiere vivir en una zona económica antes que endeudarte por encima de tus posibilidades en una vivienda que no te renta.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_148",
+    "principio": "P3",
+    "texto_corto": "Financiar Formación: Es una deuda de nivel épico si aumenta tu capacidad de generar ingresos.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_149",
+    "principio": "P3",
+    "texto_corto": "Misión Secundaria: Revisa tus extractos trimestralmente y purga las suscripciones fantasma.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_150",
+    "principio": "P3",
+    "texto_corto": "Sabiduría de Inversor: No dejes que la inflación evapore tu dinero.",
+    "academia_link": "articulo_deuda_mala"
+  },
+  {
+    "id": "tip_151",
+    "principio": "P4",
+    "texto_corto": "La inflación es el impuesto de los no inversores. Tu dinero parado en el banco pierde valor cada año; ponlo a trabajar.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_152",
+    "principio": "P4",
+    "texto_corto": "El interés compuesto es la fuerza más poderosa: reinvertir tus ganancias genera intereses sobre intereses a largo plazo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_153",
+    "principio": "P4",
+    "texto_corto": "Invierte de forma sencilla: los fondos indexados globales son ideales por sus bajos costes y su amplia diversificación.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_154",
+    "principio": "P4",
+    "texto_corto": "La renta variable a largo plazo bate al efectivo y a la renta fija. Ten paciencia y no te dejes asustar por bajadas puntuales.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_155",
+    "principio": "P4",
+    "texto_corto": "Invierte solo el dinero que no necesites en los próximos 5 años. Así evitarás vender con pérdidas en momentos malos.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_156",
+    "principio": "P4",
+    "texto_corto": "No intentes buscar la mejor acción del mercado. Compra un fondo indexado global y sé dueño del crecimiento mundial.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_157",
+    "principio": "P4",
+    "texto_corto": "El mejor momento para empezar a invertir fue hace diez años; el segundo mejor momento es hoy. El tiempo es tu mayor aliado.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_158",
+    "principio": "P4",
+    "texto_corto": "El ahorro es la base, pero la inversión es el motor de la riqueza. El dinero parado se devalúa; el invertido se multiplica.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_159",
+    "principio": "P4",
+    "texto_corto": "Huye de las inversiones complejas que no entiendas. La simplicidad suele ganar a la sofisticación en finanzas personales.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_160",
+    "principio": "P4",
+    "texto_corto": "Diversificar es tu único almuerzo gratis en finanzas: reparte tu dinero en distintos países y sectores para reducir riesgos.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_161",
+    "principio": "P4",
+    "texto_corto": "Minimiza las comisiones. Un 1% de diferencia en gastos de gestión puede comerse una gran parte de tu patrimonio en 30 años.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_162",
+    "principio": "P4",
+    "texto_corto": "Invertir con regularidad (DCA) reduce el riesgo de entrar en el peor momento y promedia tus costes de compra automáticamente.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_163",
+    "principio": "P4",
+    "texto_corto": "La bolsa no es un casino; es el reflejo de la economía y las empresas globales, que tienden a crecer a largo plazo.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_164",
+    "principio": "P4",
+    "texto_corto": "La cuenta remunerada protege tu fondo de emergencia de la inflación, dándote disponibilidad total y bajo riesgo.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_165",
+    "principio": "P4",
+    "texto_corto": "Evita el trading frecuente. Las comisiones y los impuestos derivados de comprar y vender a diario erosionan tus retornos.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_166",
+    "principio": "P4",
+    "texto_corto": "Construye tu cartera según tu perfil de riesgo: si no soportas ver caídas temporales, aumenta tu peso en renta fija.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_167",
+    "principio": "P4",
+    "texto_corto": "No inviertas por corazonadas o modas. Diseña una estrategia, escríbela y síguela con disciplina pase lo que pase.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_168",
+    "principio": "P4",
+    "texto_corto": "El efectivo es para el corto plazo (emergencias y compras cercanas); los activos de crecimiento son para el largo plazo.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_169",
+    "principio": "P4",
+    "texto_corto": "Crea una rutina de inversión automatizada y desentiéndete del ruido de las noticias diarias para ganar paz mental.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_170",
+    "principio": "P4",
+    "texto_corto": "Los dividendos reinvertidos aceleran el interés compuesto. Opta por fondos de acumulación para optimizar impuestos.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_171",
+    "principio": "P4",
+    "texto_corto": "Usa tus ahorros para hacer crecer el núcleo principal de tu cartera, que es el que te dará tranquilidad en el futuro.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_172",
+    "principio": "P4",
+    "texto_corto": "Aprender el oficio de las finanzas requiere tiempo, pero los beneficios de saber colocar tu dinero correctamente no tienen techo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_173",
+    "principio": "P4",
+    "texto_corto": "La inflación es silenciosa: si no rentabilizas tu dinero, cada año pierdes poder de compra aunque el saldo sea el mismo.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_174",
+    "principio": "P4",
+    "texto_corto": "Cualquiera puede aprender a invertir bien si dedica un mínimo de tiempo a entender el interés compuesto y la diversificación.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_175",
+    "principio": "P4",
+    "texto_corto": "Invertir es la mejor forma de proteger tus ahorros frente a la pérdida de valor constante de las monedas tradicionales.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_176",
+    "principio": "P4",
+    "texto_corto": "La constancia en la inversión bate al genio: es más rentable estar invertido a largo plazo que intentar adivinar el mercado.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_177",
+    "principio": "P4",
+    "texto_corto": "Los activos reales e invertidos capturan la inflación, convirtiendo la subida de precios en una revalorización de tu patrimonio.",
+    "academia_link": "articulo_inflacion_ahorros"
+  },
+  {
+    "id": "tip_178",
+    "principio": "P4",
+    "texto_corto": "Si no haces que tu dinero trabaje, tendrás que trabajar tú por el dinero toda la vida; la inversión rompe ese ciclo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_179",
+    "principio": "P4",
+    "texto_corto": "En periodos de 10 a 20 años, la probabilidad de ganar en renta variable diversificada es muy alta, batiendo al ahorro simple.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_180",
+    "principio": "P4",
+    "texto_corto": "El interés compuesto es una fuerza exponencial; al principio parece lento, pero al final del camino el crecimiento es explosivo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_181",
+    "principio": "P4",
+    "texto_corto": "La tecnología y la innovación son los motores que hacen que las inversiones crezcan; posiciónate donde esté el progreso.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_182",
+    "principio": "P4",
+    "texto_corto": "Invertir en grandes empresas del mundo asegura que tu capital esté vinculado a los activos más rentables del mercado global.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_183",
+    "principio": "P4",
+    "texto_corto": "La inversión automatizada elimina el error humano y asegura que tu dinero trabaje sin que tus emociones lo frenen.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_184",
+    "principio": "P4",
+    "texto_corto": "El ahorro constante debe ir de la mano de la inversión para que el esfuerzo de no gastar hoy se convierta en libertad mañana.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_185",
+    "principio": "P4",
+    "texto_corto": "No busques el pelotazo rápido; busca la construcción de una base sólida de activos que generen rentabilidad recurrente.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_186",
+    "principio": "P4",
+    "texto_corto": "Invertir te permite aprovechar las crisis como rebajas para comprar activos de calidad a precios mucho más bajos.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_187",
+    "principio": "P4",
+    "texto_corto": "La diversificación es el único \"almuerzo gratis\" en inversión: te permite ganar más asumiendo menos riesgo relativo.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_188",
+    "principio": "P4",
+    "texto_corto": "La verdadera riqueza no es lo que gastas, sino el capital que tienes invertido y que te produce ingresos mientras duermes.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_189",
+    "principio": "P4",
+    "texto_corto": "Paga menos comisiones para que una mayor parte de tu rentabilidad se quede en tu bolsillo y trabaje para ti, no para el banco.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_190",
+    "principio": "P4",
+    "texto_corto": "Entiende que el dinero es un activo que debe circular hacia donde genere más valor, no quedarse estático perdiendo valor real.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_191",
+    "principio": "P4",
+    "texto_corto": "La inversión te da el poder de capitalizar el progreso humano; si el mundo avanza, tu dinero invertido avanza con él.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_192",
+    "principio": "P4",
+    "texto_corto": "Para multiplicar tu dinero: primero ahórralo, luego ten la disciplina de no gastarlo, y finalmente ponlo a invertir.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_193",
+    "principio": "P4",
+    "texto_corto": "Invertir en la \"era exponencial\" significa estar en el lado correcto de la distribución de la riqueza futura.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_194",
+    "principio": "P4",
+    "texto_corto": "El tiempo es el ingrediente más valioso en la inversión; empieza hoy, aunque sea con poco, para maximizar el interés compuesto.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_195",
+    "principio": "P4",
+    "texto_corto": "No dejes que el miedo a la volatilidad te aleje de la rentabilidad: las oscilaciones son el precio de crecer a largo plazo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_196",
+    "principio": "P4",
+    "texto_corto": "La educación financiera diferencia a quienes son esclavos de su nómina de quienes usan el dinero para comprar su libertad.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_197",
+    "principio": "P4",
+    "texto_corto": "Invierte en lo que entiendes, pero no dejes de aprender para entender activos con mayor potencial de crecimiento.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_198",
+    "principio": "P4",
+    "texto_corto": "El patrimonio se construye paso a paso: fondo de emergencia, base sólida de inversión y diversificación a largo plazo.",
+    "academia_link": "articulo_inversion_indexada"
+  },
+  {
+    "id": "tip_199",
+    "principio": "P4",
+    "texto_corto": "El dinero es energía: si lo inviertes en activos productivos, se multiplicará en segundo plano sin requerir tu tiempo.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_200",
+    "principio": "P4",
+    "texto_corto": "Tu meta es la libertad de tiempo. El único camino es poseer activos que trabajen y generen rendimientos por ti las 24 horas.",
+    "academia_link": "articulo_interes_compuesto"
+  },
+  {
+    "id": "tip_201",
+    "principio": "P5",
+    "texto_corto": "Gasto intencional: sé tacaño con las cosas que no te importan y gasta en abundancia en lo que realmente te hace feliz.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_202",
+    "principio": "P5",
+    "texto_corto": "Traduce los precios a horas de trabajo. Si algo cuesta 100 € y ganas 10 € por hora, pregúntate si vale 10 horas de tu vida.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_203",
+    "principio": "P5",
+    "texto_corto": "Evita los gastos hormiga: ese café de especialidad diario o suscripciones sin usar suman miles de euros al año.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_204",
+    "principio": "P5",
+    "texto_corto": "Aplica la regla de las 24 horas antes de comprar un capricho: deja enfriar la emoción inicial y decide racionalmente.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_205",
+    "principio": "P5",
+    "texto_corto": "El presupuesto no es para limitarte; es una herramienta para darte permiso de gastar sin culpa en lo que de verdad valoras.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_206",
+    "principio": "P5",
+    "texto_corto": "Hacer la compra con una lista cerrada y sin hambre te ahorrará hasta un 20% en tu factura del supermercado.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_207",
+    "principio": "P5",
+    "texto_corto": "El estatus es caro e inútil: no te endeudes para impresionar a gente a la que le das igual. La libertad es el lujo real.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_208",
+    "principio": "P5",
+    "texto_corto": "Revisa tus suscripciones activas una vez al trimestre y cancela todo lo que no hayas utilizado el último mes.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_209",
+    "principio": "P5",
+    "texto_corto": "Planifica tus gastos grandes (viajes, seguros, regalos) con antelación, reservando una pequeña cantidad mensual específica.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_210",
+    "principio": "P5",
+    "texto_corto": "El ocio no tiene por qué ser caro. Busca alternativas gratuitas o de bajo coste que te aporten el mismo valor o disfrute.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_211",
+    "principio": "P5",
+    "texto_corto": "La riqueza real se mide en tiempo y activos: no sacrifiques tu libertad trabajando más solo para aparentar o pagar lo superfluo.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_212",
+    "principio": "P5",
+    "texto_corto": "Usa la regla 50/30/20: destina el 50% a necesidades básicas, el 30% a estilo de vida y el 20% a ahorro e inversión.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_213",
+    "principio": "P5",
+    "texto_corto": "Evita la presión social: gastar para impresionar a los demás es el camino más rápido para arruinar tu futuro financiero.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_214",
+    "principio": "P5",
+    "texto_corto": "Aprende a decir \"no\" a planes que no encajan en tu presupuesto. Los amigos de verdad respetarán y apoyarán tus prioridades.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_215",
+    "principio": "P5",
+    "texto_corto": "Compra coches seminuevos (3-5 años) para evitar la depreciación y procura que su coste no supere el 25% de tu salario anual.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_216",
+    "principio": "P5",
+    "texto_corto": "No dejes que ganar más se traduzca en una estructura de gastos fijos más pesada. Mantén tu vida simple y ligera de equipaje.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_217",
+    "principio": "P5",
+    "texto_corto": "Invierte en tu formación antes de comprar lujos. El conocimiento es el activo que mejor te protege frente a la inflación.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_218",
+    "principio": "P5",
+    "texto_corto": "Diferencia entre necesidad real y capricho; no conviertas los deseos en necesidades bajo la excusa del \"me lo merezco\".",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_219",
+    "principio": "P5",
+    "texto_corto": "Calcula cuánto vale tu hora de vida y pregúntate si ese nuevo gadget vale realmente las horas de trabajo necesarias para pagarlo.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_220",
+    "principio": "P5",
+    "texto_corto": "Mantén un colchón de seguridad de 3 a 6 meses de gastos antes de permitirte cualquier aumento en el gasto discrecional.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_221",
+    "principio": "P5",
+    "texto_corto": "Vive por debajo de tus posibilidades al inicio para crear el capital semilla que el interés compuesto multiplicará después.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_222",
+    "principio": "P5",
+    "texto_corto": "Huye de las trampas de rebajas: comprar algo que no necesitabas solo porque tiene descuento no es ahorrar, es gastar.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_223",
+    "principio": "P5",
+    "texto_corto": "Usa el excedente de dinero para comprar tiempo (activos) en lugar de alquilar una imagen de éxito a través de pasivos.",
+    "academia_link": "articulo_precio_real_tiempo"
+  },
+  {
+    "id": "tip_224",
+    "principio": "P5",
+    "texto_corto": "Rodéate de personas que valoren la libertad y el ahorro sobre el consumo. Te ayudará a mantener el foco en tus metas.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_225",
+    "principio": "P5",
+    "texto_corto": "Evita los \"vicios\" y gastos emocionales que restan salud y dinero; no hay rentabilidad que justifique un hábito que te destruye.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_226",
+    "principio": "P5",
+    "texto_corto": "Mantén tus gastos fijos lo más bajos posible para que el interés compuesto trabaje a favor y no en tu contra.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_227",
+    "principio": "P5",
+    "texto_corto": "No heredes los malos hábitos de consumo de la clase media que vive al límite de sus ingresos; compórtate como un inversor.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_228",
+    "principio": "P5",
+    "texto_corto": "Si te das un capricho, págalo al contado y vigila que no descuadre tus objetivos de ahorro mensual.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_229",
+    "principio": "P5",
+    "texto_corto": "Prioriza experiencias y formación sobre objetos: la felicidad de un viaje o un aprendizaje dura más que la de un lujo físico.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_230",
+    "principio": "P5",
+    "texto_corto": "No utilices el coche como símbolo de éxito; es una herramienta que pierde valor. Si puedes, usa transporte más eficiente.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_231",
+    "principio": "P5",
+    "texto_corto": "Recorta sin piedad los gastos que no te aporten valor real. Gestionar bien tu dinero exige ser implacable con lo superfluo.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_232",
+    "principio": "P5",
+    "texto_corto": "No gastes las ganancias de tus inversiones en lujos. Mantén ese dinero trabajando para acelerar el interés compuesto.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_233",
+    "principio": "P5",
+    "texto_corto": "Usa el sistema de sobres o cuentas separadas para limitar tus gastos variables y proteger tu ahorro mensual.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_234",
+    "principio": "P5",
+    "texto_corto": "Adopta la frugalidad estratégica: no se trata de vivir mal, sino de no sobrepagar por lo que no es esencial para tu felicidad.",
+    "academia_link": "articulo_gasto_intencional"
+  },
+  {
+    "id": "tip_235",
+    "principio": "P5",
+    "texto_corto": "Antes de comprar algo por estatus, piensa: \"si el mundo fuera ciego, ¿lo seguiría queriendo?\".",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_236",
+    "principio": "P5",
+    "texto_corto": "Evita los préstamos preconcedidos o de consumo; son la forma más rápida de entrar en la \"carrera de la rata\".",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_237",
+    "principio": "P5",
+    "texto_corto": "No dejes que la comodidad del crédito inmediato te engae; analiza siempre el coste total de propiedad (TCO) antes de comprar.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_238",
+    "principio": "P5",
+    "texto_corto": "Planifica tus compras importantes con antelación para aprovechar descuentos reales en lugar de comprar por impulso emocional.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_239",
+    "principio": "P5",
+    "texto_corto": "No vivas en un \"castillo de naipes\" financiero donde aparentas éxito pero tu cuenta bancaria está siempre al límite.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_240",
+    "principio": "P5",
+    "texto_corto": "Usa el dinero como una herramienta para ganar tranquilidad y opciones, no para comprar cosas que requieren mantenimiento caro.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_241",
+    "principio": "P5",
+    "texto_corto": "Si alquilas vivienda y es más barato que comprar, invierte sistemáticamente la diferencia para generar patrimonio real.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_242",
+    "principio": "P5",
+    "texto_corto": "No confíes en la pensión pública; construye tu propio capital mediante hábitos de gasto racionales y ahorro constante.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_243",
+    "principio": "P5",
+    "texto_corto": "Sé humilde cuando te vaya bien; alardear de éxito financiero suele atraer gastos de estatus innecesarios.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_244",
+    "principio": "P5",
+    "texto_corto": "Prefiere activos líquidos que puedas vender en caso de necesidad antes que inmovilizar dinero en lujos ilíquidos.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_245",
+    "principio": "P5",
+    "texto_corto": "No te dejes llevar por la euforia del mercado para aumentar tus gastos personales; mantén la cabeza fría y el plan intacto.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_246",
+    "principio": "P5",
+    "texto_corto": "Cada euro no malgastado en aparentar es un \"empleado\" que puedes poner a trabajar para tu libertad futura.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_247",
+    "principio": "P5",
+    "texto_corto": "Reduce la \"superficie de ataque\": no tengas todo tu dinero a la vista en la cuenta operativa para evitar tentaciones.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_248",
+    "principio": "P5",
+    "texto_corto": "Valora cada euro invertido por su potencial futuro gracias al interés compuesto, no solo por su valor actual.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_249",
+    "principio": "P5",
+    "texto_corto": "No compres equipo profesional para un hobby antes de dominar la habilidad. Empieza con lo básico y ahorra la diferencia.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_250",
+    "principio": "P5",
+    "texto_corto": "Ley de Parkinson: tus gastos siempre subirán hasta alcanzar tus ingresos a menos que pongas límites automáticos de ahorro.",
+    "academia_link": "articulo_inflacion_estilo_vida"
+  },
+  {
+    "id": "tip_251",
+    "principio": "P6",
+    "texto_corto": "Controla tus emociones: el pánico y la euforia son los mayores enemigos de tus inversiones. Mantén la cabeza fría.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_252",
+    "principio": "P6",
+    "texto_corto": "La paciencia paga en finanzas. La riqueza sólida no se construye en un fin de semana, requiere constancia y años.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_253",
+    "principio": "P6",
+    "texto_corto": "Acepta la incertidumbre: los mercados fluctúan. Las caídas son el precio que se paga por obtener retornos superiores.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_254",
+    "principio": "P6",
+    "texto_corto": "¡No vendas por pánico! Vender en las caídas convierte pérdidas temporales en reales. Mantén tu plan y deja pasar el temporal.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_255",
+    "principio": "P6",
+    "texto_corto": "La gratificación aplazada es un superpoder financiero: saber esperar hoy te compra libertad y tranquilidad mañana.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_256",
+    "principio": "P6",
+    "texto_corto": "Domina tu ego. Aparentar riqueza te mantiene atrapado en deudas; la verdadera riqueza es invisible y da libertad.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_257",
+    "principio": "P6",
+    "texto_corto": "Ignora el ruido sensacionalista de los medios. Sus predicciones generan ansiedad; sigue tu estrategia a largo plazo.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_258",
+    "principio": "P6",
+    "texto_corto": "Desconfía de los pelotazos rápidos o rentabilidades garantizadas muy altas. Suelen ser el camino directo a estafas.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_259",
+    "principio": "P6",
+    "texto_corto": "El fondo de emergencia es tu escudo. Te da la paz necesaria para no tomar decisiones desesperadas en malos momentos.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_260",
+    "principio": "P6",
+    "texto_corto": "Evita el FOMO (miedo a quedarse fuera). No inviertas en activos solo porque están de moda o porque suben rápido.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_261",
+    "principio": "P6",
+    "texto_corto": "La inversión con éxito suele ser aburrida y constante. Si buscas adrenalina o emociones fuertes, no lo hagas con tus ahorros.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_262",
+    "principio": "P6",
+    "texto_corto": "Automatiza todo lo que puedas. Aportar de forma constante (DCA) elimina las dudas y el error humano de tu estrategia.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_263",
+    "principio": "P6",
+    "texto_corto": "Cuidado con la euforia: cuando todos se sienten genios financieros porque el mercado sube, es hora de ser prudente.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_264",
+    "principio": "P6",
+    "texto_corto": "Enfría tu cerebro con una regla de espera antes de un gasto impulsivo. Si en unos días no te importa, no lo compres.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_265",
+    "principio": "P6",
+    "texto_corto": "No intentes adivinar cuándo comprar o vender en el momento perfecto. Estar invertido a largo plazo es mucho más rentable.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_266",
+    "principio": "P6",
+    "texto_corto": "Si una inversión te quita el sueño, reduce el riesgo. Tu paz mental siempre debe estar por delante de la rentabilidad.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_267",
+    "principio": "P6",
+    "texto_corto": "¡Págate primero! Aparta tus ahorros nada más cobrar. Si esperas a final de mes, tus impulsos se lo habrán gastado.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_268",
+    "principio": "P6",
+    "texto_corto": "La humildad protege tus finanzas. Reconocer un error a tiempo y rectificar evita que el agujero de tu bolsillo aumente.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_269",
+    "principio": "P6",
+    "texto_corto": "Domina tus impulsos. La publicidad está diseñada para que gastes; ten un plan claro para mantener tu soberanía financiera.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_270",
+    "principio": "P6",
+    "texto_corto": "No gastes para compensar el estrés o la frustración. El consumo emocional da alivio breve pero daña tu futuro.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_271",
+    "principio": "P6",
+    "texto_corto": "Mira las crisis del mercado como rebajas. Si la economía progresa, una caída es una buena oportunidad de compra.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_272",
+    "principio": "P6",
+    "texto_corto": "Diferencia precio de valor. El precio es lo que pagas hoy; el valor es lo que esa adquisición te aporta a largo plazo.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_273",
+    "principio": "P6",
+    "texto_corto": "No te compares con los estilos de vida de las redes sociales. Suelen ser un espejismo financiado con deudas.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_274",
+    "principio": "P6",
+    "texto_corto": "La constancia vence al talento. En finanzas, gana el que es capaz de mantener el rumbo y no abandonar en los baches.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_275",
+    "principio": "P6",
+    "texto_corto": "Establece reglas sencillas para tus inversiones. Tener un plan te da paz y evita que improvises bajo los efectos del miedo.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_276",
+    "principio": "P6",
+    "texto_corto": "La libertad financiera no es solo acumular; es la paz de no tener que mirar el dinero para decidir sobre tu tiempo y tu vida.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_277",
+    "principio": "P6",
+    "texto_corto": "El apalancamiento y las deudas de consumo restan opciones de futuro. Evítalos para no vivir bajo una presión constante.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_278",
+    "principio": "P6",
+    "texto_corto": "Habla de dinero con naturalidad en el hogar. La comunicación y transparencia mejoran la toma de decisiones familiares.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_279",
+    "principio": "P6",
+    "texto_corto": "No operes con tus inversiones por aburrimiento o diversión. Tu dinero debe crecer de forma aburrida y silenciosa.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_280",
+    "principio": "P6",
+    "texto_corto": "La volatilidad es el precio de la entrada en renta variable para batir a la inflación. Aprende a convivir con ella.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_281",
+    "principio": "P6",
+    "texto_corto": "Cuestiona cada \"oferta\". Comprar algo que no necesitas solo porque está rebajado no es ahorrar, es gastar por impulso.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_282",
+    "principio": "P6",
+    "texto_corto": "No te enamores de ningún activo. Si tu tesis inicial falla o el activo ya no aporta valor, deshazte de él con frialdad.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_283",
+    "principio": "P6",
+    "texto_corto": "Aprende de tu propia experiencia. Gestionar tus aciertos y pérdidas forja tu carácter y criterio como ahorrador.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_284",
+    "principio": "P6",
+    "texto_corto": "Cuidado con gurús financieros. Nadie sabe el futuro; tu mejor defensa es tu formación, criterio y escepticismo.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_285",
+    "principio": "P6",
+    "texto_corto": "La envidia financiera es tóxica. Que otros ganen rápido no significa que tu plan a largo plazo sea incorrecto.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_286",
+    "principio": "P6",
+    "texto_corto": "No midas tu valor personal por tu saldo bancario. Separar tu identidad del dinero te permitirá gestionarlo sin miedos.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_287",
+    "principio": "P6",
+    "texto_corto": "Sé optimista sobre el futuro pero realista con tus números. La fe sin constancia ni hábitos es solo una fantasía.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_288",
+    "principio": "P6",
+    "texto_corto": "Evita la parálisis por análisis. Es mejor empezar hoy con un plan sencillo e ir aprendiendo que buscar la perfección.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_289",
+    "principio": "P6",
+    "texto_corto": "Ante ingresos inesperados, aplica un tiempo de espera. No gastes ni inviertas nada hasta enfriar la euforia inicial.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_290",
+    "principio": "P6",
+    "texto_corto": "Rodéate de personas con hábitos financieros sanos. Un entorno tóxico puede incitarte a tomar malas decisiones.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_291",
+    "principio": "P6",
+    "texto_corto": "No busques validación externa con tus compras. La verdadera libertad empieza cuando dejas de necesitar aparentar.",
+    "academia_link": "articulo_ilusion_estatus"
+  },
+  {
+    "id": "tip_292",
+    "principio": "P6",
+    "texto_corto": "Aprende a admitir tus pérdidas rápido. No mantengas malas inversiones por orgullo o para no admitir el error.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_293",
+    "principio": "P6",
+    "texto_corto": "Ahorrar es un hábito, como ir al gimnasio. Superar los primeros meses es lo más difícil, luego sale solo.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_294",
+    "principio": "P6",
+    "texto_corto": "Usa cortafuegos emocionales: si sientes que el miedo o la avaricia te controlan, apaga la pantalla y no operes.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_295",
+    "principio": "P6",
+    "texto_corto": "Prepárate para el invierno financiero: mantén una parte de liquidez e invierte con cabeza cuando las cosas vayan bien.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_296",
+    "principio": "P6",
+    "texto_corto": "La economía global crece a largo plazo gracias al progreso humano. No te bajes del tren ante baches geopolíticos.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_297",
+    "principio": "P6",
+    "texto_corto": "Tu formación es tu activo más valioso. El conocimiento financiero es lo único que ninguna crisis te puede quitar.",
+    "academia_link": "articulo_vender_panico"
+  },
+  {
+    "id": "tip_298",
+    "principio": "P6",
+    "texto_corto": "Sé un creador de activos, no solo un consumidor. Valora más poseer lo que produce que gastar en lo que desaparece.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_299",
+    "principio": "P6",
+    "texto_corto": "No te lamentes por errores del pasado. Míralos como lecciones baratas para optimizar tu salud financiera presente.",
+    "academia_link": "articulo_psicologia_dinero"
+  },
+  {
+    "id": "tip_300",
+    "principio": "P6",
+    "texto_corto": "La meta final es la paz mental. Si tu estrategia te estresa, simplifícala. La constancia gana a la complejidad.",
+    "academia_link": "articulo_psicologia_dinero"
+  }
+]

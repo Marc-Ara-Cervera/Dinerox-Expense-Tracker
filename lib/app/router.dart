@@ -40,6 +40,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
+        path: '/',
+        // El redirect global redirige '/' a '/onboarding' o '/main' según el estado.
+        // Esta ruta vacía evita GoException cuando la ubicación inicial es exactamente '/'.
+        builder: (context, state) => const SizedBox.shrink(),
+      ),
+      GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingPage(),
       ),

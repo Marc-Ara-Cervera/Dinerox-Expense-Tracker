@@ -1,0 +1,32 @@
+[
+  {
+    "id": "myth_001",
+    "mito": "Invertir en bolsa es como jugar en el casino",
+    "realidad": "¡Al contrario! A corto plazo, sí puede parecer una montaña rusa impredecible. Pero a largo plazo (10+ años) y usando **fondos indexados diversificados**, no estás apostando al rojo o al negro. Estás comprando una pequeña parte del motor de la economía mundial: miles de empresas que luchan por innovar y crecer cada día. Mientras el casino está diseñado para que siempre gane la banca, la inversión a largo plazo aprovecha la tendencia histórica de crecimiento global para hacer crecer tus ahorros.",
+    "principio": "P4"
+  },
+  {
+    "id": "myth_002",
+    "mito": "Alquilar una vivienda es tirar el dinero",
+    "realidad": "Es una frase muy repetida, pero falsa. El alquiler no es tirar el dinero: **compra flexibilidad, tranquilidad y elimina costes ocultos**. Al alquilar, te olvidas de las derramas, el IBI, los seguros del hogar y los gastos de compraventa (que suelen devorar el 10% del precio de la vivienda). Si vives de alquiler y aprovechas la diferencia mensual para **invertir sistemáticamente** en activos productivos, a largo plazo puedes acabar acumulando un patrimonio neto mayor que comprando una casa sobredimensionada.",
+    "principio": "P5"
+  },
+  {
+    "id": "myth_003",
+    "mito": "Para empezar a ahorrar o invertir necesitas mucho dinero",
+    "realidad": "¡Para nada! Ese es un mito del siglo pasado. Hoy en día, gracias a los fondos indexados y los micro-ahorros, puedes empezar a invertir desde tan solo **1 € o 50 € al mes**. Lo mágico aquí no es la cantidad de dinero que pongas hoy, sino **el hábito de la constancia** y el poder del **interés compuesto**. Empezar temprano con poco dinero siempre vencerá a empezar tarde con mucho, porque el tiempo es el factor más determinante para multiplicar tus ahorros.",
+    "principio": "P1"
+  },
+  {
+    "id": "myth_004",
+    "mito": "Las tarjetas de crédito con cuotas bajas son dinero gratis",
+    "realidad": "Cuidado, es una de las trampas más peligrosas del sistema financiero. Las tarjetas de pago aplazado o *revolving* esconden intereses brutales (de entre el **15% y el 25% TAE**). Al pagar cuotas mensuales muy bajas, apenas estás amortizando el dinero prestado; la mayor parte de tu cuota se va a pagar los intereses del mes. Esto genera un **interés compuesto inverso** (un agujero negro) que te mantendrá pagando el doble o el triple por tus compras durante años.",
+    "principio": "P3"
+  },
+  {
+    "id": "myth_005",
+    "mito": "Ahorrar en una cuenta corriente es lo más seguro",
+    "realidad": "Es la ilusión de seguridad más dañina. Aunque ver el mismo número en la pantalla te dé tranquilidad, tu dinero parado está perdiendo la batalla contra la **inflación** (el aumento del coste de la vida). Si la inflación ronda el 3% anual, tus ahorros pierden poder de compra cada día. Dejar tu dinero quieto a largo plazo es, irónicamente, la única forma de **perder dinero con un 100% de probabilidad**.",
+    "principio": "P4"
+  }
+]

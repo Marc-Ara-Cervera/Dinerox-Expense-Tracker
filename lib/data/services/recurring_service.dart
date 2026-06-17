@@ -19,6 +19,14 @@ class RecurringService {
     String? note,
     String? existingId,
   }) async {
+    final settings = await _db.ensureSettings();
+    if (!settings.isPro) {
+      return (
+        success: false,
+        message: 'PRO_LIMIT:Recurrentes:Los movimientos recurrentes son una función Pro. Desbloquea Dinerox Pro para utilizarlos.',
+      );
+    }
+
     if (existingId != null) {
       final existing = await _db.recurringMovementById(existingId);
       if (existing == null) {
@@ -64,90 +72,91 @@ class RecurringService {
     int count = 0;
 
     for (final r in active) {
-      final next = _nextDate(r.date, r.recurrenceType, r.lastGeneratedDate);
-      if (next == null || next.isAfter(now)) continue;
+      DateTime? tempLastGenerated = r.lastGeneratedDate;
 
-      final note = r.note;
-      await _db.insertMovement(MovementsCompanion.insert(
-        amount: r.amount,
-        type: r.type,
-        date: next,
-        note: note != null ? Value<String?>(note) : const Value<String?>.absent(),
-        accountId: r.accountId,
-        categoryId: r.categoryId != null
-            ? Value<String?>(r.categoryId)
-            : const Value<String?>.absent(),
-        toAccountId: r.toAccountId != null
-            ? Value<String?>(r.toAccountId)
-            : const Value<String?>.absent(),
-        jarId: r.jarId != null
-            ? Value<String?>(r.jarId)
-            : const Value<String?>.absent(),
-      ));
-      count++;
+      while (true) {
+        DateTime next;
+        if (tempLastGenerated == null) {
+          next = r.date;
+        } else {
+          next = _calculateNextDate(r.date, r.recurrenceType, tempLastGenerated);
+        }
 
-      await _db.updateRecurringMovement(
-        r.toCompanion(true).copyWith(
-              lastGeneratedDate: Value<DateTime?>(next),
-              isActive: const Value<bool>.absent(),
-              amount: const Value<int>.absent(),
-              type: const Value<MovementType>.absent(),
-              date: const Value<DateTime>.absent(),
-              recurrenceType: const Value<RecurrenceType>.absent(),
-              accountId: const Value<String>.absent(),
-              categoryId: const Value<String?>.absent(),
-              toAccountId: const Value<String?>.absent(),
-              jarId: const Value<String?>.absent(),
-              note: const Value<String?>.absent(),
-            ),
-      );
+        if (next.isAfter(now)) {
+          break;
+        }
+
+        final note = r.note;
+        await _db.insertMovement(MovementsCompanion.insert(
+          amount: r.amount,
+          type: r.type,
+          date: next,
+          note: note != null ? Value<String?>(note) : const Value<String?>.absent(),
+          accountId: r.accountId,
+          categoryId: r.categoryId != null
+              ? Value<String?>(r.categoryId)
+              : const Value<String?>.absent(),
+          toAccountId: r.toAccountId != null
+              ? Value<String?>(r.toAccountId)
+              : const Value<String?>.absent(),
+          jarId: r.jarId != null
+              ? Value<String?>(r.jarId)
+              : const Value<String?>.absent(),
+        ));
+        count++;
+
+        tempLastGenerated = next;
+
+        await _db.updateRecurringMovement(
+          r.toCompanion(true).copyWith(
+                lastGeneratedDate: Value<DateTime?>(next),
+                isActive: const Value<bool>.absent(),
+                amount: const Value<int>.absent(),
+                type: const Value<MovementType>.absent(),
+                date: const Value<DateTime>.absent(),
+                recurrenceType: const Value<RecurrenceType>.absent(),
+                accountId: const Value<String>.absent(),
+                categoryId: const Value<String?>.absent(),
+                toAccountId: const Value<String?>.absent(),
+                jarId: const Value<String?>.absent(),
+                note: const Value<String?>.absent(),
+              ),
+        );
+      }
     }
 
     return count;
   }
 
-  DateTime? _nextDate(DateTime original, RecurrenceType type,
-      DateTime? lastGenerated) {
-    if (lastGenerated != null &&
-        !DateTime(lastGenerated.year, lastGenerated.month, lastGenerated.day)
-            .isBefore(DateTime.now().subtract(const Duration(days: 1)))) {
-      return null;
-    }
-    final today = DateTime.now();
-
+  DateTime _calculateNextDate(DateTime original, RecurrenceType type, DateTime lastGenerated) {
     switch (type) {
       case RecurrenceType.daily:
-        return DateTime(today.year, today.month, today.day);
+        return lastGenerated.add(const Duration(days: 1));
 
       case RecurrenceType.weekly:
-        final anchor = lastGenerated ?? original;
-        final diff = today.difference(anchor).inDays;
-        final weeksSince = diff ~/ 7;
-        if (weeksSince == 0) return null;
-        return anchor.add(Duration(days: weeksSince * 7));
+        return lastGenerated.add(const Duration(days: 7));
 
       case RecurrenceType.monthly:
-        final anchor = lastGenerated ?? original;
-        final monthsSince = (today.year - anchor.year) * 12 +
-            (today.month - anchor.month);
-        if (monthsSince == 0) return null;
-        final rawMonth = anchor.month + monthsSince;
-        final yearOffset = (rawMonth - 1) ~/ 12;
-        final targetYear = anchor.year + yearOffset;
-        final targetMonth = ((rawMonth - 1) % 12) + 1;
-        final lastDay = DateTime(targetYear, targetMonth + 1, 0).day;
+        final nextYear = lastGenerated.month == 12 ? lastGenerated.year + 1 : lastGenerated.year;
+        final nextMonth = lastGenerated.month == 12 ? 1 : lastGenerated.month + 1;
+        final lastDay = DateTime(nextYear, nextMonth + 1, 0).day;
         final day = original.day > lastDay ? lastDay : original.day;
-        return DateTime(targetYear, targetMonth, day);
+        if (original.isUtc) {
+          return DateTime.utc(nextYear, nextMonth, day, original.hour, original.minute, original.second);
+        } else {
+          return DateTime(nextYear, nextMonth, day, original.hour, original.minute, original.second);
+        }
 
       case RecurrenceType.yearly:
-        final anchor = lastGenerated ?? original;
-        final yearsSince = today.year - anchor.year;
-        if (yearsSince == 0) return null;
-        final targetYear = anchor.year + yearsSince;
-        final targetMonth = original.month;
-        final lastDay = DateTime(targetYear, targetMonth + 1, 0).day;
+        final nextYear = lastGenerated.year + 1;
+        final nextMonth = original.month;
+        final lastDay = DateTime(nextYear, nextMonth + 1, 0).day;
         final day = original.day > lastDay ? lastDay : original.day;
-        return DateTime(targetYear, targetMonth, day);
+        if (original.isUtc) {
+          return DateTime.utc(nextYear, nextMonth, day, original.hour, original.minute, original.second);
+        } else {
+          return DateTime(nextYear, nextMonth, day, original.hour, original.minute, original.second);
+        }
     }
   }
 }

@@ -9,31 +9,30 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/premium_bounceable.dart';
 
 class BalanceCard extends ConsumerWidget {
-  final int balance;
-  final int? balanceStartOfMonth;
   final VoidCallback onAdd;
   final VoidCallback? onMove;
-  final List<AccountData> accounts;
   final bool showAccountsSection;
 
   const BalanceCard({
     super.key,
-    required this.balance,
     required this.onAdd,
-    required this.accounts,
-    this.balanceStartOfMonth,
     this.onMove,
     this.showAccountsSection = true,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final balance = ref.watch(availableBalanceProvider).valueOrNull ?? 0;
+    final balanceStartOfMonth = ref.watch(balanceStartOfMonthProvider).valueOrNull;
+    final accounts = ref.watch(accountsProvider).valueOrNull ?? [];
+
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final active = accounts.where((a) => !a.archived).toList();
 
     String? variationText;
     bool variationIsPositive = true;
+    final isCycle = ref.watch(cycleEnabledProvider);
 
     if (balanceStartOfMonth != null && balanceStartOfMonth != 0) {
       final diff = balance - balanceStartOfMonth!;
@@ -42,7 +41,9 @@ class BalanceCard extends ConsumerWidget {
         final isPos = diff >= 0;
         variationIsPositive = isPos;
         final arrow = isPos ? '+' : '−';
-        variationText = l10n.balance_variation_month(arrow, pct);
+        variationText = isCycle
+            ? l10n.balance_variation_cycle(arrow, pct)
+            : l10n.balance_variation_month(arrow, pct);
       }
     }
 
@@ -114,17 +115,21 @@ class BalanceCard extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      formatCents(balance),
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 40,
-                        color: theme.colorScheme.onSurface,
-                        letterSpacing: -0.5,
+                  Semantics(
+                    label: '${l10n.balance_available_label}: ${formatCents(balance)}',
+                    value: formatCents(balance),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        formatCents(balance),
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 36,
+                          color: theme.colorScheme.onSurface,
+                          letterSpacing: -0.5,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                   ),
                   if (variationText != null) ...[
@@ -184,6 +189,7 @@ class BalanceCard extends ConsumerWidget {
                                 ),
                               ),
                               style: FilledButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
                                 minimumSize: const Size(0, 44),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
@@ -209,6 +215,7 @@ class BalanceCard extends ConsumerWidget {
                                 ),
                               ),
                               style: FilledButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
                                 minimumSize: const Size(0, 44),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),

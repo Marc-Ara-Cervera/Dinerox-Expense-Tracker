@@ -67,7 +67,9 @@ class _MovementExplorerSectionState
                 ),
               ),
               IconButton.filledTonal(
-                onPressed: _openFilters,
+                onPressed: () {
+                  _openFilters();
+                },
                 icon: Badge(
                   isLabelVisible: filter.hasActiveFilters,
                   child: const Icon(Icons.filter_list, size: 20),
@@ -248,6 +250,12 @@ class _MovementExplorerSectionState
         incomeTotal += m.amount;
       } else if (m.type == MovementType.expense) {
         expenseTotal += m.amount;
+      } else if (m.type == MovementType.adjustment) {
+        if (m.amount >= 0) {
+          incomeTotal += m.amount;
+        } else {
+          expenseTotal += m.amount.abs();
+        }
       }
     }
     final balance = incomeTotal - expenseTotal;
@@ -430,6 +438,7 @@ class _MovementExplorerSectionState
       MovementType.expense => l10n.movement_type_expense,
       MovementType.income => l10n.movement_type_income,
       MovementType.transfer => l10n.movement_type_transfer,
+      MovementType.adjustment => l10n.movement_type_adjustment,
     };
   }
 

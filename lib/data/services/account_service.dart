@@ -30,10 +30,10 @@ class AccountService {
     if (!settings.isPro) {
       final all = await _db.allAccounts();
       final activeCount = all.where((a) => !a.archived).length;
-      if (activeCount >= 1) {
+      if (activeCount >= 2) {
         return (
           success: false,
-          message: 'PRO_LIMIT:Cuentas:Límite de 1 cuenta en la versión gratuita. Desbloquea Pro para añadir más.',
+          message: 'PRO_LIMIT:Cuentas:Límite de 2 cuentas en la versión gratuita. Desbloquea Pro para añadir más.',
         );
       }
     }
@@ -46,9 +46,7 @@ class AccountService {
     return (success: true, message: 'Cuenta creada');
   }
 
-  Future<void> archiveAccount(String id) async {
-    await _db.updateAccount(
-      const AccountsCompanion(archived: Value<bool>(true)),
-    );
+  Future<void> deleteAccount(String id) async {
+    await _db.deleteAccountAndMovements(id);
   }
 }

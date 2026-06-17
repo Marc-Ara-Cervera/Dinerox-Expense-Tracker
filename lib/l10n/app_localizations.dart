@@ -170,6 +170,12 @@ abstract class AppLocalizations {
   /// **'Error: {error}'**
   String common_errorGeneric(Object error);
 
+  /// No description provided for @common_skip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get common_skip;
+
   /// No description provided for @shell_tab_home.
   ///
   /// In es, this message translates to:
@@ -1727,25 +1733,25 @@ abstract class AppLocalizations {
   /// No description provided for @account_archive_button.
   ///
   /// In es, this message translates to:
-  /// **'Archivar cuenta'**
+  /// **'Eliminar cuenta'**
   String get account_archive_button;
 
   /// No description provided for @account_archive_dialog_title.
   ///
   /// In es, this message translates to:
-  /// **'Archivar cuenta'**
+  /// **'Eliminar cuenta'**
   String get account_archive_dialog_title;
 
   /// No description provided for @account_archive_dialog_body.
   ///
   /// In es, this message translates to:
-  /// **'La cuenta se ocultará pero sus movimientos se conservarán. Podrás reactivarla más adelante.'**
+  /// **'Se eliminará la cuenta y TODOS sus movimientos y traspasos de forma permanente. Esta acción no se puede deshacer.'**
   String get account_archive_dialog_body;
 
   /// No description provided for @account_archived_chip.
   ///
   /// In es, this message translates to:
-  /// **'Archivada'**
+  /// **'Eliminada'**
   String get account_archived_chip;
 
   /// No description provided for @accounts_list_title.
@@ -1769,7 +1775,7 @@ abstract class AppLocalizations {
   /// No description provided for @accounts_list_archived_header.
   ///
   /// In es, this message translates to:
-  /// **'Archivadas'**
+  /// **'Eliminadas'**
   String get accounts_list_archived_header;
 
   /// No description provided for @account_picker_title.
@@ -1777,6 +1783,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Seleccionar cuenta'**
   String get account_picker_title;
+
+  /// No description provided for @account_balance_current.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo actual en la app'**
+  String get account_balance_current;
+
+  /// No description provided for @account_reconcile_button.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadrar saldo'**
+  String get account_reconcile_button;
+
+  /// No description provided for @account_reconcile_dialog_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadrar saldo'**
+  String get account_reconcile_dialog_title;
+
+  /// No description provided for @account_reconcile_dialog_body.
+  ///
+  /// In es, this message translates to:
+  /// **'Introduce el saldo real de esta cuenta. Se creará un movimiento de cuadre automático para ajustar la diferencia.'**
+  String get account_reconcile_dialog_body;
+
+  /// No description provided for @account_reconcile_target_label.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo real (en tu banco)'**
+  String get account_reconcile_target_label;
+
+  /// No description provided for @account_reconcile_success.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo cuadrado correctamente'**
+  String get account_reconcile_success;
+
+  /// No description provided for @movement_type_adjustment.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadre'**
+  String get movement_type_adjustment;
+
+  /// No description provided for @filter_type_adjustment.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadre'**
+  String get filter_type_adjustment;
+
+  /// No description provided for @movement_adjustment_note.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajuste de saldo'**
+  String get movement_adjustment_note;
+
+  /// No description provided for @movement_adjustment_edit_disabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Los movimientos de cuadre no se pueden editar. Si necesitas corregir el saldo, elimina este ajuste y realiza uno nuevo desde la pantalla de la cuenta.'**
+  String get movement_adjustment_edit_disabled;
 
   /// No description provided for @jar_new_title.
   ///
@@ -2750,6 +2816,18 @@ abstract class AppLocalizations {
   /// **'Versión, créditos y privacidad'**
   String get profile_aboutDinerox_subtitle;
 
+  /// No description provided for @profile_academy.
+  ///
+  /// In es, this message translates to:
+  /// **'Academia Dinerox'**
+  String get profile_academy;
+
+  /// No description provided for @profile_academy_subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprende finanzas personales, mitos y podcasts'**
+  String get profile_academy_subtitle;
+
   /// No description provided for @profile_importDialog_title.
   ///
   /// In es, this message translates to:
@@ -2888,6 +2966,24 @@ abstract class AppLocalizations {
   /// **'Cierra el día para confirmar que todo está correcto'**
   String get notifications_info_close;
 
+  /// No description provided for @notifications_permission_required.
+  ///
+  /// In es, this message translates to:
+  /// **'Se requiere permiso de notificación para activar los recordatorios diarios.'**
+  String get notifications_permission_required;
+
+  /// No description provided for @notifications_schedule_error.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al programar el recordatorio.'**
+  String get notifications_schedule_error;
+
+  /// No description provided for @notifications_reschedule_error.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al reprogramar el recordatorio.'**
+  String get notifications_reschedule_error;
+
   /// No description provided for @about_title.
   ///
   /// In es, this message translates to:
@@ -2903,7 +2999,7 @@ abstract class AppLocalizations {
   /// No description provided for @about_version.
   ///
   /// In es, this message translates to:
-  /// **'v1.1.4'**
+  /// **'v1.2.5'**
   String get about_version;
 
   /// No description provided for @about_tagline.
@@ -3641,7 +3737,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgrade_price.
   ///
   /// In es, this message translates to:
-  /// **'4,99 €'**
+  /// **'9,99 €'**
   String get upgrade_price;
 
   /// No description provided for @upgrade_oneTime.
@@ -3764,6 +3860,30 @@ abstract class AppLocalizations {
   /// **'Lleva tus datos donde quieras'**
   String get upgrade_feature_csvDesc;
 
+  /// No description provided for @upgrade_feature_podcasts.
+  ///
+  /// In es, this message translates to:
+  /// **'Podcasts Exclusivos'**
+  String get upgrade_feature_podcasts;
+
+  /// No description provided for @upgrade_feature_podcastsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Escucha audio-artículos sobre inversión, inflación y mentalidad financiera'**
+  String get upgrade_feature_podcastsDesc;
+
+  /// No description provided for @upgrade_feature_tools.
+  ///
+  /// In es, this message translates to:
+  /// **'Simuladores Avanzados'**
+  String get upgrade_feature_tools;
+
+  /// No description provided for @upgrade_feature_toolsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Interés compuesto, Inflación y simulador de ahorro extra'**
+  String get upgrade_feature_toolsDesc;
+
   /// No description provided for @upgrade_alwaysFree.
   ///
   /// In es, this message translates to:
@@ -3809,7 +3929,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgrade_buyButton.
   ///
   /// In es, this message translates to:
-  /// **'Desbloquear Pro por 4,99 €'**
+  /// **'Desbloquear Pro por 9,99 €'**
   String get upgrade_buyButton;
 
   /// No description provided for @upgrade_processing.
@@ -3833,7 +3953,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgrade_dialog_priceNote.
   ///
   /// In es, this message translates to:
-  /// **'Pago único de 4,99 €. Para siempre.'**
+  /// **'Pago único de 9,99 €. Para siempre.'**
   String get upgrade_dialog_priceNote;
 
   /// No description provided for @upgrade_dialog_unlock.
@@ -4021,6 +4141,738 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'¡Empezar!'**
   String get tutorial_finish;
+
+  /// No description provided for @onboarding_restore_title.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Tienes una copia de seguridad?'**
+  String get onboarding_restore_title;
+
+  /// No description provided for @onboarding_restore_subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Si ya has usado Dinerox y tienes una copia de seguridad (.db), puedes restaurarla aquí para recuperar todos tus datos.'**
+  String get onboarding_restore_subtitle;
+
+  /// No description provided for @onboarding_restore_button.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar copia de seguridad'**
+  String get onboarding_restore_button;
+
+  /// No description provided for @onboarding_restore_skip.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar de cero'**
+  String get onboarding_restore_skip;
+
+  /// No description provided for @onboarding_restore_success.
+  ///
+  /// In es, this message translates to:
+  /// **'Backup restaurado correctamente'**
+  String get onboarding_restore_success;
+
+  /// No description provided for @onboarding_t1_title.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Sabes exactamente en qué gastas tu dinero cada mes?'**
+  String get onboarding_t1_title;
+
+  /// No description provided for @onboarding_t1_p1.
+  ///
+  /// In es, this message translates to:
+  /// **'La mayoría de la gente no lo sabe.'**
+  String get onboarding_t1_p1;
+
+  /// No description provided for @onboarding_t1_p2.
+  ///
+  /// In es, this message translates to:
+  /// **'Y eso les cuesta cientos de euros al año sin darse cuenta.'**
+  String get onboarding_t1_p2;
+
+  /// No description provided for @onboarding_t1_p3.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinerox te ayuda a cambiar eso.'**
+  String get onboarding_t1_p3;
+
+  /// No description provided for @onboarding_t1_button.
+  ///
+  /// In es, this message translates to:
+  /// **'Descubre cómo →'**
+  String get onboarding_t1_button;
+
+  /// No description provided for @onboarding_t2_title.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Por qué no conectamos tu banco?'**
+  String get onboarding_t2_title;
+
+  /// No description provided for @onboarding_t2_bullet_intro.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando metes cada gasto a mano, algo cambia en tu mente:'**
+  String get onboarding_t2_bullet_intro;
+
+  /// No description provided for @onboarding_t2_bullet1.
+  ///
+  /// In es, this message translates to:
+  /// **'Te haces consciente de cada euro que gastas.'**
+  String get onboarding_t2_bullet1;
+
+  /// No description provided for @onboarding_t2_bullet2.
+  ///
+  /// In es, this message translates to:
+  /// **'Piensas dos veces antes de gastar por impulso.'**
+  String get onboarding_t2_bullet2;
+
+  /// No description provided for @onboarding_t2_bullet3.
+  ///
+  /// In es, this message translates to:
+  /// **'Sabes exactamente dónde va tu dinero.'**
+  String get onboarding_t2_bullet3;
+
+  /// No description provided for @onboarding_t2_bullet_outro.
+  ///
+  /// In es, this message translates to:
+  /// **'Otras aplicaciones premium de finanzas funcionan exactamente así. Y funciona.'**
+  String get onboarding_t2_bullet_outro;
+
+  /// No description provided for @onboarding_t3_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu dinero tiene dos caras'**
+  String get onboarding_t3_title;
+
+  /// No description provided for @onboarding_t3_where_title.
+  ///
+  /// In es, this message translates to:
+  /// **'DÓNDE ESTÁ (Cuentas)'**
+  String get onboarding_t3_where_title;
+
+  /// No description provided for @onboarding_t3_where_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Es la ubicación física de tu dinero: tu banco, tu cartera o efectivo.'**
+  String get onboarding_t3_where_desc;
+
+  /// No description provided for @onboarding_t3_why_title.
+  ///
+  /// In es, this message translates to:
+  /// **'PARA QUÉ ES (Huchas)'**
+  String get onboarding_t3_why_title;
+
+  /// No description provided for @onboarding_t3_why_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Es el propósito de ese dinero: vacaciones, fondo de emergencia o disponible.'**
+  String get onboarding_t3_why_desc;
+
+  /// No description provided for @onboarding_t3_outro.
+  ///
+  /// In es, this message translates to:
+  /// **'Los totales de Cuentas y Huchas SIEMPRE coinciden. Mismo dinero, dos puntos de vista.'**
+  String get onboarding_t3_outro;
+
+  /// No description provided for @onboarding_t4_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Veamos cómo funciona'**
+  String get onboarding_t4_title;
+
+  /// No description provided for @onboarding_t4_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagina que tienes 1.500 € en tu cuenta y compras un café. Toca el botón para registrarlo:'**
+  String get onboarding_t4_desc;
+
+  /// No description provided for @onboarding_t4_btn_register.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar un café de 2,00 €'**
+  String get onboarding_t4_btn_register;
+
+  /// No description provided for @onboarding_t4_success.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Así de fácil! Tu saldo disponible baja a 1.498,00 € y se crea el gasto al instante.'**
+  String get onboarding_t4_success;
+
+  /// No description provided for @onboarding_t5_intro_finny.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Hola! Soy Finny, tu asesor. ¿Dónde tienes tu dinero principal? Puede ser tu banco principal, una tarjeta o efectivo.'**
+  String get onboarding_t5_intro_finny;
+
+  /// No description provided for @onboarding_t5_balance_tip.
+  ///
+  /// In es, this message translates to:
+  /// **'💡 No tiene que ser exacto al céntimo. Podrás ajustarlo más tarde en cualquier momento.'**
+  String get onboarding_t5_balance_tip;
+
+  /// No description provided for @onboarding_t5_btn_create.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear cuenta y continuar →'**
+  String get onboarding_t5_btn_create;
+
+  /// No description provided for @onboarding_t6_title.
+  ///
+  /// In es, this message translates to:
+  /// **'El secreto de Dinerox: El ritual'**
+  String get onboarding_t6_title;
+
+  /// No description provided for @onboarding_t6_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada noche a las 21:00, te enviaré una notificación breve para repasar el día.'**
+  String get onboarding_t6_desc;
+
+  /// No description provided for @onboarding_t6_p1.
+  ///
+  /// In es, this message translates to:
+  /// **'Te llevará menos de 30 segundos verificar tus gastos.'**
+  String get onboarding_t6_p1;
+
+  /// No description provided for @onboarding_t6_p2.
+  ///
+  /// In es, this message translates to:
+  /// **'Este ritual diario es lo que realmente crea el hábito y cambia tu salud financiera.'**
+  String get onboarding_t6_p2;
+
+  /// No description provided for @onboarding_t6_notif_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisión nocturna 🌙'**
+  String get onboarding_t6_notif_title;
+
+  /// No description provided for @onboarding_t6_notif_body.
+  ///
+  /// In es, this message translates to:
+  /// **'Buenas noches. ¿Repasamos el día de hoy?'**
+  String get onboarding_t6_notif_body;
+
+  /// No description provided for @onboarding_t7_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Y eso es solo el principio...'**
+  String get onboarding_t7_title;
+
+  /// No description provided for @onboarding_t7_jars_title.
+  ///
+  /// In es, this message translates to:
+  /// **'🏦 Huchas mentales'**
+  String get onboarding_t7_jars_title;
+
+  /// No description provided for @onboarding_t7_jars_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Reserva dinero para tus metas sin moverlo de tu banco.'**
+  String get onboarding_t7_jars_desc;
+
+  /// No description provided for @onboarding_t7_stats_title.
+  ///
+  /// In es, this message translates to:
+  /// **'📊 Estadísticas (PRO)'**
+  String get onboarding_t7_stats_title;
+
+  /// No description provided for @onboarding_t7_stats_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Gráficos detallados de evolución y reparto por categoría.'**
+  String get onboarding_t7_stats_desc;
+
+  /// No description provided for @onboarding_t7_budgets_title.
+  ///
+  /// In es, this message translates to:
+  /// **'💰 Presupuestos (PRO)'**
+  String get onboarding_t7_budgets_title;
+
+  /// No description provided for @onboarding_t7_budgets_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Establece límites de gasto mensuales por categoría.'**
+  String get onboarding_t7_budgets_desc;
+
+  /// No description provided for @onboarding_t7_finny_title.
+  ///
+  /// In es, this message translates to:
+  /// **'🤖 Asesor IA Finny (PRO)'**
+  String get onboarding_t7_finny_title;
+
+  /// No description provided for @onboarding_t7_finny_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu propio coach financiero disponible 24/7.'**
+  String get onboarding_t7_finny_desc;
+
+  /// No description provided for @onboarding_t7_recurring_title.
+  ///
+  /// In es, this message translates to:
+  /// **'🔄 Recurrentes y Deudas (PRO)'**
+  String get onboarding_t7_recurring_title;
+
+  /// No description provided for @onboarding_t7_recurring_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Automatiza nóminas, facturas y controla préstamos.'**
+  String get onboarding_t7_recurring_desc;
+
+  /// No description provided for @onboarding_t8_restore_purchase.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Ya compraste la versión Pro? Restaurar compra'**
+  String get onboarding_t8_restore_purchase;
+
+  /// No description provided for @onboarding_t8_skip_btn.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar gratis'**
+  String get onboarding_t8_skip_btn;
+
+  /// No description provided for @onboarding_t9_title.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Ya estás listo!'**
+  String get onboarding_t9_title;
+
+  /// No description provided for @onboarding_t9_subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus primeros pasos para triunfar:'**
+  String get onboarding_t9_subtitle;
+
+  /// No description provided for @onboarding_t9_step1.
+  ///
+  /// In es, this message translates to:
+  /// **'1️⃣ Registra los gastos que hagas hoy.'**
+  String get onboarding_t9_step1;
+
+  /// No description provided for @onboarding_t9_step2.
+  ///
+  /// In es, this message translates to:
+  /// **'2️⃣ Esta noche, abre la notificación y revisa el día.'**
+  String get onboarding_t9_step2;
+
+  /// No description provided for @onboarding_t9_step3.
+  ///
+  /// In es, this message translates to:
+  /// **'3️⃣ En unos días, crea tu primera Hucha para una meta.'**
+  String get onboarding_t9_step3;
+
+  /// No description provided for @onboarding_t9_tip.
+  ///
+  /// In es, this message translates to:
+  /// **'💡 Los primeros 7 días son clave. Si mantienes el registro una semana, habrás creado el hábito para siempre.'**
+  String get onboarding_t9_tip;
+
+  /// No description provided for @onboarding_t9_finish.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar a usar Dinerox →'**
+  String get onboarding_t9_finish;
+
+  /// No description provided for @tutorial_spotlight_step0_title.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Bienvenido a Dinerox!'**
+  String get tutorial_spotlight_step0_title;
+
+  /// No description provided for @tutorial_spotlight_step0_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta está lista. Te enseño cómo funciona la aplicación en 30 segundos.'**
+  String get tutorial_spotlight_step0_desc;
+
+  /// No description provided for @tutorial_spotlight_step1_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo disponible'**
+  String get tutorial_spotlight_step1_title;
+
+  /// No description provided for @tutorial_spotlight_step1_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Este es tu saldo disponible real. Se actualiza automáticamente con cada ingreso o gasto.'**
+  String get tutorial_spotlight_step1_desc;
+
+  /// No description provided for @tutorial_spotlight_step2_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus planes'**
+  String get tutorial_spotlight_step2_title;
+
+  /// No description provided for @tutorial_spotlight_step2_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí se gestionan tus Huchas (metas de ahorro), tus Deudas y Presupuestos.'**
+  String get tutorial_spotlight_step2_desc;
+
+  /// No description provided for @tutorial_spotlight_step3_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar movimientos'**
+  String get tutorial_spotlight_step3_title;
+
+  /// No description provided for @tutorial_spotlight_step3_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el botón \'+\' para registrar un gasto, ingreso o traspaso en pocos segundos.'**
+  String get tutorial_spotlight_step3_desc;
+
+  /// No description provided for @tutorial_spotlight_step4_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu perfil y ajustes'**
+  String get tutorial_spotlight_step4_title;
+
+  /// No description provided for @tutorial_spotlight_step4_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura tus categorías, activa/desactiva funciones, exporta copias o configura a Finny.'**
+  String get tutorial_spotlight_step4_desc;
+
+  /// No description provided for @coach_mark_jars_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea tu primera Hucha'**
+  String get coach_mark_jars_title;
+
+  /// No description provided for @coach_mark_jars_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca aquí para definir una meta (ej. \'Fondo de emergencia\', \'Vacaciones\').'**
+  String get coach_mark_jars_desc;
+
+  /// No description provided for @coach_mark_night_review_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu primera revisión nocturna'**
+  String get coach_mark_night_review_title;
+
+  /// No description provided for @coach_mark_night_review_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa los gastos del día, corrígelos si hace falta y cierra el día para mantener tu historial al día.'**
+  String get coach_mark_night_review_desc;
+
+  /// No description provided for @coach_mark_stats_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Estadísticas avanzadas'**
+  String get coach_mark_stats_title;
+
+  /// No description provided for @coach_mark_stats_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí puedes ver la evolución de tu patrimonio neto y el reparto de tus gastos por categorías.'**
+  String get coach_mark_stats_desc;
+
+  /// No description provided for @coach_mark_button_understood.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get coach_mark_button_understood;
+
+  /// No description provided for @profile_financialProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil Financiero'**
+  String get profile_financialProfile;
+
+  /// No description provided for @profile_financialProfile_subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura tu salario y horas para las equivalencias'**
+  String get profile_financialProfile_subtitle;
+
+  /// No description provided for @profile_financialProfile_dialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil Financiero'**
+  String get profile_financialProfile_dialogTitle;
+
+  /// No description provided for @profile_financialProfile_salaryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Salario Neto Mensual (€)'**
+  String get profile_financialProfile_salaryLabel;
+
+  /// No description provided for @profile_financialProfile_hoursLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas Laborales Mensuales (h)'**
+  String get profile_financialProfile_hoursLabel;
+
+  /// No description provided for @profile_financialProfile_salaryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'ej: 1800'**
+  String get profile_financialProfile_salaryHint;
+
+  /// No description provided for @profile_financialProfile_hoursHint.
+  ///
+  /// In es, this message translates to:
+  /// **'ej: 160'**
+  String get profile_financialProfile_hoursHint;
+
+  /// No description provided for @profile_financialProfile_invalidSalary.
+  ///
+  /// In es, this message translates to:
+  /// **'Introduce un salario válido'**
+  String get profile_financialProfile_invalidSalary;
+
+  /// No description provided for @profile_financialProfile_invalidHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Introduce un número de horas entre 1 y 730'**
+  String get profile_financialProfile_invalidHours;
+
+  /// No description provided for @planes_tab_tools.
+  ///
+  /// In es, this message translates to:
+  /// **'Herramientas'**
+  String get planes_tab_tools;
+
+  /// No description provided for @tools_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Simuladores Financieros'**
+  String get tools_title;
+
+  /// No description provided for @tools_subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculadoras interactivas para entender tu dinero y planificar tu futuro.'**
+  String get tools_subtitle;
+
+  /// No description provided for @tools_compound_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Interés Compuesto'**
+  String get tools_compound_title;
+
+  /// No description provided for @tools_compound_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'El efecto de invertir a largo plazo.'**
+  String get tools_compound_desc;
+
+  /// No description provided for @tools_latte_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Efecto Latte'**
+  String get tools_latte_title;
+
+  /// No description provided for @tools_latte_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'El coste real de los gastos hormiga.'**
+  String get tools_latte_desc;
+
+  /// No description provided for @tools_emergency_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo de Emergencia'**
+  String get tools_emergency_title;
+
+  /// No description provided for @tools_emergency_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Calcula tu colchón de seguridad.'**
+  String get tools_emergency_desc;
+
+  /// No description provided for @tools_debts_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Amortización de Deudas'**
+  String get tools_debts_title;
+
+  /// No description provided for @tools_debts_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Bola de nieve vs Avalancha.'**
+  String get tools_debts_desc;
+
+  /// No description provided for @tools_inflation_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Inflación Acumulada'**
+  String get tools_inflation_title;
+
+  /// No description provided for @tools_inflation_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Pérdida del valor de tu ahorro.'**
+  String get tools_inflation_desc;
+
+  /// No description provided for @tools_installments_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Compras a Plazos'**
+  String get tools_installments_title;
+
+  /// No description provided for @tools_installments_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobrecoste real de financiar.'**
+  String get tools_installments_desc;
+
+  /// No description provided for @tools_whatif_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulador de ahorro extra'**
+  String get tools_whatif_title;
+
+  /// No description provided for @tools_whatif_desc.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyecta cambios en tus finanzas.'**
+  String get tools_whatif_desc;
+
+  /// No description provided for @featureToggles_tips.
+  ///
+  /// In es, this message translates to:
+  /// **'Consejos diarios'**
+  String get featureToggles_tips;
+
+  /// No description provided for @featureToggles_tipsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta de tips financieros en la pantalla de inicio'**
+  String get featureToggles_tipsDesc;
+
+  /// No description provided for @featureToggles_tools.
+  ///
+  /// In es, this message translates to:
+  /// **'Herramientas y simuladores'**
+  String get featureToggles_tools;
+
+  /// No description provided for @featureToggles_toolsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculadoras de interés, deudas y más en Planes'**
+  String get featureToggles_toolsDesc;
+
+  /// No description provided for @planes_empty_state.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa alguna funcionalidad\nen Ajustes > Funcionalidades'**
+  String get planes_empty_state;
+
+  /// No description provided for @profile_user_fallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get profile_user_fallback;
+
+  /// No description provided for @personality_direct.
+  ///
+  /// In es, this message translates to:
+  /// **'Directo y al grano'**
+  String get personality_direct;
+
+  /// No description provided for @personality_warm.
+  ///
+  /// In es, this message translates to:
+  /// **'Cálido y alentador'**
+  String get personality_warm;
+
+  /// No description provided for @personality_analytical.
+  ///
+  /// In es, this message translates to:
+  /// **'Analítico y detallado'**
+  String get personality_analytical;
+
+  /// No description provided for @personality_motivational.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivador y enérgico'**
+  String get personality_motivational;
+
+  /// No description provided for @balance_variation_cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'{arrow}{pct}% este ciclo'**
+  String balance_variation_cycle(Object arrow, Object pct);
+
+  /// No description provided for @cycle_settings_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciclo mensual'**
+  String get cycle_settings_title;
+
+  /// No description provided for @cycle_enable_toggle.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar ciclo de nómina'**
+  String get cycle_enable_toggle;
+
+  /// No description provided for @cycle_enable_description.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu mes financiero empieza cuando registras tu nómina'**
+  String get cycle_enable_description;
+
+  /// No description provided for @cycle_salary_category.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría salarial'**
+  String get cycle_salary_category;
+
+  /// No description provided for @cycle_cooldown_days.
+  ///
+  /// In es, this message translates to:
+  /// **'Días mínimos entre ciclos'**
+  String get cycle_cooldown_days;
+
+  /// No description provided for @cycle_current.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciclo actual'**
+  String get cycle_current;
+
+  /// No description provided for @cycle_start.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get cycle_start;
+
+  /// No description provided for @cycle_day_count.
+  ///
+  /// In es, this message translates to:
+  /// **'Día {day} de tu ciclo'**
+  String cycle_day_count(Object day);
+
+  /// No description provided for @cycle_history.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get cycle_history;
+
+  /// No description provided for @cycle_salary_reminder.
+  ///
+  /// In es, this message translates to:
+  /// **'Han pasado más de 35 días desde tu última nómina. ¿Ya has cobrado?'**
+  String get cycle_salary_reminder;
+
+  /// No description provided for @cycle_no_active.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ciclo activo'**
+  String get cycle_no_active;
+
+  /// No description provided for @cycle_new_started.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Nuevo ciclo iniciado!'**
+  String get cycle_new_started;
+
+  /// No description provided for @cycle_current_status.
+  ///
+  /// In es, this message translates to:
+  /// **'Día {elapsed} de tu ciclo • {salary} cobrados'**
+  String cycle_current_status(Object elapsed, Object salary);
 }
 
 class _AppLocalizationsDelegate

@@ -260,6 +260,14 @@ class NotificationsService {
     }
   }
 
+  /// Cancela el recordatorio de revisión nocturna.
+  Future<void> cancelNightReview() async {
+    await init();
+    if (_initialized) {
+      await _plugin.cancel(_notificationId);
+    }
+  }
+
   /// Reprograma el recordatorio diario utilizando minutos transcurridos desde medianoche (del tipo 0-1439).
   Future<void> rescheduleFromDb(int totalMinutes) async {
     final hour = totalMinutes ~/ 60;

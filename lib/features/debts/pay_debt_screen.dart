@@ -21,6 +21,8 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
   DateTime _selectedDate = DateTime.now();
   AccountData? _selectedAccount;
   final _noteController = TextEditingController();
+  final _noteFocusNode = FocusNode();
+  bool _isSaving = false;
 
   bool get _formValid => _amountCents > 0 && _selectedAccount != null;
 
@@ -28,6 +30,9 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
   void initState() {
     super.initState();
     _amountCents = widget.debt.monthlyPayment;
+    _noteFocusNode.addListener(() {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -44,6 +49,7 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
   @override
   void dispose() {
     _noteController.dispose();
+    _noteFocusNode.dispose();
     super.dispose();
   }
 
@@ -98,31 +104,37 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
   }
 
   Future<void> _save() async {
+    if (_isSaving) return;
     if (!_formValid) return;
 
-    final service = ref.read(debtServiceProvider);
-    final result = await service.recordPayment(
-      debtId: widget.debt.id,
-      accountId: _selectedAccount!.id,
-      amountCents: _amountCents,
-      date: _selectedDate,
-      note: _noteController.text.trim().isNotEmpty
-          ? _noteController.text.trim()
-          : null,
-    );
-
-    ref.read(movementsVersionProvider.notifier).state++;
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result.message),
-          backgroundColor: Colors.green.shade600,
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-        ),
+    setState(() => _isSaving = true);
+    try {
+      final service = ref.read(debtServiceProvider);
+      final result = await service.recordPayment(
+        debtId: widget.debt.id,
+        accountId: _selectedAccount!.id,
+        amountCents: _amountCents,
+        date: _selectedDate,
+        note: _noteController.text.trim().isNotEmpty
+            ? _noteController.text.trim()
+            : null,
       );
-      Navigator.of(context).pop(true);
+
+      ref.read(movementsVersionProvider.notifier).state++;
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(result.message),
+            backgroundColor: Colors.green.shade600,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        Navigator.of(context).pop(true);
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
@@ -217,12 +229,15 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _noteController,
+                  focusNode: _noteFocusNode,
+                  maxLength: 150,
                   textInputAction: TextInputAction.done,
                   decoration: const InputDecoration(
                     labelText: 'Nota (opcional)',
                     hintText: 'Ej: Pago cuota marzo',
                     border: OutlineInputBorder(),
                     prefixIcon: Icon(Icons.notes),
+                    counterText: '',
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -230,7 +245,7 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
                   width: double.infinity,
                   height: 48,
                   child: FilledButton.icon(
-                    onPressed: _formValid ? _save : null,
+                    onPressed: (_formValid && !_isSaving) ? _save : null,
                     icon: const Icon(Icons.payment),
                     label: const Text('Realizar pago',
                         style: TextStyle(fontSize: 16)),
@@ -239,11 +254,12 @@ class _PayDebtScreenState extends ConsumerState<PayDebtScreen> {
               ],
             ),
           ),
-          NumPad(
-            onDigit: _onDigit,
-            onBackspace: _onBackspace,
-            onClear: _onClear,
-          ),
+          if (!_noteFocusNode.hasFocus)
+            NumPad(
+              onDigit: _onDigit,
+              onBackspace: _onBackspace,
+              onClear: _onClear,
+            ),
         ],
       ),
     );

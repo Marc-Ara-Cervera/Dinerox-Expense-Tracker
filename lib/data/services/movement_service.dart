@@ -1,6 +1,8 @@
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show Value, InsertMode;
+import 'package:uuid/uuid.dart';
 
 import '../database/database.dart';
+import 'cycle_service.dart';
 
 class MovementService {
   final AppDatabase _db;
@@ -22,8 +24,17 @@ class MovementService {
   }) async {
     if (type == MovementType.expense && jarId != null) {
       final jarBalance = await _db.jarBalance(jarId);
-      final effectiveBalance =
-          existingId != null ? jarBalance + (existingAmount ?? 0) : jarBalance;
+      int effectiveBalance = jarBalance;
+      if (existingId != null) {
+        final existingMovement = await _db.movementById(existingId);
+        if (existingMovement != null && existingMovement.jarId == jarId) {
+          if (existingMovement.type == MovementType.expense) {
+            effectiveBalance += existingMovement.amount;
+          } else if (existingMovement.type == MovementType.income) {
+            effectiveBalance -= existingMovement.amount;
+          }
+        }
+      }
       if (effectiveBalance < amountCents) {
         final jars = await _db.allJars();
         final jar = jars.where((j) => j.id == jarId).firstOrNull;
@@ -36,18 +47,23 @@ class MovementService {
       }
     }
 
-    final noteVal = (note != null && note.trim().isNotEmpty)
-        ? Value<String?>(note.trim())
-        : const Value<String?>.absent();
+    final noteVal = Value<String?>(
+      (note != null && note.trim().isNotEmpty) ? note.trim() : null,
+    );
 
     final isTransfer = type == MovementType.transfer;
-    final categoryIdVal = isTransfer || categoryId == null
-        ? const Value<String?>.absent()
-        : Value<String?>(categoryId);
-    final toAccountIdVal =
-        (isTransfer && toAccountId != null) ? Value<String?>(toAccountId) : const Value<String?>.absent();
-    final jarIdVal =
-        isTransfer ? const Value<String?>.absent() : Value<String?>(jarId);
+    final categoryIdVal = Value<String?>(
+      isTransfer ? null : categoryId,
+    );
+    final toAccountIdVal = Value<String?>(
+      isTransfer ? toAccountId : null,
+    );
+    final jarIdVal = Value<String?>(
+      isTransfer ? null : jarId,
+    );
+
+    final isNewIncome = type == MovementType.income && existingId == null;
+    final newId = isNewIncome ? const Uuid().v4() : null;
 
     if (existingId != null) {
       await _db.updateMovement(
@@ -78,8 +94,8 @@ class MovementService {
         note: noteVal,
         accountId: accountId,
         categoryId: categoryIdVal,
-        toAccountId: const Value<String?>.absent(),
-        jarId: const Value<String?>.absent(),
+        toAccountId: toAccountIdVal,
+        jarId: jarIdVal,
       ));
       await _db.insertMovement(MovementsCompanion.insert(
         amount: roundupAmount,
@@ -102,22 +118,53 @@ class MovementService {
         jarId: Value<String?>(redondeoJarId),
       ));
     } else {
-      await _db.insertMovement(MovementsCompanion.insert(
-        amount: amountCents,
-        type: type,
-        date: date,
-        note: noteVal,
-        accountId: accountId,
-        categoryId: categoryIdVal,
-        toAccountId: toAccountIdVal,
-        jarId: jarIdVal,
-      ));
+      if (isNewIncome && newId != null) {
+        await _db.insertMovement(MovementsCompanion(
+          id: Value(newId),
+          amount: Value(amountCents),
+          type: Value(type),
+          date: Value(date),
+          note: noteVal,
+          accountId: Value(accountId),
+          categoryId: categoryIdVal,
+          toAccountId: toAccountIdVal,
+          jarId: jarIdVal,
+        ));
+      } else {
+        await _db.insertMovement(MovementsCompanion.insert(
+          amount: amountCents,
+          type: type,
+          date: date,
+          note: noteVal,
+          accountId: accountId,
+          categoryId: categoryIdVal,
+          toAccountId: toAccountIdVal,
+          jarId: jarIdVal,
+        ));
+      }
+    }
+
+    if (isNewIncome && newId != null) {
+      final cycleService = CycleService(_db);
+      await cycleService.maybeStartNewCycle(
+        categoryId: categoryId,
+        movementDate: date,
+        movementAmount: amountCents,
+        triggerMovementId: newId,
+      );
     }
 
     return (success: true, message: 'Movimiento guardado');
   }
 
   Future<void> deleteMovement(String id) => _db.deleteMovement(id);
+
+  Future<void> restoreMovement(MovementData movement) async {
+    await _db.into(_db.movements).insert(
+          movement.toCompanion(true),
+          mode: InsertMode.insertOrReplace,
+        );
+  }
 
   Future<String> _ensureRedondeoJar() async {
     final jars = await _db.allJars();

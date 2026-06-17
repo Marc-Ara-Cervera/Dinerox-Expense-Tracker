@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/formatters/currency_formatter.dart';
+import '../../data/models/user_profile.dart';
 import '../../data/services/backup_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../accounts/accounts_list_screen.dart';
 import '../categories/categories_screen.dart';
 import '../settings/feature_toggles_screen.dart';
-import '../upgrade/upgrade_screen.dart';
 import 'about_screen.dart';
 import 'api_key_screen.dart';
 import 'appearance_screen.dart';
+import '../academy/academy_screen.dart';
 import 'notifications_settings_screen.dart';
+import '../settings/cycle_settings_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -20,7 +23,7 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final isPro = ref.watch(isProProvider);
+
 
     return Scaffold(
       appBar: AppBar(
@@ -30,33 +33,6 @@ class ProfileScreen extends ConsumerWidget {
       body: ListView(
         children: [
           const SizedBox(height: 8),
-
-          if (!isPro) ...[
-            _buildSectionHeader(theme, l10n.profile_dineroxPro),
-            _buildListTile(
-              theme,
-              icon: Icons.diamond,
-              title: l10n.profile_unlockPro,
-              subtitle: l10n.profile_unlockPro_subtitle,
-              accentColor: const Color(0xFFD4A017),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const UpgradeScreen()),
-                );
-              },
-            ),
-            const SizedBox(height: 4),
-          ],
-
-          _buildListTile(
-            theme,
-            icon: Icons.restore,
-            title: l10n.profile_restorePurchase,
-            subtitle: l10n.profile_restorePurchase_subtitle,
-            onTap: () => _restorePurchase(context, ref),
-          ),
-
-          const SizedBox(height: 4),
           _buildSectionHeader(theme, l10n.profile_finances),
           _buildListTile(
             theme,
@@ -82,6 +58,37 @@ class ProfileScreen extends ConsumerWidget {
               );
             },
           ),
+          _buildListTile(
+            theme,
+            icon: Icons.work_outline,
+            title: l10n.profile_financialProfile,
+            subtitle: l10n.profile_financialProfile_subtitle,
+            onTap: () => _showFinancialDataDialog(context, ref),
+          ),
+          _buildListTile(
+            theme,
+            icon: Icons.sync_alt,
+            title: l10n.cycle_settings_title,
+            subtitle: l10n.cycle_enable_description,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                    builder: (_) => const CycleSettingsScreen()),
+              );
+            },
+          ),
+          _buildListTile(
+            theme,
+            icon: Icons.school_outlined,
+            title: l10n.profile_academy,
+            subtitle: l10n.profile_academy_subtitle,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                    builder: (_) => const AcademyScreen()),
+              );
+            },
+          ),
 
           const SizedBox(height: 4),
           _buildSectionHeader(theme, l10n.profile_assistant),
@@ -89,9 +96,7 @@ class ProfileScreen extends ConsumerWidget {
             theme,
             icon: Icons.psychology,
             title: l10n.profile_finnyAdvisor,
-            subtitle: isPro
-                ? l10n.profile_finnyAdvisor_pro
-                : l10n.profile_finnyAdvisor_free,
+            subtitle: l10n.profile_finnyAdvisor_pro,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -146,16 +151,8 @@ class ProfileScreen extends ConsumerWidget {
             theme,
             icon: Icons.backup_outlined,
             title: l10n.profile_exportBackup,
-            subtitle: isPro
-                ? l10n.profile_exportBackup_pro
-                : l10n.profile_exportBackup_free,
-            trailingIcon: isPro ? null : Icons.lock,
+            subtitle: l10n.profile_exportBackup_pro,
             onTap: () {
-              if (!isPro) {
-                showProRequiredDialog(context,
-                    featureName: l10n.profile_exportBackup, ref: ref);
-                return;
-              }
               _exportBackup(context);
             },
           ),
@@ -164,7 +161,7 @@ class ProfileScreen extends ConsumerWidget {
             icon: Icons.restore_outlined,
             title: l10n.profile_importBackup,
             subtitle: l10n.profile_importBackup_subtitle,
-            onTap: () => _importBackup(context),
+            onTap: () => _importBackup(context, ref),
           ),
 
           const SizedBox(height: 4),
@@ -266,23 +263,138 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
   }
-}
 
-Future<void> _restorePurchase(BuildContext context, WidgetRef ref) async {
-  final service = ref.read(proLicenseServiceProvider);
-  final result = await service.restorePurchases();
-  if (!context.mounted) return;
-  if (result.success) {
-    ref.read(settingsVersionProvider.notifier).state++;
+  void _showFinancialDataDialog(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    
+    UserProfile? profile = ref.read(userProfileProvider);
+    profile ??= await ref.read(profileServiceProvider).load();
+    
+    final currentProfile = profile ?? UserProfile(
+      name: l10n.profile_user_fallback,
+      occupation: '',
+      personality: 'calido',
+      createdAt: DateTime.now(),
+    );
+
+    final initialSalary = currentProfile.monthlySalaryNetCents != null
+        ? (currentProfile.monthlySalaryNetCents! / 100.0).toStringAsFixed(2)
+        : '';
+    final initialHours = currentProfile.workingHoursPerMonth != null
+        ? currentProfile.workingHoursPerMonth.toString()
+        : '160';
+
+    final salaryController = TextEditingController(text: initialSalary);
+    final hoursController = TextEditingController(text: initialHours);
+    final formKey = GlobalKey<FormState>();
+
+    final settings = ref.read(settingsStateProvider);
+    final currency = settings.currency;
+    final IconData currencyIcon;
+    if (currency == 'USD') {
+      currencyIcon = Icons.attach_money;
+    } else if (currency == 'GBP') {
+      currencyIcon = Icons.currency_pound;
+    } else {
+      currencyIcon = Icons.euro;
+    }
+
+    if (!context.mounted) return;
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(l10n.profile_financialProfile_dialogTitle),
+          content: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  controller: salaryController,
+                  decoration: InputDecoration(
+                    labelText: l10n.profile_financialProfile_salaryLabel,
+                    hintText: l10n.profile_financialProfile_salaryHint,
+                    prefixIcon: Icon(currencyIcon),
+                  ),
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) return null;
+                    final cents = parseToCents(value.trim());
+                    if (cents == null || cents < 0) {
+                      return l10n.profile_financialProfile_invalidSalary;
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: hoursController,
+                  decoration: InputDecoration(
+                    labelText: l10n.profile_financialProfile_hoursLabel,
+                    hintText: l10n.profile_financialProfile_hoursHint,
+                    prefixIcon: const Icon(Icons.access_time),
+                  ),
+                  keyboardType: TextInputType.number,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) return null;
+                    final hours = int.tryParse(value.trim());
+                    if (hours == null || hours < 1 || hours > 730) {
+                      return l10n.profile_financialProfile_invalidHours;
+                    }
+                    return null;
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              onPressed: () async {
+                if (formKey.currentState?.validate() ?? false) {
+                  final salaryStr = salaryController.text.trim();
+                  final hoursStr = hoursController.text.trim();
+
+                  final salaryCents = salaryStr.isNotEmpty ? parseToCents(salaryStr) : null;
+                  final workingHours = hoursStr.isNotEmpty ? int.tryParse(hoursStr) : null;
+
+                  final updatedProfile = UserProfile(
+                    name: currentProfile.name,
+                    occupation: currentProfile.occupation,
+                    monthlyIncomeCents: currentProfile.monthlyIncomeCents,
+                    personality: currentProfile.personality,
+                    financialGoal: currentProfile.financialGoal,
+                    financialConcern: currentProfile.financialConcern,
+                    createdAt: currentProfile.createdAt,
+                    monthlySalaryNetCents: salaryCents,
+                    workingHoursPerMonth: workingHours,
+                    distribNeeds: currentProfile.distribNeeds,
+                    distribWants: currentProfile.distribWants,
+                    distribSavings: currentProfile.distribSavings,
+                    lastReflectionDate: currentProfile.lastReflectionDate,
+                    lastTipId: currentProfile.lastTipId,
+                  );
+
+                  await ref.read(profileServiceProvider).save(updatedProfile);
+                  ref.read(userProfileProvider.notifier).state = updatedProfile;
+
+                  if (context.mounted) {
+                    Navigator.pop(context);
+                  }
+                }
+              },
+              child: Text(l10n.common_save),
+            ),
+          ],
+        );
+      },
+    );
   }
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(result.message),
-      backgroundColor: result.success ? Colors.green.shade600 : Colors.orange.shade600,
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-    ),
-  );
 }
 
 Future<void> _exportBackup(BuildContext context) async {
@@ -317,7 +429,7 @@ Future<void> _exportBackup(BuildContext context) async {
   }
 }
 
-Future<void> _importBackup(BuildContext context) async {
+Future<void> _importBackup(BuildContext context, WidgetRef ref) async {
   final l10n = AppLocalizations.of(context);
   final confirm = await showDialog<bool>(
     context: context,
@@ -341,10 +453,24 @@ Future<void> _importBackup(BuildContext context) async {
 
   try {
     final service = BackupService();
-    final success = await service.importFromFile();
+    final success = await service.importFromFile(
+      onBeforeReplace: () async {
+        await ref.read(databaseProvider).close();
+      },
+    );
     if (!context.mounted) return;
 
     if (success) {
+      ref.invalidate(databaseProvider);
+      ref.read(movementsVersionProvider.notifier).state++;
+      ref.read(settingsVersionProvider.notifier).state++;
+
+      final newDb = ref.read(databaseProvider);
+      final newSettings = await newDb.ensureSettings();
+      ref.read(settingsStateProvider.notifier).forceRefresh(newSettings);
+
+      if (!context.mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.snackbar_backupRestored),

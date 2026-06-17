@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
@@ -23,6 +24,7 @@ part 'database.g.dart';
   Budgets,
   RecurringMovements,
   Debts,
+  FinancialCycles,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
@@ -30,7 +32,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 12;
  
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,6 +71,22 @@ class AppDatabase extends _$AppDatabase {
           if (from < 8) {
             await m.addColumn(movements, movements.toJarId);
           }
+          if (from < 9) {
+            await m.addColumn(settings, settings.seenCoachMarks);
+          }
+          if (from < 10) {
+            await m.addColumn(categories, categories.budgetGroup);
+          }
+          if (from < 11) {
+            await m.addColumn(settings, settings.showDashboardTip);
+            await m.addColumn(settings, settings.enableTools);
+          }
+          if (from < 12) {
+            await m.createTable(financialCycles);
+            await m.addColumn(settings, settings.cycleEnabled);
+            await m.addColumn(settings, settings.cycleCooldownDays);
+            await m.addColumn(settings, settings.salaryCategoryId);
+          }
         },
       );
 
@@ -90,6 +108,16 @@ class AppDatabase extends _$AppDatabase {
   Future<int> deleteAccount(String id) =>
       (delete(accounts)..where((t) => t.id.equals(id))).go();
 
+  Future<void> deleteAccountAndMovements(String id) => transaction(() async {
+        await (delete(recurringMovements)
+              ..where((m) => m.accountId.equals(id) | m.toAccountId.equals(id)))
+            .go();
+        await (delete(movements)
+              ..where((m) => m.accountId.equals(id) | m.toAccountId.equals(id)))
+            .go();
+        await deleteAccount(id);
+      });
+
   // ---------------------------------------------------------------------------
   // Jars
   // ---------------------------------------------------------------------------
@@ -107,21 +135,24 @@ class AppDatabase extends _$AppDatabase {
       (delete(jars)..where((t) => t.id.equals(id))).go();
 
   Future<int> jarBalance(String jarId) async {
-    final moves = await (select(movements)
-          ..where((m) => m.jarId.equals(jarId) | m.toJarId.equals(jarId)))
-        .get();
-    int balance = 0;
-    for (final m in moves) {
-      if (m.type == MovementType.income && m.jarId == jarId) {
-        balance += m.amount;
-      } else if (m.type == MovementType.expense && m.jarId == jarId) {
-        balance -= m.amount;
-      } else if (m.type == MovementType.transfer) {
-        if (m.jarId == jarId) balance -= m.amount;
-        if (m.toJarId == jarId) balance += m.amount;
-      }
-    }
-    return balance;
+    final query = customSelect(
+      'SELECT COALESCE(SUM(CASE '
+      '  WHEN type = 1 AND jar_id = ? THEN amount '
+      '  WHEN type = 0 AND jar_id = ? THEN -amount '
+      '  WHEN type = 2 AND jar_id = ? THEN -amount '
+      '  WHEN type = 2 AND to_jar_id = ? THEN amount '
+      '  ELSE 0 END), 0) AS val FROM movements WHERE jar_id = ? OR to_jar_id = ?',
+      variables: [
+        Variable.withString(jarId),
+        Variable.withString(jarId),
+        Variable.withString(jarId),
+        Variable.withString(jarId),
+        Variable.withString(jarId),
+        Variable.withString(jarId),
+      ],
+    );
+    final row = await query.getSingle();
+    return row.read<int>('val');
   }
 
   Future<List<MovementData>> movementsForJar(String jarId) {
@@ -136,32 +167,21 @@ class AppDatabase extends _$AppDatabase {
 
   Future<int> availableBalance() async {
     final total = await totalBalance();
-    final jarList = await allJars();
-    final excludedIds = jarList
-        .where((j) => j.excludeFromAvailable && !j.archived)
-        .map((j) => j.id)
-        .toList();
-    if (excludedIds.isEmpty) return total;
-
-    final moves = await (select(movements)
-          ..where((m) => m.jarId.isIn(excludedIds) | m.toJarId.isIn(excludedIds)))
-        .get();
-
-    int excludedSum = 0;
-    for (final m in moves) {
-      if (m.type == MovementType.income && m.jarId != null && excludedIds.contains(m.jarId)) {
-        excludedSum += m.amount;
-      } else if (m.type == MovementType.expense && m.jarId != null && excludedIds.contains(m.jarId)) {
-        excludedSum -= m.amount;
-      } else if (m.type == MovementType.transfer) {
-        if (m.jarId != null && excludedIds.contains(m.jarId)) {
-          excludedSum -= m.amount;
-        }
-        if (m.toJarId != null && excludedIds.contains(m.toJarId)) {
-          excludedSum += m.amount;
-        }
-      }
-    }
+    final query = customSelect(
+      'SELECT COALESCE(SUM(COALESCE(('
+      '  SELECT SUM(CASE '
+      '    WHEN type = 1 AND jar_id = j.id THEN amount '
+      '    WHEN type = 0 AND jar_id = j.id THEN -amount '
+      '    WHEN type = 2 AND jar_id = j.id THEN -amount '
+      '    WHEN type = 2 AND to_jar_id = j.id THEN amount '
+      '    ELSE 0 END) '
+      '  FROM movements WHERE jar_id = j.id OR to_jar_id = j.id'
+      '), 0)), 0) as val '
+      'FROM jars j '
+      'WHERE j.exclude_from_available = 1 AND j.archived = 0'
+    );
+    final row = await query.getSingle();
+    final excludedSum = row.read<int>('val');
     return total - excludedSum;
   }
 
@@ -205,25 +225,27 @@ class AppDatabase extends _$AppDatabase {
     final account = await accountById(accountId);
     if (account == null) return 0;
 
-    final allMoves = await (select(movements)
-          ..where((m) =>
-              m.accountId.equals(accountId) | m.toAccountId.equals(accountId)))
-        .get();
-
-    int balance = account.initialBalance;
-    for (final m in allMoves) {
-      if (m.type == MovementType.income && m.accountId == accountId) {
-        balance += m.amount;
-      } else if (m.type == MovementType.expense && m.accountId == accountId) {
-        balance -= m.amount;
-      } else if (m.type == MovementType.transfer) {
-        if (m.toAccountId != null) {
-          if (m.accountId == accountId) balance -= m.amount;
-          if (m.toAccountId == accountId) balance += m.amount;
-        }
-      }
-    }
-    return balance;
+    final query = customSelect(
+      'SELECT COALESCE(SUM(CASE '
+      '  WHEN type = 1 AND account_id = ? THEN amount '
+      '  WHEN type = 0 AND account_id = ? THEN -amount '
+      '  WHEN type = 2 AND account_id = ? AND to_account_id IS NOT NULL THEN -amount '
+      '  WHEN type = 2 AND to_account_id = ? THEN amount '
+      '  WHEN type = 3 AND account_id = ? THEN amount '
+      '  ELSE 0 END), 0) AS val FROM movements WHERE account_id = ? OR to_account_id = ?',
+      variables: [
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+      ],
+    );
+    final row = await query.getSingle();
+    final movementsSum = row.read<int>('val');
+    return account.initialBalance + movementsSum;
   }
 
   Future<List<MovementData>> lastMovements(int limit) {
@@ -270,36 +292,26 @@ class AppDatabase extends _$AppDatabase {
       int year, int month) async {
     final start = DateTime(year, month, 1);
     final end = DateTime(year, month + 1, 1);
-
-    final moves = await (select(movements)
-          ..where((m) =>
-              m.date.isBiggerOrEqualValue(start) &
-              m.date.isSmallerThanValue(end)))
-        .get();
-
-    int income = 0;
-    int expense = 0;
-    for (final m in moves) {
-      if (m.categoryId == null) continue; // skip reclassification movements
-      if (m.type == MovementType.income) income += m.amount;
-      if (m.type == MovementType.expense) expense += m.amount;
-    }
-    return (income: income, expense: expense);
+    return cashFlowForDateRange(start, end);
   }
 
   Future<int> totalBalance() async {
-    final accs = await allAccounts();
-    if (accs.isEmpty) return 0;
-
-    final moves = await select(movements).get();
-    int total = accs.fold(0, (sum, a) => sum + a.initialBalance);
-
-    for (final m in moves) {
-      if (m.type == MovementType.income) {
-        total += m.amount;
-      } else if (m.type == MovementType.expense) {
-        total -= m.amount;
-      }
+    final query = customSelect(
+      'SELECT a.initial_balance, '
+      '  (SELECT COALESCE(SUM(CASE '
+      '     WHEN type = 1 AND account_id = a.id THEN amount '
+      '     WHEN type = 0 AND account_id = a.id THEN -amount '
+      '     WHEN type = 2 AND account_id = a.id AND to_account_id IS NOT NULL THEN -amount '
+      '     WHEN type = 2 AND to_account_id = a.id THEN amount '
+      '     WHEN type = 3 AND account_id = a.id THEN amount '
+      '     ELSE 0 '
+      '   END), 0) FROM movements WHERE account_id = a.id OR to_account_id = a.id) as movements_sum '
+      'FROM accounts a'
+    );
+    final rows = await query.get();
+    int total = 0;
+    for (final row in rows) {
+      total += row.read<int>('initial_balance') + row.read<int>('movements_sum');
     }
     return total;
   }
@@ -308,33 +320,48 @@ class AppDatabase extends _$AppDatabase {
     final account = await accountById(accountId);
     if (account == null) return 0;
 
-    final allMoves = await (select(movements)
-          ..where((m) => (m.accountId.equals(accountId) |
-                  m.toAccountId.equals(accountId)) &
-              m.date.isSmallerThanValue(cutoff)))
-        .get();
-
-    int balance = account.initialBalance;
-    for (final m in allMoves) {
-      if (m.type == MovementType.income && m.accountId == accountId) {
-        balance += m.amount;
-      } else if (m.type == MovementType.expense && m.accountId == accountId) {
-        balance -= m.amount;
-      } else if (m.type == MovementType.transfer) {
-        if (m.toAccountId != null) {
-          if (m.accountId == accountId) balance -= m.amount;
-          if (m.toAccountId == accountId) balance += m.amount;
-        }
-      }
-    }
-    return balance;
+    final query = customSelect(
+      'SELECT COALESCE(SUM(CASE '
+      '  WHEN type = 1 AND account_id = ? THEN amount '
+      '  WHEN type = 0 AND account_id = ? THEN -amount '
+      '  WHEN type = 2 AND account_id = ? AND to_account_id IS NOT NULL THEN -amount '
+      '  WHEN type = 2 AND to_account_id = ? THEN amount '
+      '  WHEN type = 3 AND account_id = ? THEN amount '
+      '  ELSE 0 END), 0) AS val FROM movements WHERE (account_id = ? OR to_account_id = ?) AND date < ?',
+      variables: [
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withString(accountId),
+        Variable.withDateTime(cutoff),
+      ],
+    );
+    final row = await query.getSingle();
+    final movementsSum = row.read<int>('val');
+    return account.initialBalance + movementsSum;
   }
 
   Future<int> totalBalanceAt(DateTime cutoff) async {
-    final accounts = await allAccounts();
+    final query = customSelect(
+      'SELECT a.initial_balance, '
+      '  (SELECT COALESCE(SUM(CASE '
+      '     WHEN type = 1 AND account_id = a.id THEN amount '
+      '     WHEN type = 0 AND account_id = a.id THEN -amount '
+      '     WHEN type = 2 AND account_id = a.id AND to_account_id IS NOT NULL THEN -amount '
+      '     WHEN type = 2 AND to_account_id = a.id THEN amount '
+      '     WHEN type = 3 AND account_id = a.id THEN amount '
+      '     ELSE 0 '
+      '   END), 0) FROM movements WHERE (account_id = a.id OR to_account_id = a.id) AND date < ?) as movements_sum '
+      'FROM accounts a',
+      variables: [Variable.withDateTime(cutoff)],
+    );
+    final rows = await query.get();
     int total = 0;
-    for (final a in accounts) {
-      total += await accountBalanceAt(a.id, cutoff);
+    for (final row in rows) {
+      total += row.read<int>('initial_balance') + row.read<int>('movements_sum');
     }
     return total;
   }
@@ -376,20 +403,53 @@ class AppDatabase extends _$AppDatabase {
       into(settings).insert(entry);
 
   Future<void> updateSettings(SettingsCompanion entry) async {
-    await (update(settings)..where((s) => s.currency.equals('EUR')))
-        .write(entry);
+    // Settings es una tabla de fila única. Actualizamos sin WHERE para evitar
+    // dependencias frágiles en campos opcionales como currency.
+    // ensureSettings garantiza que siempre existe exactamente una fila.
+    await ensureSettings();
+    await update(settings).write(entry);
   }
 
   Future<SettingsData> ensureSettings() async {
-    final existing = await currentSettings();
-    if (existing != null) return existing;
+    return transaction(() async {
+      final existing = await currentSettings();
+      if (existing != null) return existing;
 
-    await insertSettings(
-      SettingsCompanion.insert(
-        firstLaunchAt: Value(DateTime.now()),
+      await into(settings).insert(
+        SettingsCompanion.insert(
+          firstLaunchAt: Value(DateTime.now()),
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+
+      final reloaded = await currentSettings();
+      if (reloaded != null) return reloaded;
+      throw StateError('Failed to initialize settings');
+    });
+  }
+
+  Future<bool> isCoachMarkSeen(String id) async {
+    final s = await ensureSettings();
+    try {
+      final map = Map<String, dynamic>.from(jsonDecode(s.seenCoachMarks));
+      return map[id] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> markCoachMarkSeen(String id) async {
+    final s = await ensureSettings();
+    Map<String, dynamic> map = {};
+    try {
+      map = Map<String, dynamic>.from(jsonDecode(s.seenCoachMarks));
+    } catch (_) {}
+    map[id] = true;
+    await updateSettings(
+      SettingsCompanion(
+        seenCoachMarks: Value(jsonEncode(map)),
       ),
     );
-    return (await currentSettings())!;
   }
 
   // ---------------------------------------------------------------------------
@@ -415,21 +475,32 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<DateTime>> unreviewedDates() async {
-    final moves = await allMovements();
-    final reviews = await allDayReviews();
-
-    final daysWithMovements = <DateTime>{};
     final today = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
-    for (final m in moves) {
-      final d = DateTime(m.date.year, m.date.month, m.date.day);
-      if (d != today) {
-        daysWithMovements.add(d);
+
+    final movementDatesQuery = selectOnly(movements, distinct: true)
+      ..addColumns([movements.date])
+      ..where(movements.categoryId.isNotNull());
+
+    final movementRows = await movementDatesQuery.get();
+    final daysWithMovements = <DateTime>{};
+    for (final row in movementRows) {
+      final date = row.read(movements.date);
+      if (date != null) {
+        final dayOnly = DateTime(date.year, date.month, date.day);
+        if (dayOnly.isBefore(today)) {
+          daysWithMovements.add(dayOnly);
+        }
       }
     }
 
+    final reviewsQuery = selectOnly(dayReviews)..addColumns([dayReviews.date]);
+    final reviewRows = await reviewsQuery.get();
     final reviewedDays = <DateTime>{};
-    for (final r in reviews) {
-      reviewedDays.add(DateTime(r.date.year, r.date.month, r.date.day));
+    for (final row in reviewRows) {
+      final date = row.read(dayReviews.date);
+      if (date != null) {
+        reviewedDays.add(DateTime(date.year, date.month, date.day));
+      }
     }
 
     final unreviewed = daysWithMovements.difference(reviewedDays).toList();
@@ -459,18 +530,7 @@ class AppDatabase extends _$AppDatabase {
       int month) async {
     final start = DateTime(year, month, 1);
     final end = DateTime(year, month + 1, 1);
-    final moves = await (select(movements)
-          ..where((m) =>
-              m.categoryId.equals(categoryId) &
-              m.date.isBiggerOrEqualValue(start) &
-              m.date.isSmallerThanValue(end) &
-              m.type.equals(MovementType.expense.index)))
-        .get();
-    int total = 0;
-    for (final m in moves) {
-      total += m.amount;
-    }
-    return total;
+    return spendingForCategoryInRange(categoryId, start, end);
   }
 
   // ---------------------------------------------------------------------------
@@ -510,14 +570,13 @@ class AppDatabase extends _$AppDatabase {
       (delete(debts)..where((t) => t.id.equals(id))).go();
 
   Future<int> debtPaid(String debtId) async {
-    final moves = await (select(movements)
-          ..where((m) => m.debtId.equals(debtId) & m.type.equals(MovementType.expense.index)))
-        .get();
-    int paid = 0;
-    for (final m in moves) {
-      paid += m.amount;
-    }
-    return paid;
+    final amountSum = movements.amount.sum();
+    final query = selectOnly(movements)
+      ..addColumns([amountSum])
+      ..where(movements.debtId.equals(debtId) &
+          movements.type.equals(MovementType.expense.index));
+    final row = await query.getSingle();
+    return row.read(amountSum) ?? 0;
   }
 
   Future<List<MovementData>> movementsForDebt(String debtId) {
@@ -528,6 +587,88 @@ class AppDatabase extends _$AppDatabase {
         (t) => OrderingTerm.desc(t.createdAt),
       ]);
     return query.get();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Financial Cycles
+  // ---------------------------------------------------------------------------
+
+  Future<FinancialCycleData?> getCurrentCycle() {
+    final query = select(financialCycles)..where((t) => t.endDate.isNull());
+    return query.getSingleOrNull();
+  }
+
+  Future<List<FinancialCycleData>> getAllCycles() {
+    final query = select(financialCycles)..orderBy([(t) => OrderingTerm.desc(t.startDate)]);
+    return query.get();
+  }
+
+  Future<void> startNewCycle({
+    required String id,
+    required DateTime startDate,
+    String? triggerMovementId,
+    int? triggerAmount,
+  }) async {
+    await transaction(() async {
+      final active = await getCurrentCycle();
+      if (active != null) {
+        await (update(financialCycles)..where((t) => t.id.equals(active.id))).write(
+          FinancialCyclesCompanion(
+            endDate: Value(startDate),
+          ),
+        );
+      }
+      await into(financialCycles).insert(
+        FinancialCyclesCompanion.insert(
+          id: Value(id),
+          startDate: startDate,
+          triggerMovementId: Value(triggerMovementId),
+          triggerAmount: Value(triggerAmount),
+        ),
+      );
+    });
+  }
+
+  Future<void> closeCurrentCycle(DateTime endDate) async {
+    final active = await getCurrentCycle();
+    if (active != null) {
+      await (update(financialCycles)..where((t) => t.id.equals(active.id))).write(
+        FinancialCyclesCompanion(
+          endDate: Value(endDate),
+        ),
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Generalized Range Queries
+  // ---------------------------------------------------------------------------
+
+  Future<({int income, int expense})> cashFlowForDateRange(DateTime from, DateTime to) async {
+    final moves = await (select(movements)
+      ..where((m) => m.date.isBiggerOrEqualValue(from) & m.date.isSmallerThanValue(to)))
+      .get();
+
+    int income = 0;
+    int expense = 0;
+    for (final m in moves) {
+      if (m.categoryId == null) continue; // skip reclassification movements
+      if (m.type == MovementType.income) income += m.amount;
+      if (m.type == MovementType.expense) expense += m.amount;
+    }
+    return (income: income, expense: expense);
+  }
+
+  Future<int> spendingForCategoryInRange(String categoryId, DateTime from, DateTime to) async {
+    final amountSum = movements.amount.sum();
+    final query = selectOnly(movements)
+      ..addColumns([amountSum])
+      ..where(movements.categoryId.equals(categoryId) &
+          movements.date.isBiggerOrEqualValue(from) &
+          movements.date.isSmallerThanValue(to) &
+          movements.type.equals(MovementType.expense.index));
+    final row = await query.getSingle();
+    return row.read(amountSum) ?? 0;
   }
 
   // ---------------------------------------------------------------------------

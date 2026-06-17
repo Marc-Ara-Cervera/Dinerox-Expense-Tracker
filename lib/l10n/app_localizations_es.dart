@@ -47,6 +47,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get common_skip => 'Saltar';
+
+  @override
   String get shell_tab_home => 'Inicio';
 
   @override
@@ -901,17 +904,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get account_choose_icon => 'Elige un icono';
 
   @override
-  String get account_archive_button => 'Archivar cuenta';
+  String get account_archive_button => 'Eliminar cuenta';
 
   @override
-  String get account_archive_dialog_title => 'Archivar cuenta';
+  String get account_archive_dialog_title => 'Eliminar cuenta';
 
   @override
   String get account_archive_dialog_body =>
-      'La cuenta se ocultará pero sus movimientos se conservarán. Podrás reactivarla más adelante.';
+      'Se eliminará la cuenta y TODOS sus movimientos y traspasos de forma permanente. Esta acción no se puede deshacer.';
 
   @override
-  String get account_archived_chip => 'Archivada';
+  String get account_archived_chip => 'Eliminada';
 
   @override
   String get accounts_list_title => 'Mis Cuentas';
@@ -924,10 +927,42 @@ class AppLocalizationsEs extends AppLocalizations {
       'Crea tu primera cuenta para empezar';
 
   @override
-  String get accounts_list_archived_header => 'Archivadas';
+  String get accounts_list_archived_header => 'Eliminadas';
 
   @override
   String get account_picker_title => 'Seleccionar cuenta';
+
+  @override
+  String get account_balance_current => 'Saldo actual en la app';
+
+  @override
+  String get account_reconcile_button => 'Cuadrar saldo';
+
+  @override
+  String get account_reconcile_dialog_title => 'Cuadrar saldo';
+
+  @override
+  String get account_reconcile_dialog_body =>
+      'Introduce el saldo real de esta cuenta. Se creará un movimiento de cuadre automático para ajustar la diferencia.';
+
+  @override
+  String get account_reconcile_target_label => 'Saldo real (en tu banco)';
+
+  @override
+  String get account_reconcile_success => 'Saldo cuadrado correctamente';
+
+  @override
+  String get movement_type_adjustment => 'Cuadre';
+
+  @override
+  String get filter_type_adjustment => 'Cuadre';
+
+  @override
+  String get movement_adjustment_note => 'Ajuste de saldo';
+
+  @override
+  String get movement_adjustment_edit_disabled =>
+      'Los movimientos de cuadre no se pueden editar. Si necesitas corregir el saldo, elimina este ajuste y realiza uno nuevo desde la pantalla de la cuenta.';
 
   @override
   String get jar_new_title => 'Nueva Hucha';
@@ -1466,6 +1501,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profile_aboutDinerox_subtitle => 'Versión, créditos y privacidad';
 
   @override
+  String get profile_academy => 'Academia Dinerox';
+
+  @override
+  String get profile_academy_subtitle =>
+      'Aprende finanzas personales, mitos y podcasts';
+
+  @override
   String get profile_importDialog_title => 'Importar backup';
 
   @override
@@ -1542,13 +1584,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cierra el día para confirmar que todo está correcto';
 
   @override
+  String get notifications_permission_required =>
+      'Se requiere permiso de notificación para activar los recordatorios diarios.';
+
+  @override
+  String get notifications_schedule_error =>
+      'Error al programar el recordatorio.';
+
+  @override
+  String get notifications_reschedule_error =>
+      'Error al reprogramar el recordatorio.';
+
+  @override
   String get about_title => 'Acerca de';
 
   @override
   String get about_appName => 'Dinerox';
 
   @override
-  String get about_version => 'v1.1.4';
+  String get about_version => 'v1.2.5';
 
   @override
   String get about_tagline =>
@@ -1953,7 +2007,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get upgrade_tagline => 'Paga una vez. Usa para siempre.';
 
   @override
-  String get upgrade_price => '4,99 €';
+  String get upgrade_price => '9,99 €';
 
   @override
   String get upgrade_oneTime => 'Pago único';
@@ -2020,6 +2074,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get upgrade_feature_csvDesc => 'Lleva tus datos donde quieras';
 
   @override
+  String get upgrade_feature_podcasts => 'Podcasts Exclusivos';
+
+  @override
+  String get upgrade_feature_podcastsDesc =>
+      'Escucha audio-artículos sobre inversión, inflación y mentalidad financiera';
+
+  @override
+  String get upgrade_feature_tools => 'Simuladores Avanzados';
+
+  @override
+  String get upgrade_feature_toolsDesc =>
+      'Interés compuesto, Inflación y simulador de ahorro extra';
+
+  @override
   String get upgrade_alwaysFree => 'Lo que siempre tendrás';
 
   @override
@@ -2042,7 +2110,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get upgrade_free_nightReviewDesc => 'En ambas versiones';
 
   @override
-  String get upgrade_buyButton => 'Desbloquear Pro por 4,99 €';
+  String get upgrade_buyButton => 'Desbloquear Pro por 9,99 €';
 
   @override
   String get upgrade_processing => 'Procesando...';
@@ -2055,7 +2123,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta funcionalidad es exclusiva de Dinerox Pro.';
 
   @override
-  String get upgrade_dialog_priceNote => 'Pago único de 4,99 €. Para siempre.';
+  String get upgrade_dialog_priceNote => 'Pago único de 9,99 €. Para siempre.';
 
   @override
   String get upgrade_dialog_unlock => 'Desbloquear Pro';
@@ -2160,4 +2228,421 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutorial_finish => '¡Empezar!';
+
+  @override
+  String get onboarding_restore_title => '¿Tienes una copia de seguridad?';
+
+  @override
+  String get onboarding_restore_subtitle =>
+      'Si ya has usado Dinerox y tienes una copia de seguridad (.db), puedes restaurarla aquí para recuperar todos tus datos.';
+
+  @override
+  String get onboarding_restore_button => 'Restaurar copia de seguridad';
+
+  @override
+  String get onboarding_restore_skip => 'Empezar de cero';
+
+  @override
+  String get onboarding_restore_success => 'Backup restaurado correctamente';
+
+  @override
+  String get onboarding_t1_title =>
+      '¿Sabes exactamente en qué gastas tu dinero cada mes?';
+
+  @override
+  String get onboarding_t1_p1 => 'La mayoría de la gente no lo sabe.';
+
+  @override
+  String get onboarding_t1_p2 =>
+      'Y eso les cuesta cientos de euros al año sin darse cuenta.';
+
+  @override
+  String get onboarding_t1_p3 => 'Dinerox te ayuda a cambiar eso.';
+
+  @override
+  String get onboarding_t1_button => 'Descubre cómo →';
+
+  @override
+  String get onboarding_t2_title => '¿Por qué no conectamos tu banco?';
+
+  @override
+  String get onboarding_t2_bullet_intro =>
+      'Cuando metes cada gasto a mano, algo cambia en tu mente:';
+
+  @override
+  String get onboarding_t2_bullet1 =>
+      'Te haces consciente de cada euro que gastas.';
+
+  @override
+  String get onboarding_t2_bullet2 =>
+      'Piensas dos veces antes de gastar por impulso.';
+
+  @override
+  String get onboarding_t2_bullet3 => 'Sabes exactamente dónde va tu dinero.';
+
+  @override
+  String get onboarding_t2_bullet_outro =>
+      'Otras aplicaciones premium de finanzas funcionan exactamente así. Y funciona.';
+
+  @override
+  String get onboarding_t3_title => 'Tu dinero tiene dos caras';
+
+  @override
+  String get onboarding_t3_where_title => 'DÓNDE ESTÁ (Cuentas)';
+
+  @override
+  String get onboarding_t3_where_desc =>
+      'Es la ubicación física de tu dinero: tu banco, tu cartera o efectivo.';
+
+  @override
+  String get onboarding_t3_why_title => 'PARA QUÉ ES (Huchas)';
+
+  @override
+  String get onboarding_t3_why_desc =>
+      'Es el propósito de ese dinero: vacaciones, fondo de emergencia o disponible.';
+
+  @override
+  String get onboarding_t3_outro =>
+      'Los totales de Cuentas y Huchas SIEMPRE coinciden. Mismo dinero, dos puntos de vista.';
+
+  @override
+  String get onboarding_t4_title => 'Veamos cómo funciona';
+
+  @override
+  String get onboarding_t4_desc =>
+      'Imagina que tienes 1.500 € en tu cuenta y compras un café. Toca el botón para registrarlo:';
+
+  @override
+  String get onboarding_t4_btn_register => 'Registrar un café de 2,00 €';
+
+  @override
+  String get onboarding_t4_success =>
+      '¡Así de fácil! Tu saldo disponible baja a 1.498,00 € y se crea el gasto al instante.';
+
+  @override
+  String get onboarding_t5_intro_finny =>
+      '¡Hola! Soy Finny, tu asesor. ¿Dónde tienes tu dinero principal? Puede ser tu banco principal, una tarjeta o efectivo.';
+
+  @override
+  String get onboarding_t5_balance_tip =>
+      '💡 No tiene que ser exacto al céntimo. Podrás ajustarlo más tarde en cualquier momento.';
+
+  @override
+  String get onboarding_t5_btn_create => 'Crear cuenta y continuar →';
+
+  @override
+  String get onboarding_t6_title => 'El secreto de Dinerox: El ritual';
+
+  @override
+  String get onboarding_t6_desc =>
+      'Cada noche a las 21:00, te enviaré una notificación breve para repasar el día.';
+
+  @override
+  String get onboarding_t6_p1 =>
+      'Te llevará menos de 30 segundos verificar tus gastos.';
+
+  @override
+  String get onboarding_t6_p2 =>
+      'Este ritual diario es lo que realmente crea el hábito y cambia tu salud financiera.';
+
+  @override
+  String get onboarding_t6_notif_title => 'Revisión nocturna 🌙';
+
+  @override
+  String get onboarding_t6_notif_body =>
+      'Buenas noches. ¿Repasamos el día de hoy?';
+
+  @override
+  String get onboarding_t7_title => 'Y eso es solo el principio...';
+
+  @override
+  String get onboarding_t7_jars_title => '🏦 Huchas mentales';
+
+  @override
+  String get onboarding_t7_jars_desc =>
+      'Reserva dinero para tus metas sin moverlo de tu banco.';
+
+  @override
+  String get onboarding_t7_stats_title => '📊 Estadísticas (PRO)';
+
+  @override
+  String get onboarding_t7_stats_desc =>
+      'Gráficos detallados de evolución y reparto por categoría.';
+
+  @override
+  String get onboarding_t7_budgets_title => '💰 Presupuestos (PRO)';
+
+  @override
+  String get onboarding_t7_budgets_desc =>
+      'Establece límites de gasto mensuales por categoría.';
+
+  @override
+  String get onboarding_t7_finny_title => '🤖 Asesor IA Finny (PRO)';
+
+  @override
+  String get onboarding_t7_finny_desc =>
+      'Tu propio coach financiero disponible 24/7.';
+
+  @override
+  String get onboarding_t7_recurring_title => '🔄 Recurrentes y Deudas (PRO)';
+
+  @override
+  String get onboarding_t7_recurring_desc =>
+      'Automatiza nóminas, facturas y controla préstamos.';
+
+  @override
+  String get onboarding_t8_restore_purchase =>
+      '¿Ya compraste la versión Pro? Restaurar compra';
+
+  @override
+  String get onboarding_t8_skip_btn => 'Continuar gratis';
+
+  @override
+  String get onboarding_t9_title => '¡Ya estás listo!';
+
+  @override
+  String get onboarding_t9_subtitle => 'Tus primeros pasos para triunfar:';
+
+  @override
+  String get onboarding_t9_step1 => '1️⃣ Registra los gastos que hagas hoy.';
+
+  @override
+  String get onboarding_t9_step2 =>
+      '2️⃣ Esta noche, abre la notificación y revisa el día.';
+
+  @override
+  String get onboarding_t9_step3 =>
+      '3️⃣ En unos días, crea tu primera Hucha para una meta.';
+
+  @override
+  String get onboarding_t9_tip =>
+      '💡 Los primeros 7 días son clave. Si mantienes el registro una semana, habrás creado el hábito para siempre.';
+
+  @override
+  String get onboarding_t9_finish => 'Empezar a usar Dinerox →';
+
+  @override
+  String get tutorial_spotlight_step0_title => '¡Bienvenido a Dinerox!';
+
+  @override
+  String get tutorial_spotlight_step0_desc =>
+      'Tu cuenta está lista. Te enseño cómo funciona la aplicación en 30 segundos.';
+
+  @override
+  String get tutorial_spotlight_step1_title => 'Saldo disponible';
+
+  @override
+  String get tutorial_spotlight_step1_desc =>
+      'Este es tu saldo disponible real. Se actualiza automáticamente con cada ingreso o gasto.';
+
+  @override
+  String get tutorial_spotlight_step2_title => 'Tus planes';
+
+  @override
+  String get tutorial_spotlight_step2_desc =>
+      'Aquí se gestionan tus Huchas (metas de ahorro), tus Deudas y Presupuestos.';
+
+  @override
+  String get tutorial_spotlight_step3_title => 'Registrar movimientos';
+
+  @override
+  String get tutorial_spotlight_step3_desc =>
+      'Toca el botón \'+\' para registrar un gasto, ingreso o traspaso en pocos segundos.';
+
+  @override
+  String get tutorial_spotlight_step4_title => 'Tu perfil y ajustes';
+
+  @override
+  String get tutorial_spotlight_step4_desc =>
+      'Configura tus categorías, activa/desactiva funciones, exporta copias o configura a Finny.';
+
+  @override
+  String get coach_mark_jars_title => 'Crea tu primera Hucha';
+
+  @override
+  String get coach_mark_jars_desc =>
+      'Toca aquí para definir una meta (ej. \'Fondo de emergencia\', \'Vacaciones\').';
+
+  @override
+  String get coach_mark_night_review_title => 'Tu primera revisión nocturna';
+
+  @override
+  String get coach_mark_night_review_desc =>
+      'Revisa los gastos del día, corrígelos si hace falta y cierra el día para mantener tu historial al día.';
+
+  @override
+  String get coach_mark_stats_title => 'Estadísticas avanzadas';
+
+  @override
+  String get coach_mark_stats_desc =>
+      'Aquí puedes ver la evolución de tu patrimonio neto y el reparto de tus gastos por categorías.';
+
+  @override
+  String get coach_mark_button_understood => 'Entendido';
+
+  @override
+  String get profile_financialProfile => 'Perfil Financiero';
+
+  @override
+  String get profile_financialProfile_subtitle =>
+      'Configura tu salario y horas para las equivalencias';
+
+  @override
+  String get profile_financialProfile_dialogTitle => 'Perfil Financiero';
+
+  @override
+  String get profile_financialProfile_salaryLabel => 'Salario Neto Mensual (€)';
+
+  @override
+  String get profile_financialProfile_hoursLabel =>
+      'Horas Laborales Mensuales (h)';
+
+  @override
+  String get profile_financialProfile_salaryHint => 'ej: 1800';
+
+  @override
+  String get profile_financialProfile_hoursHint => 'ej: 160';
+
+  @override
+  String get profile_financialProfile_invalidSalary =>
+      'Introduce un salario válido';
+
+  @override
+  String get profile_financialProfile_invalidHours =>
+      'Introduce un número de horas entre 1 y 730';
+
+  @override
+  String get planes_tab_tools => 'Herramientas';
+
+  @override
+  String get tools_title => 'Simuladores Financieros';
+
+  @override
+  String get tools_subtitle =>
+      'Calculadoras interactivas para entender tu dinero y planificar tu futuro.';
+
+  @override
+  String get tools_compound_title => 'Interés Compuesto';
+
+  @override
+  String get tools_compound_desc => 'El efecto de invertir a largo plazo.';
+
+  @override
+  String get tools_latte_title => 'Efecto Latte';
+
+  @override
+  String get tools_latte_desc => 'El coste real de los gastos hormiga.';
+
+  @override
+  String get tools_emergency_title => 'Fondo de Emergencia';
+
+  @override
+  String get tools_emergency_desc => 'Calcula tu colchón de seguridad.';
+
+  @override
+  String get tools_debts_title => 'Amortización de Deudas';
+
+  @override
+  String get tools_debts_desc => 'Bola de nieve vs Avalancha.';
+
+  @override
+  String get tools_inflation_title => 'Inflación Acumulada';
+
+  @override
+  String get tools_inflation_desc => 'Pérdida del valor de tu ahorro.';
+
+  @override
+  String get tools_installments_title => 'Compras a Plazos';
+
+  @override
+  String get tools_installments_desc => 'Sobrecoste real de financiar.';
+
+  @override
+  String get tools_whatif_title => 'Simulador de ahorro extra';
+
+  @override
+  String get tools_whatif_desc => 'Proyecta cambios en tus finanzas.';
+
+  @override
+  String get featureToggles_tips => 'Consejos diarios';
+
+  @override
+  String get featureToggles_tipsDesc =>
+      'Tarjeta de tips financieros en la pantalla de inicio';
+
+  @override
+  String get featureToggles_tools => 'Herramientas y simuladores';
+
+  @override
+  String get featureToggles_toolsDesc =>
+      'Calculadoras de interés, deudas y más en Planes';
+
+  @override
+  String get planes_empty_state =>
+      'Activa alguna funcionalidad\nen Ajustes > Funcionalidades';
+
+  @override
+  String get profile_user_fallback => 'Usuario';
+
+  @override
+  String get personality_direct => 'Directo y al grano';
+
+  @override
+  String get personality_warm => 'Cálido y alentador';
+
+  @override
+  String get personality_analytical => 'Analítico y detallado';
+
+  @override
+  String get personality_motivational => 'Motivador y enérgico';
+
+  @override
+  String balance_variation_cycle(Object arrow, Object pct) {
+    return '$arrow$pct% este ciclo';
+  }
+
+  @override
+  String get cycle_settings_title => 'Ciclo mensual';
+
+  @override
+  String get cycle_enable_toggle => 'Activar ciclo de nómina';
+
+  @override
+  String get cycle_enable_description =>
+      'Tu mes financiero empieza cuando registras tu nómina';
+
+  @override
+  String get cycle_salary_category => 'Categoría salarial';
+
+  @override
+  String get cycle_cooldown_days => 'Días mínimos entre ciclos';
+
+  @override
+  String get cycle_current => 'Ciclo actual';
+
+  @override
+  String get cycle_start => 'Inicio';
+
+  @override
+  String cycle_day_count(Object day) {
+    return 'Día $day de tu ciclo';
+  }
+
+  @override
+  String get cycle_history => 'Historial';
+
+  @override
+  String get cycle_salary_reminder =>
+      'Han pasado más de 35 días desde tu última nómina. ¿Ya has cobrado?';
+
+  @override
+  String get cycle_no_active => 'Sin ciclo activo';
+
+  @override
+  String get cycle_new_started => '¡Nuevo ciclo iniciado!';
+
+  @override
+  String cycle_current_status(Object elapsed, Object salary) {
+    return 'Día $elapsed de tu ciclo • $salary cobrados';
+  }
 }

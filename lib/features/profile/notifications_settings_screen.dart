@@ -9,26 +9,58 @@ import '../../l10n/app_localizations.dart';
 class NotificationsSettingsScreen extends ConsumerWidget {
   const NotificationsSettingsScreen({super.key});
 
-  Future<void> _setEnabled(WidgetRef ref, SettingsData settings, bool v) async {
-    ref.read(settingsStateProvider.notifier).updateSettings(
-      settings.copyWith(nightReviewEnabled: v),
-    );
-
+  Future<void> _setEnabled(BuildContext context, WidgetRef ref, SettingsData settings, bool v) async {
+    final l10n = AppLocalizations.of(context);
     if (v) {
-      await NotificationsService().requestPermission();
+      final granted = await NotificationsService().requestPermission();
+      if (!granted) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(l10n.notifications_permission_required),
+              backgroundColor: Colors.red.shade600,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
       
       final total = settings.nightReviewTime;
       final hour = total ~/ 60;
       final minute = total % 60;
-      await NotificationsService().scheduleNightReview(hour, minute);
+      final result = await NotificationsService().scheduleNightReview(hour, minute);
+      
+      if (!result.success) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                result.error ?? l10n.notifications_schedule_error,
+              ),
+              backgroundColor: Colors.red.shade600,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
+
+      ref.read(settingsStateProvider.notifier).updateSettings(
+        settings.copyWith(nightReviewEnabled: true),
+      );
     } else {
+      ref.read(settingsStateProvider.notifier).updateSettings(
+        settings.copyWith(nightReviewEnabled: false),
+      );
       try {
-        await NotificationsService().scheduleNightReview(0, 0); 
+        await NotificationsService().cancelNightReview(); 
       } catch (_) {}
     }
   }
 
   Future<void> _pickTime(BuildContext context, WidgetRef ref, SettingsData settings) async {
+    final l10n = AppLocalizations.of(context);
     final total = settings.nightReviewTime;
     final currentHour = total ~/ 60;
     final currentMinute = total % 60;
@@ -40,13 +72,28 @@ class NotificationsSettingsScreen extends ConsumerWidget {
     if (picked == null) return;
 
     final newTotal = picked.hour * 60 + picked.minute;
+
+    if (settings.nightReviewEnabled) {
+      final result = await NotificationsService().scheduleNightReview(picked.hour, picked.minute);
+      if (!result.success) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                result.error ?? l10n.notifications_reschedule_error,
+              ),
+              backgroundColor: Colors.red.shade600,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
+    }
+
     ref.read(settingsStateProvider.notifier).updateSettings(
       settings.copyWith(nightReviewTime: newTotal),
     );
-
-    if (settings.nightReviewEnabled) {
-      await NotificationsService().scheduleNightReview(picked.hour, picked.minute);
-    }
   }
 
   @override
@@ -85,7 +132,7 @@ class NotificationsSettingsScreen extends ConsumerWidget {
                   : l10n.notifications_nightReview_disabled,
             ),
             value: enabled,
-            onChanged: (v) => _setEnabled(ref, settings, v),
+            onChanged: (v) => _setEnabled(context, ref, settings, v),
           ),
 
           ListTile(

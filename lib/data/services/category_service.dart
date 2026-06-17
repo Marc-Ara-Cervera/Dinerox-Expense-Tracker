@@ -30,10 +30,20 @@ class CategoryService {
 
     final settings = await _db.ensureSettings();
     if (!settings.isPro) {
-      return (
-        success: false,
-        message: 'PRO_LIMIT:Categorías:Las categorías personalizadas son exclusivas de Pro. Desbloquea para crear las tuyas.',
-      );
+      final all = await _db.allCategories();
+      const defaultCategoryNames = {
+        'Comida', 'Transporte', 'Vivienda', 'Ocio', 'Salud',
+        'Formación', 'Compras', 'Nómina', 'Otros ingresos', 'Transferencia',
+        'Food', 'Transport', 'Housing', 'Leisure', 'Health',
+        'Education', 'Shopping', 'Salary', 'Other income'
+      };
+      final customCategories = all.where((c) => !defaultCategoryNames.contains(c.name)).length;
+      if (customCategories >= 3) {
+        return (
+          success: false,
+          message: 'PRO_LIMIT:Categorías:Has alcanzado el límite de 3 categorías personalizadas gratuitas. Consigue Pro para tener categorías ilimitadas.',
+        );
+      }
     }
 
     await _db.insertCategory(CategoriesCompanion.insert(

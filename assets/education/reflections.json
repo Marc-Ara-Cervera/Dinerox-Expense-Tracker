@@ -1,0 +1,62 @@
+[
+  {
+    "id": "reflection_001",
+    "texto": "¿Tu compra más grande de esta semana fue una necesidad o un deseo?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_002",
+    "texto": "Si pudieras retroceder en el tiempo y deshacer un solo gasto de esta semana, ¿cuál elegirías?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_003",
+    "texto": "¿Sentiste presión social o necesidad de aparentar en alguna de tus compras de esta semana?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_004",
+    "texto": "¿Qué gasto de esta semana te ha aportado un valor real o felicidad duradera y cuál fue puramente efímero?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_005",
+    "texto": "¿Estás más cerca o más lejos de tus objetivos financieros de ahorro que la semana pasada?",
+    "principio": "P1"
+  },
+  {
+    "id": "reflection_006",
+    "texto": "¿Has comprado algo esta semana para llenar un vacío emocional (estrés, aburrimiento, cansancio)?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_007",
+    "texto": "¿Identificas algún 'gasto hormiga' repetitivo esta semana que podrías eliminar o reducir fácilmente?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_008",
+    "texto": "Si tuvieras un imprevisto de 500 € mañana, ¿podrías cubrirlo con tu fondo de emergencia sin endeudarte?",
+    "principio": "P2"
+  },
+  {
+    "id": "reflection_009",
+    "texto": "¿Has pospuesto alguna compra no urgente durante 24-48 horas esta semana para evitar la compra impulsiva?",
+    "principio": "P6"
+  },
+  {
+    "id": "reflection_010",
+    "texto": "¿Has dedicado algún momento de esta semana a aprender sobre inversión o finanzas personales?",
+    "principio": "P4"
+  },
+  {
+    "id": "reflection_011",
+    "texto": "¿Has pagado alguna suscripción o servicio esta semana que realmente no has utilizado en el último mes?",
+    "principio": "P5"
+  },
+  {
+    "id": "reflection_012",
+    "texto": "¿Tu nivel de endeudamiento o pagos a plazos de esta semana te han causado alguna preocupación mental?",
+    "principio": "P3"
+  }
+]

@@ -7,6 +7,7 @@ import '../../../data/database/database.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/helpers/category_translator.dart';
 import '../movement_filter.dart';
+import '../../../core/formatters/currency_formatter.dart';
 
 class FilterBottomSheet extends ConsumerStatefulWidget {
   final MovementFilter initialFilter;
@@ -34,19 +35,28 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
   late Set<String> _jarIds;
   late MovementSortOrder _sortOrder;
 
+  String _formatCentsForInput(int cents, String lang) {
+    if (cents % 100 == 0) {
+      return (cents ~/ 100).toString();
+    }
+    final formatted = (cents / 100.0).toStringAsFixed(2);
+    return lang == 'es' ? formatted.replaceAll('.', ',') : formatted;
+  }
+
   @override
   void initState() {
     super.initState();
+    final lang = ref.read(currentLocaleProvider).languageCode;
     _searchController =
         TextEditingController(text: widget.initialFilter.textSearch);
     _minAmountController = TextEditingController(
       text: widget.initialFilter.minAmountCents != null
-          ? (widget.initialFilter.minAmountCents! / 100).toStringAsFixed(0)
+          ? _formatCentsForInput(widget.initialFilter.minAmountCents!, lang)
           : '',
     );
     _maxAmountController = TextEditingController(
       text: widget.initialFilter.maxAmountCents != null
-          ? (widget.initialFilter.maxAmountCents! / 100).toStringAsFixed(0)
+          ? _formatCentsForInput(widget.initialFilter.maxAmountCents!, lang)
           : '',
     );
     _type = widget.initialFilter.type;
@@ -68,24 +78,25 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
 
   void _apply() {
     final l10n = AppLocalizations.of(context)!;
+    final lang = ref.read(currentLocaleProvider).languageCode;
     final minText = _minAmountController.text.trim();
     final maxText = _maxAmountController.text.trim();
-    final minEuros = int.tryParse(minText);
-    final maxEuros = int.tryParse(maxText);
+    final minCents = minText.isNotEmpty ? parseToCents(minText, languageCode: lang) : null;
+    final maxCents = maxText.isNotEmpty ? parseToCents(maxText, languageCode: lang) : null;
 
-    if (minEuros != null && minEuros < 0) {
+    if (minCents != null && minCents < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.filter_min_non_negative)),
       );
       return;
     }
-    if (maxEuros != null && maxEuros < 0) {
+    if (maxCents != null && maxCents < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.filter_max_non_negative)),
       );
       return;
     }
-    if (minEuros != null && maxEuros != null && minEuros > maxEuros) {
+    if (minCents != null && maxCents != null && minCents > maxCents) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.filter_min_gt_max)),
       );
@@ -97,10 +108,8 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
       type: _type,
       dateFrom: _dateFrom,
       dateTo: _dateTo,
-      minAmountCents:
-          minEuros != null ? minEuros * 100 : null,
-      maxAmountCents:
-          maxEuros != null ? maxEuros * 100 : null,
+      minAmountCents: minCents,
+      maxAmountCents: maxCents,
       categoryIds: _categoryIds,
       accountIds: _accountIds,
       jarIds: _jarIds,
@@ -160,6 +169,7 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
                       l10n.filter_advanced_title,
@@ -177,7 +187,12 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
               Expanded(
                 child: ListView(
                   controller: scrollController,
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    0,
+                    16,
+                    MediaQuery.of(context).viewInsets.bottom + 16,
+                  ),
                   children: [
                     _buildSectionLabel(theme, l10n.filter_section_search),
                     const SizedBox(height: 6),
@@ -210,6 +225,8 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                             theme, MovementType.income, l10n.filter_type_income),
                         _buildTypeChip(
                             theme, MovementType.transfer, l10n.filter_type_transfer),
+                        _buildTypeChip(
+                            theme, MovementType.adjustment, l10n.filter_type_adjustment),
                       ],
                     ),
 
@@ -476,45 +493,58 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
         );
         if (picked != null) onPick(picked);
       },
-      child: Container(
-        padding:
-            const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: date != null
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outlineVariant,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.calendar_today,
-                size: 14,
-                color: date != null
-                    ? theme.colorScheme.primary
-                    : theme.colorScheme.onSurfaceVariant),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                date != null ? _formatDate(date) : label,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: date != null
-                      ? theme.colorScheme.onSurface
-                      : theme.colorScheme.onSurfaceVariant,
-                  fontWeight:
-                      date != null ? FontWeight.w500 : FontWeight.normal,
-                ),
-              ),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(left: 12, right: 8),
+            child: Icon(
+              Icons.calendar_today,
+              size: 16,
+              color: date != null
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.onSurfaceVariant,
             ),
-            if (date != null)
-              GestureDetector(
-                onTap: onClear,
-                child: Icon(Icons.close,
-                    size: 16, color: theme.colorScheme.onSurfaceVariant),
-              ),
-          ],
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 36,
+            minHeight: 20,
+          ),
+          suffixIcon: date != null
+              ? InkWell(
+                  onTap: onClear,
+                  borderRadius: BorderRadius.circular(24),
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    alignment: Alignment.center,
+                    child: Icon(
+                      Icons.close,
+                      size: 16,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              : null,
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 48,
+            minHeight: 48,
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          contentPadding: const EdgeInsets.symmetric(
+              vertical: 10, horizontal: 12),
+          isDense: true,
+        ),
+        isEmpty: date == null,
+        child: Text(
+          date != null ? _formatDate(date) : '',
+          style: TextStyle(
+            fontSize: 13,
+            color: theme.colorScheme.onSurface,
+            fontWeight: date != null ? FontWeight.w500 : FontWeight.normal,
+          ),
         ),
       ),
     );

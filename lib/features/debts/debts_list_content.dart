@@ -232,7 +232,7 @@ class DebtsListContent extends ConsumerWidget {
                                         ?.copyWith(
                                       fontWeight: FontWeight.w700,
                                       color: done
-                                          ? Colors.green.shade600
+                                          ? (theme.brightness == Brightness.dark ? Colors.green.shade400 : Colors.green.shade700)
                                           : null,
                                     ),
                                     maxLines: 1,
@@ -262,7 +262,7 @@ class DebtsListContent extends ConsumerWidget {
                                 backgroundColor: theme
                                     .colorScheme.surfaceContainerHighest,
                                 color: done
-                                    ? Colors.green.shade400
+                                    ? (theme.brightness == Brightness.dark ? Colors.green.shade300 : Colors.green.shade500)
                                     : theme.colorScheme.error,
                               ),
                             ),
@@ -273,7 +273,7 @@ class DebtsListContent extends ConsumerWidget {
                                   : l10n.debt_progress_paid(pct),
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: done
-                                    ? Colors.green.shade600
+                                    ? (theme.brightness == Brightness.dark ? Colors.green.shade400 : Colors.green.shade700)
                                     : theme.colorScheme.error,
                                 fontWeight: FontWeight.w600,
                               ),

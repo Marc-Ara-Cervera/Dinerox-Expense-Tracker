@@ -251,9 +251,10 @@ class FinnyQueryAnalyzer {
 
     // Days of week
     final wds = ['lunes', 'martes', 'miércoles', 'miercoles', 'jueves', 'viernes', 'sábado', 'sabado', 'domingo'];
+    final weekdayMap = [1, 2, 3, 3, 4, 5, 6, 6, 7];
     for (int i = 0; i < wds.length; i++) {
       if (msg.contains('el ${wds[i]}')) {
-        final targetWd = i < 2 ? i + 1 : (i < 4 ? 3 : (i < 6 ? 4 : (i < 8 ? 5 : (i < 10 ? 6 : 7))));
+        final targetWd = weekdayMap[i];
         // Map to DateTime weekday (1=Monday, 7=Sunday)
         final currentWd = today.weekday;
         final daysBack = (currentWd - targetWd + 7) % 7;

@@ -13,18 +13,15 @@ import '../jars/jar_form_screen.dart';
 import '../jars/jars_list_content.dart';
 import '../recurring/recurring_form_screen.dart';
 import '../recurring/recurring_list_content.dart';
-import '../upgrade/upgrade_screen.dart';
-
-enum _TabType { jars, debts, budgets, recurring }
+import '../tools/tools_hub_screen.dart';
+enum _TabType { jars, debts, budgets, recurring, tools }
 
 class _TabInfo {
   final _TabType type;
   final IconData icon;
   final String label;
   final Widget content;
-  final bool proLocked;
-  const _TabInfo(this.type, this.icon, this.label, this.content,
-      {this.proLocked = false});
+  const _TabInfo(this.type, this.icon, this.label, this.content);
 }
 
 class PlanesShell extends ConsumerStatefulWidget {
@@ -38,7 +35,7 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
   int _currentTabIndex = 0;
   List<_TabInfo> _cachedTabs = [];
 
-  List<_TabInfo> _buildTabs(SettingsData flags, bool isPro, AppLocalizations l10n) {
+  List<_TabInfo> _buildTabs(SettingsData flags, AppLocalizations l10n) {
     final tabs = <_TabInfo>[];
     if (flags.enableJars) {
       tabs.add(_TabInfo(
@@ -51,13 +48,19 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
     if (flags.enableBudgets) {
       tabs.add(_TabInfo(
           _TabType.budgets, Icons.account_balance_wallet_outlined,
-          l10n.planes_tab_budgets, const BudgetsListContent(),
-          proLocked: !isPro));
+          l10n.planes_tab_budgets, const BudgetsListContent()));
     }
     if (flags.enableRecurring) {
       tabs.add(_TabInfo(_TabType.recurring, Icons.repeat, l10n.planes_tab_recurring,
-          const RecurringListContent(),
-          proLocked: !isPro));
+          const RecurringListContent()));
+    }
+    // Añadir el tab de Herramientas si está activado en funcionalidades
+    if (flags.enableTools) {
+      tabs.add(_TabInfo(
+          _TabType.tools,
+          Icons.calculate_outlined,
+          l10n.planes_tab_tools,
+          const ToolsHubScreen()));
     }
     return tabs;
   }
@@ -65,11 +68,6 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
   void _onFabPressed() {
     if (_currentTabIndex >= _cachedTabs.length) return;
     final tab = _cachedTabs[_currentTabIndex];
-    if (tab.proLocked) {
-      showProRequiredDialog(context,
-          featureName: tab.label, ref: ref);
-      return;
-    }
     switch (tab.type) {
       case _TabType.jars:
         _createJar();
@@ -82,6 +80,9 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
         break;
       case _TabType.recurring:
         _createRecurring();
+        break;
+      case _TabType.tools:
+        // No-op ya que el FAB está oculto para herramientas
         break;
     }
   }
@@ -143,9 +144,8 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
   @override
   Widget build(BuildContext context) {
     final flags = ref.watch(featureFlagsProvider);
-    final isPro = ref.watch(isProProvider);
-    final l10n = AppLocalizations.of(context)!;
-    final tabs = _buildTabs(flags, isPro, l10n);
+    final l10n = AppLocalizations.of(context);
+    final tabs = _buildTabs(flags, l10n);
     _cachedTabs = tabs;
     if (_currentTabIndex >= tabs.length) {
       _currentTabIndex = 0;
@@ -161,12 +161,9 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
           : _PlanesBody(
               tabs: tabs,
               initialIndex: _currentTabIndex,
-              onTabChanged: (idx) => _currentTabIndex = idx,
-              onProLockedTap: (label) {
-                showProRequiredDialog(context, featureName: label, ref: ref);
-              },
+              onTabChanged: (idx) => setState(() => _currentTabIndex = idx),
             ),
-      floatingActionButton: tabs.isEmpty
+      floatingActionButton: (tabs.isEmpty || tabs[_currentTabIndex].type == _TabType.tools)
           ? null
           : Padding(
               padding: const EdgeInsets.only(bottom: 60),
@@ -197,7 +194,7 @@ class _PlanesShellState extends ConsumerState<PlanesShell> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Activa alguna funcionalidad\nen Ajustes > Funcionalidades',
+              l10n.planes_empty_state,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -214,14 +211,11 @@ class _PlanesBody extends StatefulWidget {
   final List<_TabInfo> tabs;
   final int initialIndex;
   final void Function(int index) onTabChanged;
-  final void Function(String label) onProLockedTap;
 
   const _PlanesBody({
-    super.key,
     required this.tabs,
     required this.initialIndex,
     required this.onTabChanged,
-    required this.onProLockedTap,
   });
 
   @override
@@ -229,7 +223,7 @@ class _PlanesBody extends StatefulWidget {
 }
 
 class _PlanesBodyState extends State<_PlanesBody>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late TabController tabController;
 
   @override
@@ -242,17 +236,7 @@ class _PlanesBodyState extends State<_PlanesBody>
     );
     tabController.addListener(() {
       if (!tabController.indexIsChanging) {
-        final idx = tabController.index;
-        if (idx < widget.tabs.length && widget.tabs[idx].proLocked) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted && idx == tabController.index) {
-              tabController.animateTo(tabController.previousIndex);
-            }
-          });
-          widget.onProLockedTap(widget.tabs[idx].label);
-          return;
-        }
-        widget.onTabChanged(idx);
+        widget.onTabChanged(tabController.index);
       }
     });
   }
@@ -269,17 +253,7 @@ class _PlanesBodyState extends State<_PlanesBody>
       );
       tabController.addListener(() {
         if (!tabController.indexIsChanging) {
-          final idx = tabController.index;
-          if (idx < widget.tabs.length && widget.tabs[idx].proLocked) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted && idx == tabController.index) {
-                tabController.animateTo(tabController.previousIndex);
-              }
-            });
-            widget.onProLockedTap(widget.tabs[idx].label);
-            return;
-          }
-          widget.onTabChanged(idx);
+          widget.onTabChanged(tabController.index);
         }
       });
     }
@@ -330,27 +304,10 @@ class _PlanesBodyState extends State<_PlanesBody>
           tabAlignment: TabAlignment.center,
           tabs: widget.tabs
               .map((t) => Tab(
-                    icon: t.proLocked
-                        ? Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Icon(t.icon, size: 22),
-                              Positioned(
-                                right: -6,
-                                top: -4,
-                                  child: Icon(
-                                    Icons.lock,
-                                    size: 11,
-                                    color: const Color(0xFFD4A017)
-                                        .withValues(alpha: 0.85),
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Icon(t.icon, size: 22),
-                      text: t.label,
-                    ))
-                .toList(),
+                    icon: Icon(t.icon, size: 22),
+                    text: t.label,
+                  ))
+              .toList(),
           ),
         ),
       );
